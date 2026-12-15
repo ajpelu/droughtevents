@@ -15,7 +15,9 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
+    knitr,
     lfstat,
+    rmarkdown,
     spelling,
     testthat (>= 3.0.0),
     xts
@@ -35,3 +37,4 @@ Depends:
 LazyData: true
 Config/roxygen2/version: 8.0.0
 Language: en-GB
+VignetteBuilder: knitr

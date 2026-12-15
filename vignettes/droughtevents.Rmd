@@ -1,0 +1,322 @@
+---
+title: "Get started with droughtevents"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Get started with droughtevents}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4)
+```
+
+```{r setup}
+library(droughtevents)
+```
+
+## What droughtevents does
+
+droughtevents identifies and characterises drought events in monthly time
+series of standardised drought indices such as the SPEI or the SPI. It
+follows run theory [@yevjevich1967]: a drought event is a run of
+consecutive months in which the index is below a threshold. Each event is
+described by its duration, severity, intensity, peak and timing.
+
+The package adds three tools to this classical approach:
+
+- **Pooling** of dependent events separated by short non-drought periods
+  (`max_gap` in `droughts()`).
+- **Sensitivity and robustness** of the detected events to the choice of
+  threshold, minimum duration, pooling and index time scale
+  (`drought_sensitivity()`, `drought_robustness()`).
+- **Multi-scale timing**: onset and peak of events at a shorter time scale
+  (`drought_timing()`).
+
+```{r concept, echo = FALSE, fig.cap = "Run theory. Months below the threshold (red) form drought runs. With `max_gap = 1`, the two runs in 2000 are pooled into one event; its duration includes the one-month gap. Event 2 is a separate two-month event."}
+x <- data.frame(
+  date = seq(as.Date("2000-01-01"), by = "month", length.out = 24),
+  spei = c(0.6, 0.3, -0.4, -1.4, -1.9, -2.2, -1.6, -0.9, -1.5, -1.8, -1.1,
+           0.2, 0.8, 1.1, 0.4, -0.6, -1.5, -1.7, -0.7, 0.3, 0.9, 1.2, 0.7, 0.1)
+)
+thr <- -1.28
+x$below <- x$spei < thr
+
+library(ggplot2)
+ggplot(x, aes(date, spei)) +
+  geom_col(aes(fill = below), width = 25) +
+  geom_hline(yintercept = 0, colour = "grey40") +
+  geom_hline(yintercept = thr, linetype = "dashed", colour = "firebrick") +
+  annotate("text", x = as.Date("2001-11-01"), y = thr - 0.15,
+           label = "threshold (-1.28)", colour = "firebrick", hjust = 1,
+           size = 3.2) +
+  annotate("segment", x = as.Date("2000-03-18"), xend = as.Date("2000-10-14"),
+           y = -2.6, yend = -2.6,
+           arrow = arrow(ends = "both", length = unit(2, "mm"))) +
+  annotate("text", x = as.Date("2000-07-15"), y = -2.8, size = 3.2,
+           label = "duration (pooled event, max_gap = 1)") +
+  annotate("text", x = as.Date("2000-08-01"), y = -1.05, size = 3.2,
+           label = "gap") +
+  annotate("point", x = as.Date("2000-06-01"), y = -2.2, size = 3,
+           shape = 21, fill = "white") +
+  annotate("text", x = as.Date("2000-06-01"), y = -2.38, label = "peak",
+           size = 3.2) +
+  annotate("segment", x = as.Date("2001-04-18"), xend = as.Date("2001-06-14"),
+           y = -2.6, yend = -2.6,
+           arrow = arrow(ends = "both", length = unit(2, "mm"))) +
+  annotate("text", x = as.Date("2001-05-16"), y = -2.8, size = 3.2,
+           label = "event 2") +
+  scale_fill_manual(values = c(`FALSE` = "grey75", `TRUE` = "firebrick"),
+                    labels = c("above threshold",
+                               "below threshold (drought month)"),
+                    name = NULL) +
+  scale_y_continuous(limits = c(-3, 1.5)) +
+  labs(x = NULL, y = "SPEI") +
+  theme_bw() +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+## The data
+
+The package includes `spei_granada`, the monthly SPEI [@vicente-serrano2010] for the 0.5° grid
+cell that contains Granada (SE Spain), from SPEIbase v2.11
+[@begueria2014], at six time scales (1 to 48 months):
+
+```{r data}
+data(spei_granada)
+head(spei_granada)
+```
+
+The time scale is the number of months over which the climatic water
+balance is accumulated. Long scales need that many months of prior data,
+so they start with `NA`. See [Choosing parameters](#choosing-parameters)
+for how to choose the scale.
+
+The SPEI is standardised: values are approximately standard normal, with
+mean 0 and standard deviation 1. A threshold of -1.28 corresponds approximately 
+to the 10th percentile (see [Choosing parameters](#choosing-parameters)).
+
+A second dataset, `spei_pinus`, contains the SPEI at 1, 3, 6 and 12 months
+(1950-2024) for three *Pinus sylvestris* sites along a latitudinal
+gradient (Sierra de Baza, Spain; Pfynwald, Switzerland; Hyytiälä,
+Finland). It is used in the article on analysing several sites.
+
+```{r data-pinus}
+data(spei_pinus)
+head(spei_pinus)
+```
+
+```{r data-plot}
+plot_drought_ts(spei_granada, vname = "spei12",
+                title = "SPEI-12, Granada")
+```
+
+## Detecting drought events
+
+`droughts()` detects drought events in one index column. The main
+arguments are the `threshold` and the minimum duration of an event in
+months (`min_duration`, default 2):
+
+```{r detect}
+r <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
+              min_duration = 2)
+r
+```
+
+The result is a list with three elements:
+
+- `data`: the input series with helper columns (drought flag, run and
+  event identifiers).
+- `drought_events`: the months that belong to drought events.
+- `drought_assessment`: one row per event with its metrics.
+
+```{r assessment}
+ev <- r$drought_assessment
+ev[, c("date_start", "date_end", "d_duration", "d_severity",
+       "d_intensity", "peak", "date_peak")]
+```
+
+| Column | Meaning |
+|---|---|
+| `date_start`, `date_end` | First and last month of the event |
+| `d_duration` | Duration (months) |
+| `d_severity` | Severity: `-sum(x)` over the event (positive; larger is more severe) |
+| `d_intensity` | Intensity: mean index value over the event (usually negative; can be above the threshold for pooled events) |
+| `peak`, `date_peak` | Lowest index value and the month in which it occurs |
+| `d_duration_dry`, `d_severity_dry`, `n_pooled` | Used with pooling (see below) |
+
+Some rules that matter when interpreting the results:
+
+- A month is a drought month when the index is strictly below the
+  threshold (`x < threshold`).
+- A missing value ends an event; gaps are not interpolated.
+- Events at the start or end of the series are kept, although they may be
+  truncated.
+- If the minimum value occurs in more than one month, `date_peak` is the
+  first of them.
+
+For example, the longest events in Granada are:
+
+```{r longest}
+head(ev[order(-ev$d_duration), c("date_start", "date_end", "d_duration",
+                                 "d_severity")], 3)
+```
+
+## Visualising events
+
+`plot_drought_ts()` draws the index as monthly bars, and
+`add_drought_events()` marks the drought events on that plot. You can
+show all events or only the `top_n` events ranked by a metric
+(`"duration"`, `"severity"`, `"intensity"` or `"peak"`), and draw them as
+lines, shaded bands (`"polygon"`) or both:
+
+```{r plot-events}
+p <- plot_drought_ts(spei_granada, vname = "spei12",
+                     title = "SPEI-12, Granada")
+add_drought_events(p, ev, which_events = "top", metric = "severity",
+                   top_n = 5, type = "polygon")
+```
+
+Bands cover whole months, from the first day of `date_start` to the last
+day of `date_end`, and are drawn under the bars. A point marks the month
+of the peak. See `?add_drought_events` for the styling options.
+
+For long series, annual means can be easier to read:
+
+```{r plot-year}
+plot_drought_ts(spei_granada, vname = "spei12", by_year = TRUE,
+                title = "SPEI-12, Granada (annual mean)")
+```
+
+## Pooling dependent events
+
+Two drought runs separated by one or two months just above the threshold
+may be parts of the same drought. `max_gap` pools runs separated by up
+to `max_gap` non-drought months [inter-event time criterion; @tallaksen1997; @fleig2006]. 
+The default, `max_gap = 0`, does not pool.
+
+```{r pooling}
+r2 <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
+               max_gap = 2)
+nrow(r$drought_assessment)
+nrow(r2$drought_assessment)
+
+ev2 <- r2$drought_assessment
+ev2[ev2$n_pooled > 1, c("date_start", "date_end", "d_duration",
+                        "d_duration_dry", "n_pooled", "d_severity",
+                        "d_severity_dry")]
+```
+
+For a pooled event, `d_duration`, `d_severity`, `d_intensity` and `peak`
+are computed over the whole event, including the months of the gap.
+`d_duration_dry` and `d_severity_dry` use only the months below the
+threshold, and `n_pooled` is the number of runs that were pooled. In
+Granada, pooling with `max_gap = 2` merges four runs between 2020 and 2024
+into a single 48-month event.
+
+Three consequences of pooling:
+
+- Positive values in the gap reduce `d_severity`, and `d_intensity` of a
+  pooled event can be above the threshold.
+- Pooling is applied before `min_duration`. Two short runs that are
+  dropped on their own may form a valid pooled event, so pooling can
+  *increase* the number of events.
+- Pooled events have been validated against `lfstat::pool_it()`. Note
+  that `lfstat` expresses the inter-event time in days.
+
+## Choosing parameters
+
+`droughts()` does not decide what a drought is. The result depends on four
+choices: the time scale of the index, the threshold, `min_duration` and
+`max_gap`. There is no single correct value for any of them. Each choice
+should follow from the process you study, and it should be reported.
+
+### Time scale
+
+The time scale sets which part of the water balance the index describes.
+Short scales (1-3 months) follow soil moisture and short dry spells. Longer
+scales (6-12 months or more) follow slower components such as streamflow,
+reservoirs or groundwater. For ecological responses, the scale with the
+strongest link to growth or activity differs among biomes and species
+[@vicente-serrano2013]. Choose the scale for the response you study,
+or test several.
+
+Two points matter when you compare scales:
+
+- Long scales are built from overlapping windows. Values in neighbouring
+  months are strongly autocorrelated, so long-scale series give fewer and
+  longer events.
+- Severity is a sum of index values. It grows with duration, so severity
+  values from different scales are not directly comparable.
+
+### Threshold
+
+SPEI and SPI are transformed to a standard normal distribution. Under
+this assumption, -1.0, -1.28 and -1.5 match the 16th, 10th and 7th
+percentiles. In practice the empirical frequency can differ, because the
+index depends on the fitted distribution and on the reference period. If a
+percentile-based definition is important for your study, check the empirical
+proportion of months below the threshold in your own series.
+
+### Minimum duration
+
+With monthly data, a one-month event can be caused by a single anomalous
+month. The default `min_duration = 2` removes these isolated months. Larger
+values keep only persistent events. Remember that pooling happens before
+this filter (see the previous section).
+
+### Pooling
+
+`max_gap` joins dry runs separated by short wet spells. Use it when short
+recoveries are not relevant for your response (for example, if one wet
+month is not enough for trees to recover). Keep `max_gap = 0` when you need
+every interruption.
+
+### Check how much the choices matter
+
+`drought_sensitivity()` runs `droughts()` for every combination of
+parameters and returns one summary row per combination:
+
+```{r sensitivity}
+sens <- drought_sensitivity(spei_granada, vname = "spei12")
+plot_sensitivity(sens, metric = "n_events")
+```
+
+`drought_robustness()` works at the level of single events. For each event
+of a reference configuration, it gives the proportion of alternative
+configurations that also detect it:
+
+```{r robustness}
+rob <- drought_robustness(spei_granada, vname = "spei12")
+plot_robustness(rob)
+```
+
+Events with high robustness do not depend on the parameter choice. Events
+with low robustness should be interpreted with care. The article
+`vignette("sensitivity-robustness")` gives more detail.
+
+### What to report
+
+To make an analysis reproducible, report at least: the index and its
+source, the time scale, the reference period of the index, the threshold,
+`min_duration`, `max_gap`, and the package version.
+
+## Next steps
+
+The articles on the package website cover more specific uses:
+
+- *Sensitivity and robustness*: how to choose and justify the parameters,
+  with `drought_sensitivity()`, `drought_robustness()`, `plot_sensitivity()`
+  and `plot_robustness()`.
+- *Multi-scale timing*: how to relate events at a long time scale to the
+  onset and peak of drought at a short time scale, with `drought_timing()`.
+- *Several sites*: how to run the analysis for many sites with `spei_pinus`.
+- *Validation against lfstat*: a comparison of `droughts()` with
+  `lfstat::find_droughts()` and `lfstat::pool_it()`.
+
+
+## References
+
+

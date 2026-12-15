@@ -9,6 +9,10 @@
 * `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
   `n_pooled` (#13).
 * Pooled events validated against `lfstat::pool_it()` (#13).
+* New `drought_sensitivity()` runs `droughts()` over all combinations of
+  index time scale (`vname`), `threshold`, `min_duration` and `max_gap`,
+  and summarises the events of each combination. Use
+  `return_events = TRUE` to also get all events (#15).
 
 ## Minor improvements
 

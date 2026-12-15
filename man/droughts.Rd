@@ -87,6 +87,8 @@ therefore reduce \code{d_severity}, and \code{d_intensity} can be above \code{th
 \code{max_gap} is comparable to \code{tmin} in \code{\link[lfstat:pool_it]{lfstat::pool_it()}}, but \code{tmin} is
 expressed in days; with monthly data, \code{max_gap = 2} corresponds to
 approximately \code{tmin = 106}.
+As a consequence, pooling can increase the number of events: short runs
+that do not reach \code{min_duration} alone may form a valid pooled event.
 }
 \examples{
 data(spei_granada)

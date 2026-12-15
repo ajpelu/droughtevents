@@ -67,6 +67,8 @@
 #' `max_gap` is comparable to `tmin` in [lfstat::pool_it()], but `tmin` is
 #' expressed in days; with monthly data, `max_gap = 2` corresponds to
 #' approximately `tmin = 106`.
+#' As a consequence, pooling can increase the number of events: short runs
+#' that do not reach `min_duration` alone may form a valid pooled event.
 #'
 #' @examples
 #' data(spei_granada)

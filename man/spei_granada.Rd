@@ -5,39 +5,37 @@
 \alias{spei_granada}
 \title{SPEI time series for Granada}
 \format{
-A data frame (tibble) with 1,483 rows and 5 columns:
+A tibble with 1,483 rows and 7 columns:
 \describe{
-\item{date}{Date of the observation (class \code{Date}), monthly from
-1901-06-16 to 2024-12-16.}
+\item{date}{Date (class \code{Date}), monthly from 1901-06-16 to 2024-12-16.
+Dates fall on day 16 of each month, as in SPEIbase.}
+\item{spei1}{SPEI at the 1-month time scale.}
+\item{spei3}{SPEI at the 3-month time scale.}
 \item{spei6}{SPEI at the 6-month time scale.}
-\item{spei12}{SPEI at the 12-month time scale. \code{NaN} for the first
-months of the series.}
-\item{spei24}{SPEI at the 24-month time scale. \code{NaN} for the first
-months of the series.}
-\item{spei48}{SPEI at the 48-month time scale. \code{NaN} for the first
-months of the series.}
+\item{spei12}{SPEI at the 12-month time scale (6 \code{NA} at the start).}
+\item{spei24}{SPEI at the 24-month time scale (18 \code{NA} at the start).}
+\item{spei48}{SPEI at the 48-month time scale (42 \code{NA} at the start).}
 }
 }
 \source{
-\url{https://spei.csic.es/spei_database/}
+SPEIbase, \url{https://spei.csic.es/spei_database/}. Downloaded on
+2026-12-15. See \code{data-raw/spei_granada.R} in the package source.
 }
 \usage{
 spei_granada
 }
-\value{
-A \code{tibble} with 1,483 rows and 5 columns, as described in \verb{@format}.
-}
 \description{
-Standardised Precipitation-Evapotranspiration Index (SPEI) time series
-for Granada, Spain (coordinates -3.75, 37.25), at four different time
-scales (6, 12, 24, and 48 months). SPEI is a multi-scalar drought index
-that combines precipitation and evapotranspiration data; negative values
-indicate drier-than-average conditions, positive values indicate
-wetter-than-average conditions.
+Monthly Standardised Precipitation-Evapotranspiration Index (SPEI) for the
+0.5° grid cell centred at lat 37.25, lon -3.75 (Granada, SE Spain), at six
+time scales (1, 3, 6, 12, 24 and 48 months), extracted from SPEIbase vX.X.
+SPEI is a multi-scalar drought index based on the climatic water balance
+(precipitation minus potential evapotranspiration); negative values
+indicate drier-than-average conditions.
 
-Note that the longer time scales (\code{spei12}, \code{spei24}, \code{spei48}) require
-that many months of prior data to be computed, so they contain \code{NaN}
-values at the start of the series.
+Short time scales (\code{spei1}, \code{spei3}) are useful to study the onset and
+peak of events detected at longer scales (see \code{\link[=drought_timing]{drought_timing()}}).
+Longer time scales need that many months of prior data, so \code{spei12},
+\code{spei24} and \code{spei48} are \code{NA} at the start of the series.
 }
 \examples{
 data(spei_granada)
@@ -51,5 +49,11 @@ Vicente-Serrano, S.M., Beguería, S., López-Moreno, J.I. (2010). A
 Multi-scalar Drought Index Sensitive to Global Warming: The Standardized
 Precipitation Evapotranspiration Index. \emph{Journal of Climate}, 23(7),
 1696-1718. \doi{10.1175/2009JCLI2909.1}
+
+Beguería, S., Vicente-Serrano, S.M., Reig, F., Latorre, B. (2014).
+Standardized precipitation evapotranspiration index (SPEI) revisited:
+parameter fitting, evapotranspiration models, tools, datasets and drought
+monitoring. \emph{International Journal of Climatology}, 34(10), 3001-3023.
+\doi{10.1002/joc.3887}
 }
 \keyword{datasets}

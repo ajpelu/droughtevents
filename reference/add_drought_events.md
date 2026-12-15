@@ -13,7 +13,7 @@ add_drought_events(
   p,
   drought_assessment,
   which_events = c("all", "top"),
-  metric = c("duration", "severity", "intensity", "peak", "lowest_index"),
+  metric = c("duration", "severity", "intensity", "lowest_index"),
   top_n = 5,
   type = c("line", "polygon", "both"),
   line_col = "black",
@@ -33,11 +33,9 @@ add_drought_events(
 
 - drought_assessment:
 
-  A data frame as returned by
+  A data frame with columns `minyear`, `month_peak`, `d_duration`,
+  `d_severity`, and others, as returned by
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md).
-  Must contain `date_start`, `date_end` and `date_peak` (class `Date`),
-  plus the column used by `metric` when `which_events = "top"` and
-  `d_severity` when `show_severity = TRUE`.
 
 - which_events:
 
@@ -46,8 +44,7 @@ add_drought_events(
 - metric:
 
   If `which_events = "top"`, use this column to rank events. Options:
-  `"duration"`, `"severity"`, `"intensity"`, `"peak"` (minimum index
-  value; `"lowest_index"` is deprecated)"\`.
+  `"duration"`, `"severity"`, `"intensity"`, `"lowest_index"`.
 
 - top_n:
 
@@ -83,24 +80,3 @@ add_drought_events(
 ## Value
 
 A modified `ggplot` object.
-
-## Examples
-
-``` r
-data(spei_granada)
-
-result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
-
-p <- plot_drought_ts(spei_granada, vname = "spei12")
-
-add_drought_events(
-  p,
-  drought_assessment = result$drought_assessment,
-  which_events = "top",
-  metric = "severity",
-  top_n = 3,
-  type = "both",
-  show_severity = TRUE
-)
-
-```

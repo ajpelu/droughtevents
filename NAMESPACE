@@ -2,9 +2,11 @@
 
 S3method(print,droughts)
 export(add_drought_events)
+export(drought_robustness)
 export(drought_sensitivity)
 export(droughts)
 export(plot_drought_ts)
+export(plot_sensitivity)
 importFrom(data.table,rleid)
 importFrom(dplyr,arrange)
 importFrom(dplyr,filter)

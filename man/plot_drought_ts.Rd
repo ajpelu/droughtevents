@@ -26,11 +26,11 @@ plot_drought_ts(
 
 \item{date_col}{A string. Name of the column containing date information (default is \code{"date"}).}
 
-\item{pos_color}{Color used for positive values (default is \code{"blue"}).}
+\item{pos_color}{Colour used for positive values (default is \code{"blue"}).}
 
-\item{neg_color}{Color used for negative values (default is \code{"red"}).}
+\item{neg_color}{Colour used for negative values (default is \code{"red"}).}
 
-\item{zero_line_color}{Color of the horizontal line at zero (default is \code{"black"}).}
+\item{zero_line_color}{Colour of the horizontal line at zero (default is \code{"black"}).}
 
 \item{zero_line_linetype}{Line type for the horizontal zero line (default is \code{"solid"}).}
 
@@ -43,7 +43,7 @@ A \code{ggplot} object representing the drought index time series as a bar plot.
 }
 \description{
 Creates a bar plot of a drought-related time series (e.g., SPEI or SPI),
-where values above and below zero are colored differently.
+where values above and below zero are coloured differently.
 Optionally, the time series can be aggregated and displayed by year.
 }
 \details{

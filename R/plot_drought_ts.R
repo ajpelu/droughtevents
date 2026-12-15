@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Creates a bar plot of a drought-related time series (e.g., SPEI or SPI),
-#' where values above and below zero are colored differently.
+#' where values above and below zero are coloured differently.
 #' Optionally, the time series can be aggregated and displayed by year.
 #'
 #' @param df A `data.frame` or `tibble` containing the time series data.
@@ -10,9 +10,9 @@
 #' @param vname A string. Name of the numeric column representing the drought index.
 #' @param title An optional character string for the plot title.
 #' @param date_col A string. Name of the column containing date information (default is `"date"`).
-#' @param pos_color Color used for positive values (default is `"blue"`).
-#' @param neg_color Color used for negative values (default is `"red"`).
-#' @param zero_line_color Color of the horizontal line at zero (default is `"black"`).
+#' @param pos_color Colour used for positive values (default is `"blue"`).
+#' @param neg_color Colour used for negative values (default is `"red"`).
+#' @param zero_line_color Colour of the horizontal line at zero (default is `"black"`).
 #' @param zero_line_linetype Line type for the horizontal zero line (default is `"solid"`).
 #' @param by_year Logical. If `TRUE`, aggregates the drought index by year and plots annual means (default is `FALSE`).
 #' @param y_axis_title Optional label for the y-axis. If `NULL`, the name of `vname` is used.

@@ -13,9 +13,9 @@
 #' `"duration"`, `"severity"`, `"intensity"`, `"peak"` (minimum index value; `"lowest_index"` is deprecated)"`.
 #' @param top_n Number of top events to display when `which_events = "top"`. Default to 5.
 #' @param type Type of marker to display: `"polygon"` (shaded bands), `"line"` (vertical lines at peak), or `"both"`.
-#' @param line_col Color of vertical line (if used).
+#' @param line_col Colour of vertical line (if used).
 #' @param line_type Line type of vertical line (e.g. `"dashed"`, `"solid"`).
-#' @param pol_fill Fill color of polygon (if used).
+#' @param pol_fill Fill colour of polygon (if used).
 #' @param pol_alpha Transparency of polygon fill.
 #' @param show_severity Logical. If `TRUE`, plots a point and label for severity at top of each event.
 #' @param point_col Fill colour of the severity points (used only when `show_severity = TRUE`). Default is `"black"`.
@@ -40,7 +40,7 @@
 #' )
 #'
 #' @importFrom dplyr mutate arrange slice_max slice_min slice_head
-#' @importFrom lubridate make_date %m+% months
+#' @importFrom lubridate make_date %m+%
 #' @importFrom ggplot2 annotate
 #' @importFrom rlang .data
 #' @export

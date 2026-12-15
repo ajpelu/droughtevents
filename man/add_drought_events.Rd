@@ -35,11 +35,11 @@ add_drought_events(
 
 \item{type}{Type of marker to display: \code{"polygon"} (shaded bands), \code{"line"} (vertical lines at peak), or \code{"both"}.}
 
-\item{line_col}{Color of vertical line (if used).}
+\item{line_col}{Colour of vertical line (if used).}
 
 \item{line_type}{Line type of vertical line (e.g. \code{"dashed"}, \code{"solid"}).}
 
-\item{pol_fill}{Fill color of polygon (if used).}
+\item{pol_fill}{Fill colour of polygon (if used).}
 
 \item{pol_alpha}{Transparency of polygon fill.}
 

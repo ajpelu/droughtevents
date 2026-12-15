@@ -4,7 +4,7 @@
 \alias{droughts}
 \title{Detect and summarize drought events from SPEI droughts index time series}
 \usage{
-droughts(df, vname, threshold, min_duration = 2)
+droughts(df, vname, threshold, min_duration = 2, max_gap = 0)
 }
 \arguments{
 \item{df}{A \code{data.frame} or \code{tibble} containing the time series data.
@@ -19,24 +19,48 @@ Must include either:
 
 \item{threshold}{A numeric threshold below which values are considered part of a drought event.}
 
-\item{min_duration}{Minimum number of consecutive months below \code{threshold} required for an
-event to be considered a drought. Default is 2.}
+\item{min_duration}{Minimum number of consecutive months below \code{threshold} for a run to be considered a drought event.
+A single integer >= 1.}
+
+\item{max_gap}{Maximum number of consecutive non-drought months allowed
+between two drought runs for them to be pooled into a single event
+(inter-event time criterion). Pooling is applied before \code{min_duration}.
+Default \code{0} (no pooling). Comparable to \code{tmin} in \code{\link[lfstat:pool_it]{lfstat::pool_it()}},
+which is expressed in days.}
 }
 \value{
-A named list with three elements:
+A named list of class \code{"droughts"} with three elements:
 \itemize{
-\item \code{data}: the original data frame with drought flags and durations.
-\item \code{drought_events}: only the rows that are part of drought events (duration >= \code{min_duration}).
-\item \code{drought_assessment}: one row per event with its duration, intensity, severity,
-peak (lowest index value), and timing (\code{date_start}, \code{date_end}, \code{date_peak},
-\code{month_peak}, \code{minyear}, \code{maxyear}, \code{rangeDate}).
+\item \code{data}: the input data frame with helper columns: \code{is_drought}
+(1 if below \code{threshold}), \code{run_id}, \code{bridge} (non-drought month pooled
+into an event), \code{in_event}, \code{index_events} and \code{drought_duration}.
+\item \code{drought_events}: only the rows that belong to drought events
+(\code{drought_duration >= min_duration}), including pooled gap months.
+\item \code{drought_assessment}: one row per event with:
+\itemize{
+\item \code{index_events}: event identifier.
+\item \code{d_duration}: event duration in months (full span, including pooled
+gap months).
+\item \code{d_duration_dry}: number of months below \code{threshold}.
+\item \code{n_pooled}: number of drought runs pooled into the event
+(1 if not pooled).
+\item \code{d_intensity}: mean index value over the event.
+\item \code{d_severity}: \code{-sum(x)} over the event (positive values in pooled gaps
+reduce it).
+\item \code{d_severity_dry}: \code{-sum(x)} over months below \code{threshold} only.
+\item \code{peak}: lowest index value in the event.
+\item \code{date_start}, \code{date_end}, \code{date_peak}: first, last and peak month
+(first day of the month).
+\item \code{month_peak}, \code{minyear}, \code{maxyear}, \code{rangeDate}: timing helpers.
+}
 }
 }
 \description{
 Identifies drought events following run theory: an event is a run of consecutive
 months in which the index falls below \code{threshold}, lasting at least \code{min_duration}
-months. Returns the processed dataset, the detected drought events, and a summary
-of their characteristics.
+months. Optionally, drought runs separated by short non-drought periods can be
+pooled into a single event (\code{max_gap}). Returns the processed dataset, the
+detected drought events, and a summary of their characteristics.
 }
 \details{
 \itemize{
@@ -49,10 +73,47 @@ of their characteristics.
 \item If no event is detected, \code{drought_assessment} is an empty data frame with all
 columns.
 }
+
+\strong{Pooling of dependent events.} If \code{max_gap > 0}, drought runs separated
+by \code{max_gap} or fewer consecutive non-drought months are pooled into a
+single event (inter-event time criterion; Tallaksen et al. 1997;
+Fleig et al. 2006). Pooling is applied before \code{min_duration}, so two
+short runs may form a valid event. For a pooled event, \code{d_duration},
+\code{d_severity}, \code{d_intensity} and \code{peak} are computed over the full span,
+including the non-drought months of the gap. Positive values in the gap
+therefore reduce \code{d_severity}, and \code{d_intensity} can be above \code{threshold}.
+\code{d_duration_dry} and \code{d_severity_dry} use only the months below
+\code{threshold}. NA values are never bridged: an NA always ends an event.
+\code{max_gap} is comparable to \code{tmin} in \code{\link[lfstat:pool_it]{lfstat::pool_it()}}, but \code{tmin} is
+expressed in days; with monthly data, \code{max_gap = 2} corresponds to
+approximately \code{tmin = 106}.
 }
 \examples{
 data(spei_granada)
-# Detect droughts in the SPEI-12 time series with a threshold of -1.28
-droughts_result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
 
+# Drought events in the SPEI-12 series (threshold = 10th percentile)
+r <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+head(r$drought_assessment)
+
+# Pool events separated by up to 2 non-drought months
+r_pooled <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
+                     max_gap = 2)
+nrow(r$drought_assessment)
+nrow(r_pooled$drought_assessment)
+
+# Pooled events and their dry-month metrics
+subset(r_pooled$drought_assessment, n_pooled > 1,
+       select = c(date_start, date_end, d_duration, d_duration_dry,
+                  n_pooled, d_severity, d_severity_dry))
+
+}
+\references{
+Tallaksen, L. M., Madsen, H., & Clausen, B. (1997). On the definition and
+modelling of streamflow drought duration and deficit volume.
+\emph{Hydrological Sciences Journal}, 42(1), 15-33.
+\doi{10.1080/02626669709492003}
+
+Fleig, A. K., Tallaksen, L. M., Hisdal, H., & Demuth, S. (2006). A global
+evaluation of streamflow drought characteristics. \emph{Hydrology and Earth
+System Sciences}, 10(4), 535-552. \doi{10.5194/hess-10-535-2006}
 }

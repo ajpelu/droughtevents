@@ -1,5 +1,22 @@
 # droughtevents (development version)
 
+## New features
+
+* `droughts()` gains `max_gap` to pool dependent drought runs separated by
+  short non-drought periods (inter-event time criterion; Tallaksen et al.
+  1997). Pooling is applied before `min_duration`. Default `0` keeps the
+  previous behaviour (#13).
+* `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
+  `n_pooled` (#13).
+* Pooled events validated against `lfstat::pool_it()` (#13).
+
+## Minor improvements
+
+* `d_severity` is now computed as `-sum(x)`. Results are identical for
+  non-pooled events with a negative `threshold`.
+* Stricter validation of `min_duration`: it must be a single integer >= 1
+  (#14).
+
 # droughtevents 0.2.0
 
 ## Breaking changes

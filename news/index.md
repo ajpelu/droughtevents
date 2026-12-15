@@ -2,6 +2,70 @@
 
 ## droughtevents (development version)
 
+### New features
+
+- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  gains `max_gap` to pool dependent drought runs separated by short
+  non-drought periods (inter-event time criterion; Tallaksen et al.
+  1997). Pooling is applied before `min_duration`. Default `0` keeps the
+  previous behaviour
+  ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
+- `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
+  `n_pooled`
+  ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
+- Pooled events validated against
+  [`lfstat::pool_it()`](https://rdrr.io/pkg/lfstat/man/pool_ic.html)
+  ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
+- New
+  [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md)
+  runs
+  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  over all combinations of index time scale (`vname`), `threshold`,
+  `min_duration` and `max_gap`, and summarises the events of each
+  combination. Use `return_events = TRUE` to also get all events
+  ([\#15](https://github.com/ajpelu/droughtevents/issues/15)).
+- New
+  [`plot_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/plot_sensitivity.md)
+  draws a heatmap of a
+  [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md)
+  metric by `threshold`, `min_duration`, `max_gap` and time scale
+  ([\#17](https://github.com/ajpelu/droughtevents/issues/17)).
+- New
+  [`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md)
+  computes, for each event of a reference configuration, the fraction of
+  alternative configurations in which an overlapping event is detected
+  (`robustness`) and the mean Jaccard index of event months
+  (`mean_jaccard`)
+  ([\#16](https://github.com/ajpelu/droughtevents/issues/16)).
+- New
+  [`plot_robustness()`](https://ajpelu.github.io/droughtevents/reference/plot_robustness.md)
+  plots
+  [`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md)
+  results: one bar per event, height = robustness, fill = mean Jaccard
+  index ([\#18](https://github.com/ajpelu/droughtevents/issues/18)).
+- New
+  [`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md)
+  finds the onset and peak of each event at a shorter time scale
+  (e.g. SPEI-3 for events detected with SPEI-12) and returns the lags in
+  months ([\#19](https://github.com/ajpelu/droughtevents/issues/19)).
+- `spei_granada` gains `spei1` and `spei3`; missing values are now `NA`
+  instead of `NaN`
+  ([\#20](https://github.com/ajpelu/droughtevents/issues/20)).
+- New example dataset `spei_pinus`: monthly SPEI for three *Pinus
+  sylvestris* sites (1950-2024)
+  ([\#22](https://github.com/ajpelu/droughtevents/issues/22)).
+- Datasets now document their license (ODbL v1.0, inherited from
+  SPEIbase).
+
+### Minor improvements
+
+- `d_severity` is now computed as `-sum(x)`. Results are identical for
+  non-pooled events with a negative `threshold`.
+- Stricter validation of `min_duration`: it must be a single integer \>=
+  1 ([\#14](https://github.com/ajpelu/droughtevents/issues/14)).
+- `data.table` is no longer a dependency
+  ([\#21](https://github.com/ajpelu/droughtevents/issues/21)).
+
 ## droughtevents 0.2.0
 
 ### Breaking changes

@@ -1,5 +1,69 @@
 # Changelog
 
+## droughtevents (development version)
+
+## droughtevents 0.1.1
+
+### Breaking changes
+
+- The `drought_assessment` column `lowest_spei` has been renamed to
+  `peak`, as the package works with any standardised drought index
+  ([\#4](https://github.com/ajpelu/droughtevents/issues/4),
+  [\#11](https://github.com/ajpelu/droughtevents/issues/11)).
+
+### Bug fixes
+
+- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  excluded the last month of each drought event. As a result, durations
+  were one month too short, intensity, severity and peak ignored the
+  last month, and true 2-month events were discarded. Results obtained
+  with version 0.1.0 should be recomputed
+  ([\#6](https://github.com/ajpelu/droughtevents/issues/6)).
+- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
+  built event bands and peak lines from the onset year and the peak
+  month, which shifted them by up to one year. They now use the actual
+  event dates ([\#7](https://github.com/ajpelu/droughtevents/issues/7)).
+
+### New features
+
+- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  now returns `date_start`, `date_end` and `date_peak` (class `Date`) in
+  `drought_assessment`
+  ([\#7](https://github.com/ajpelu/droughtevents/issues/7)).
+- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
+  gains `metric = "peak"`
+  ([\#11](https://github.com/ajpelu/droughtevents/issues/11)).
+- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
+  gains point_col to set the colour of severity points
+  ([\#5](https://github.com/ajpelu/droughtevents/issues/5)).
+
+### Deprecations
+
+- `add_drought_events(metric = "lowest_index")` is deprecated in favour
+  of `metric = "peak"`
+  ([\#11](https://github.com/ajpelu/droughtevents/issues/11)).
+
+### Minor improvements
+
+- [`plot_drought_ts()`](https://ajpelu.github.io/droughtevents/reference/plot_drought_ts.md)
+  places monthly bars at mid-month and, with `by_year = TRUE`, annual
+  bars on 1 July, so that bars and event bands align. Event bands are
+  drawn underneath the bars
+  ([\#8](https://github.com/ajpelu/droughtevents/issues/8)).
+- Documented the behaviour of
+  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  in edge cases: the threshold is exclusive (`x < threshold`), `NA`
+  values terminate an event, and ties at the peak return the first month
+  ([\#9](https://github.com/ajpelu/droughtevents/issues/9)).
+
+### Testing and infrastructure
+
+- Added unit tests for edge cases and a validation test against
+  [`lfstat::find_droughts()`](https://rdrr.io/pkg/lfstat/man/find_droughts.html)
+  on `spei_granada`
+  ([\#9](https://github.com/ajpelu/droughtevents/issues/9)).
+- Added GitHub Actions for R CMD check and test coverage.
+
 ## droughtevents 0.1.0
 
 CRAN release: 2026-06-30

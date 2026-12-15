@@ -19,6 +19,13 @@
   configuration, the fraction of alternative configurations in which an
   overlapping event is detected (`robustness`) and the mean Jaccard index
   of event months (`mean_jaccard`) (#16).
+* New `plot_robustness()` plots `drought_robustness()` results: one bar per
+  event, height = robustness, fill = mean Jaccard index (#18).
+* New `drought_timing()` finds the onset and peak of each event at a shorter
+  time scale (e.g. SPEI-3 for events detected with SPEI-12) and returns the
+  lags in months (#T).
+* `spei_granada` gains `spei1` and `spei3`; missing values are now `NA`
+  instead of `NaN` (#N).
 
 ## Minor improvements
 

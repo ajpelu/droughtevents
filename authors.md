@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/ajpelu/droughtevents/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/ajpelu/droughtevents/blob/v0.2.0/DESCRIPTION)
 
 Perez-Luque A (2026). *droughtevents: Identify and Characterize Drought
 Events from Drought Index Time Series*. R package version 0.2.0,

@@ -62,7 +62,7 @@ add_drought_events(
 
 - line_col:
 
-  Colour of vertical line (if used).
+  Color of vertical line (if used).
 
 - line_type:
 
@@ -70,7 +70,7 @@ add_drought_events(
 
 - pol_fill:
 
-  Fill colour of polygon (if used).
+  Fill color of polygon (if used).
 
 - pol_alpha:
 

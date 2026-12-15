@@ -33,9 +33,11 @@ add_drought_events(
 
 - drought_assessment:
 
-  A data frame with columns `minyear`, `month_peak`, `d_duration`,
-  `d_severity`, and others, as returned by
+  A data frame as returned by
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md).
+  Must contain `date_start`, `date_end` and `date_peak` (class `Date`),
+  plus the column used by `metric` when `which_events = "top"` and
+  `d_severity` when `show_severity = TRUE`.
 
 - which_events:
 

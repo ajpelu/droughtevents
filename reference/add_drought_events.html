@@ -68,8 +68,9 @@ labels or points can be added to indicate drought severity.</p>
 
 
 <dt id="arg-drought-assessment">drought_assessment<a class="anchor" aria-label="anchor" href="#arg-drought-assessment"></a></dt>
-<dd><p>A data frame with columns <code>minyear</code>, <code>month_peak</code>, <code>d_duration</code>,
-<code>d_severity</code>, and others, as returned by <code><a href="droughts.html">droughts()</a></code>.</p></dd>
+<dd><p>A data frame as returned by <code><a href="droughts.html">droughts()</a></code>. Must contain
+<code>date_start</code>, <code>date_end</code> and <code>date_peak</code> (class <code>Date</code>), plus the column used by
+<code>metric</code> when <code>which_events = "top"</code> and <code>d_severity</code> when <code>show_severity = TRUE</code>.</p></dd>
 
 
 <dt id="arg-which-events">which_events<a class="anchor" aria-label="anchor" href="#arg-which-events"></a></dt>

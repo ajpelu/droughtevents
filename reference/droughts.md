@@ -49,8 +49,10 @@ A named list with three elements:
 - `drought_events`: only the rows that are part of drought events
   (duration \>= `min_duration`).
 
-- `drought_assessment`: summary of each event, including duration,
-  intensity, severity, and timing.
+- `drought_assessment`: one row per event with its duration, intensity,
+  severity, peak (lowest index value), and timing (`date_start`,
+  `date_end`, `date_peak`, `month_peak`, `minyear`, `maxyear`,
+  `rangeDate`).
 
 ## Examples
 

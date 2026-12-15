@@ -79,7 +79,7 @@ tail(spei_granada)
 # Detect drought events using the 12-month SPEI
 droughts(spei_granada, vname = "spei12", threshold = -1.28)
 #> Drought Assessment Summary:
-#> # A tibble: 23 × 9
+#> # A tibble: 23 × 12
 #>    index_events d_duration d_intensity d_severity lowest_spei month_peak minyear
 #>           <int>      <dbl>       <dbl>      <dbl>       <dbl>      <dbl>   <dbl>
 #>  1            5         12       -1.88       22.5        -2.3         10    1945
@@ -93,5 +93,6 @@ droughts(spei_granada, vname = "spei12", threshold = -1.28)
 #>  9           31          2       -1.4         2.8        -1.4          3    1992
 #> 10           33         15       -1.79       26.9        -2.2         10    1994
 #> # ℹ 13 more rows
-#> # ℹ 2 more variables: maxyear <dbl>, rangeDate <chr>
+#> # ℹ 5 more variables: maxyear <dbl>, rangeDate <chr>, date_start <date>,
+#> #   date_end <date>, date_peak <date>
 ```

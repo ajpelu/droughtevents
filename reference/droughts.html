@@ -76,7 +76,9 @@ event to be considered a drought. Default is 2.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list with three elements:</p><ul><li><p><code>data</code>: the original data frame with drought flags and durations.</p></li>
 <li><p><code>drought_events</code>: only the rows that are part of drought events (duration &gt;= <code>min_duration</code>).</p></li>
-<li><p><code>drought_assessment</code>: summary of each event, including duration, intensity, severity, and timing.</p></li>
+<li><p><code>drought_assessment</code>: one row per event with its duration, intensity, severity,
+peak (lowest index value), and timing (<code>date_start</code>, <code>date_end</code>, <code>date_peak</code>,
+<code>month_peak</code>, <code>minyear</code>, <code>maxyear</code>, <code>rangeDate</code>).</p></li>
 </ul></div>
 
     <div class="section level2">

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">droughtevents</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,18 +32,45 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="droughtevents-development-version">droughtevents (development version)<a class="anchor" aria-label="anchor" href="#droughtevents-development-version"></a></h2>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="droughtevents-011">droughtevents 0.1.1<a class="anchor" aria-label="anchor" href="#droughtevents-011"></a></h2>
-<ul><li>Fixed: the last month of each drought event was excluded, which shortened durations by one month, biased intensity, severity and peak, and discarded true 2-month events.</li>
-<li>
-<code><a href="../reference/droughts.html">droughts()</a></code> now returns <code>date_start</code>, <code>date_end</code> and <code>date_peak</code> (class <code>Date</code>) in <code>drought_assessment</code>.</li>
-<li>Fixed: <code><a href="../reference/add_drought_events.html">add_drought_events()</a></code> built the event bands from the onset year and the peak month, shifting bands and peak lines by up to a year. Bands and lines now use the actual event dates (<a href="https://github.com/ajpelu/droughtevents/issues/2" class="external-link">#2</a>).</li>
-<li>
-<code><a href="../reference/plot_drought_ts.html">plot_drought_ts()</a></code> now places monthly bars at mid-month, so that bars and event bands align whatever day the input dates use.</li>
-<li>
-<code>plot_drought_ts(by_year = TRUE)</code> now centres annual bars on mid-year.”</li>
-<li>Added GitHub Actions (R CMD check, test coverage).</li>
-<li>Added validation test against <code><a href="https://rdrr.io/pkg/lfstat/man/find_droughts.html" class="external-link">lfstat::find_droughts()</a></code> on <code>spei_granada</code> (#).</li>
+<div class="section level3">
+<h3 id="breaking-changes-0-1-1">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-1-1"></a></h3>
+<ul><li>The <code>drought_assessment</code> column <code>lowest_spei</code> has been renamed to <code>peak</code>, as the package works with any standardised drought index (<a href="https://github.com/ajpelu/droughtevents/issues/11" class="external-link">#11</a>).</li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-1-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-1"></a></h3>
+<ul><li>
+<code><a href="../reference/droughts.html">droughts()</a></code> excluded the last month of each drought event. As a result, durations were one month too short, intensity, severity and peak ignored the last month, and true 2-month events were discarded. Results obtained with version 0.1.0 should be recomputed (<a href="https://github.com/ajpelu/droughtevents/issues/6" class="external-link">#6</a>).</li>
+<li>
+<code><a href="../reference/add_drought_events.html">add_drought_events()</a></code> built event bands and peak lines from the onset year and the peak month, which shifted them by up to one year. They now use the actual event dates (<a href="https://github.com/ajpelu/droughtevents/issues/7" class="external-link">#7</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-0-1-1">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-1"></a></h3>
+<ul><li>
+<code><a href="../reference/droughts.html">droughts()</a></code> now returns <code>date_start</code>, <code>date_end</code> and <code>date_peak</code> (class <code>Date</code>) in <code>drought_assessment</code> (<a href="https://github.com/ajpelu/droughtevents/issues/7" class="external-link">#7</a>).</li>
+<li>
+<code><a href="../reference/add_drought_events.html">add_drought_events()</a></code> gains <code>metric = "peak"</code> (<a href="https://github.com/ajpelu/droughtevents/issues/11" class="external-link">#11</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecations-0-1-1">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-0-1-1"></a></h3>
+<ul><li>
+<code>add_drought_events(metric = "lowest_index")</code> is deprecated in favour of <code>metric = "peak"</code> (<a href="https://github.com/ajpelu/droughtevents/issues/11" class="external-link">#11</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-0-1-1">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-0-1-1"></a></h3>
+<ul><li>
+<code><a href="../reference/plot_drought_ts.html">plot_drought_ts()</a></code> places monthly bars at mid-month and, with <code>by_year = TRUE</code>, annual bars on 1 July, so that bars and event bands align. Event bands are drawn underneath the bars (<a href="https://github.com/ajpelu/droughtevents/issues/8" class="external-link">#8</a>).</li>
+<li>Documented the behaviour of <code><a href="../reference/droughts.html">droughts()</a></code> in edge cases: the threshold is exclusive (<code>x &lt; threshold</code>), <code>NA</code> values terminate an event, and ties at the peak return the first month (<a href="https://github.com/ajpelu/droughtevents/issues/9" class="external-link">#9</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="testing-and-infrastructure-0-1-1">Testing and infrastructure<a class="anchor" aria-label="anchor" href="#testing-and-infrastructure-0-1-1"></a></h3>
+<ul><li>Added unit tests for edge cases and a validation test against <code><a href="https://rdrr.io/pkg/lfstat/man/find_droughts.html" class="external-link">lfstat::find_droughts()</a></code> on <code>spei_granada</code> (<a href="https://github.com/ajpelu/droughtevents/issues/9" class="external-link">#9</a>).</li>
+<li>Added GitHub Actions for R CMD check and test coverage.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="droughtevents-010">droughtevents 0.1.0<a class="anchor" aria-label="anchor" href="#droughtevents-010"></a></h2><p class="text-muted">CRAN release: 2026-06-30</p>
 <ul><li>Initial CRAN submission.</li>

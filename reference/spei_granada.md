@@ -80,18 +80,18 @@ tail(spei_granada)
 droughts(spei_granada, vname = "spei12", threshold = -1.28)
 #> Drought Assessment Summary:
 #> # A tibble: 23 × 12
-#>    index_events d_duration d_intensity d_severity lowest_spei month_peak minyear
-#>           <int>      <dbl>       <dbl>      <dbl>       <dbl>      <dbl>   <dbl>
-#>  1            5         12       -1.88       22.5        -2.3         10    1945
-#>  2            9          5       -1.42        7.1        -1.6          5    1949
-#>  3           13          3       -1.43        4.3        -1.5         12    1950
-#>  4           15          2       -1.35        2.7        -1.4          9    1953
-#>  5           21          3       -1.37        4.1        -1.4          6    1965
-#>  6           23          2       -1.45        2.9        -1.6          3    1981
-#>  7           27          2       -1.55        3.1        -1.8         11    1981
-#>  8           29          2       -1.35        2.7        -1.4         10    1983
-#>  9           31          2       -1.4         2.8        -1.4          3    1992
-#> 10           33         15       -1.79       26.9        -2.2         10    1994
+#>    index_events d_duration d_intensity d_severity  peak month_peak minyear
+#>           <int>      <dbl>       <dbl>      <dbl> <dbl>      <dbl>   <dbl>
+#>  1            5         12       -1.88       22.5  -2.3         10    1945
+#>  2            9          5       -1.42        7.1  -1.6          5    1949
+#>  3           13          3       -1.43        4.3  -1.5         12    1950
+#>  4           15          2       -1.35        2.7  -1.4          9    1953
+#>  5           21          3       -1.37        4.1  -1.4          6    1965
+#>  6           23          2       -1.45        2.9  -1.6          3    1981
+#>  7           27          2       -1.55        3.1  -1.8         11    1981
+#>  8           29          2       -1.35        2.7  -1.4         10    1983
+#>  9           31          2       -1.4         2.8  -1.4          3    1992
+#> 10           33         15       -1.79       26.9  -2.2         10    1994
 #> # ℹ 13 more rows
 #> # ℹ 5 more variables: maxyear <dbl>, rangeDate <chr>, date_start <date>,
 #> #   date_end <date>, date_peak <date>

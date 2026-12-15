@@ -44,7 +44,7 @@ test_that("threshold is numeric", {
 test_that("min_duration is numeric", {
   expect_error(
     droughts(df = make_drought_df(), vname = "index", threshold = -1, min_duration = "dos"),
-    "min_duration.*must be a numeric value"
+    "min_duration"
   )
 })
 
@@ -95,9 +95,13 @@ test_that("min_duration controls the minimum length required for an event", {
   result_default <- droughts(df = df, vname = "index", threshold = -1)
   expect_equal(nrow(result_default$drought_assessment), 1)
 
-  # if min_duration = 3, the event is_drought = 1,1) ya NO debería contar
+  # with min_duration = 3, the 3-month event is still kept
   result_strict <- droughts(df = df, vname = "index", threshold = -1, min_duration = 3)
   expect_equal(nrow(result_strict$drought_assessment), 1)
+
+  # with min_duration = 4, it is dropped
+  result_stricter <- droughts(df = df, vname = "index", threshold = -1, min_duration = 4)
+  expect_equal(nrow(result_stricter$drought_assessment), 0)
 })
 
 test_that("duration, peak and severity include the last month of each event", {
@@ -158,3 +162,15 @@ test_that("min_duration = 1 keeps single-month events", {
   r <- droughts(make_series(c(0, -1.5, 0, -1.5, -1.5, 0)), vname = "v", threshold = -1.28, min_duration = 1)$drought_assessment
   expect_equal(r$d_duration, c(1, 2))
 })
+
+
+test_that("invalid min_duration gives an error", {
+  for (bad in list(0, -1, 1.5, NA, c(2, 3), "2")) {
+    expect_error(
+      droughts(df = make_drought_df(), vname = "index", threshold = -1,
+               min_duration = bad),
+      "min_duration"
+    )
+  }
+})
+

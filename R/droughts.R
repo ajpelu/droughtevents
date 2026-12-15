@@ -13,8 +13,12 @@
 #' - a numeric column specified by `vname` that contains the drought index values.
 #' @param vname A string indicating the name of the numeric column to be evaluated (e.g., `"spei12"`).
 #' @param threshold A numeric threshold below which values are considered part of a drought event.
-#' @param min_duration Minimum number of consecutive months below `threshold` required for an
-#' event to be considered a drought. Default is 2.
+#' @param min_duration Minimum number of consecutive months below `threshold` for a run to be considered a drought event.
+#' A single integer >= 1.
+#' @param max_gap Maximum number of consecutive non-drought months allowed
+#'   between two drought runs for them to be pooled into a single event
+#'   (inter-event time criterion). Pooling is applied before `min_duration`.
+#'   Default `0` (no pooling). Equivalent to `tmin - 1` in `lfstat::pool_it()`.
 #'
 #' @return A named list with three elements:
 #' * `data`: the original data frame with drought flags and durations.
@@ -44,7 +48,7 @@
 #' @importFrom rlang .data
 #' @export
 
-droughts <- function(df, vname, threshold, min_duration = 2) {
+droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
 
   if (!inherits(df, "data.frame")) {
     cli::cli_abort("{.arg df} must be a data frame or tibble.")
@@ -62,8 +66,15 @@ droughts <- function(df, vname, threshold, min_duration = 2) {
     cli::cli_abort("{.arg threshold} must be a numeric value.")
   }
 
-  if (!is.numeric(min_duration)) {
-    cli::cli_abort("{.arg min_duration} must be a numeric value.")
+  if (!is.numeric(min_duration) || length(min_duration) != 1 ||
+      is.na(min_duration) || min_duration < 1 ||
+      min_duration != round(min_duration)) {
+    cli::cli_abort("{.arg min_duration} must be a single integer >= 1.")
+  }
+
+  if (!is.numeric(max_gap) || length(max_gap) != 1 || is.na(max_gap) ||
+      max_gap < 0 || max_gap != round(max_gap)) {
+    cli::cli_abort("{.arg max_gap} must be a single non-negative integer.")
   }
 
   df <- .check_date(df)

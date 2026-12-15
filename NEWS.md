@@ -33,6 +33,7 @@
   non-pooled events with a negative `threshold`.
 * Stricter validation of `min_duration`: it must be a single integer >= 1
   (#14).
+* `data.table` is no longer a dependency (#21).
 
 # droughtevents 0.2.0
 

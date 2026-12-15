@@ -92,3 +92,13 @@ test_that("print.droughts returns x invisibly", {
   result <- make_drought_result()
   expect_invisible(print(result))
 })
+
+test_that(".rleid numbers runs of equal values", {
+  expect_equal(.rleid(c(0, 0, 1, 1, 1, 0)), c(1, 1, 2, 2, 2, 3))
+  expect_equal(.rleid(c(TRUE, FALSE, FALSE, TRUE)), c(1, 2, 2, 3))
+  expect_equal(.rleid(numeric(0)), integer(0))
+})
+
+test_that(".rleid treats consecutive NA as one run", {
+  expect_equal(.rleid(c(1, NA, NA, 1, 0)), c(1, 2, 2, 3, 4))
+})

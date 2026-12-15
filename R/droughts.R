@@ -100,7 +100,6 @@
 #'
 #' @importFrom lubridate make_date
 #' @importFrom dplyr mutate group_by summarise filter ungroup
-#' @importFrom data.table rleid
 #' @importFrom rlang .data
 #' @export
 
@@ -143,7 +142,7 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
 
   # Runs of consecutive drought / non-drought months
   events_computation <- aux |>
-    dplyr::mutate(run_id = data.table::rleid(.data$is_drought))
+    dplyr::mutate(run_id = .rleid(.data$is_drought))
 
   # Inter-event time (IT) pooling: a non-drought run of length <= max_gap
   # between two drought runs is merged into a single event.
@@ -166,7 +165,7 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
     dplyr::left_join(dplyr::select(runs, "run_id", "bridge"), by = "run_id") |>
     dplyr::mutate(
       in_event = .data$is_drought %in% 1 | .data$bridge,
-      index_events = data.table::rleid(.data$in_event)
+      index_events = .rleid(.data$in_event)
     ) |>
     dplyr::group_by(.data$index_events) |>
     dplyr::mutate(drought_duration = ifelse(.data$in_event, dplyr::n(), 0)) |>

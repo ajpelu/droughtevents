@@ -41,3 +41,12 @@ print.droughts <- function(x, ...) {
   print(x$drought_assessment, ...)
   invisible(x)
 }
+
+# Run-length id: consecutive equal values get the same id.
+# Consecutive NA values form one run (same behaviour as data.table::rleid).
+.rleid <- function(x) {
+  n <- length(x)
+  if (n == 0) return(integer(0))
+  key <- ifelse(is.na(x), "<NA>", as.character(x))
+  as.integer(cumsum(c(TRUE, key[-1] != key[-n])))
+}

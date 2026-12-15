@@ -24,7 +24,6 @@ URL: https://github.com/ajpelu/droughtevents, https://ajpelu.github.io/droughtev
 BugReports: https://github.com/ajpelu/droughtevents/issues
 Imports: 
     cli,
-    data.table,
     dplyr,
     ggplot2,
     lifecycle,

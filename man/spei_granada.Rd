@@ -7,8 +7,7 @@
 \format{
 A tibble with 1,483 rows and 7 columns:
 \describe{
-\item{date}{Date (class \code{Date}), monthly from 1901-06-16 to 2024-12-16.
-Dates fall on day 16 of each month, as in SPEIbase.}
+\item{date}{Date (class \code{Date}), monthly from 1901-06 to 2024-12. Dates are mid-month, as in SPEIbase (day 16; day 15 in February).}
 \item{spei1}{SPEI at the 1-month time scale.}
 \item{spei3}{SPEI at the 3-month time scale.}
 \item{spei6}{SPEI at the 6-month time scale.}
@@ -27,7 +26,7 @@ spei_granada
 \description{
 Monthly Standardised Precipitation-Evapotranspiration Index (SPEI) for the
 0.5° grid cell centred at lat 37.25, lon -3.75 (Granada, SE Spain), at six
-time scales (1, 3, 6, 12, 24 and 48 months), extracted from SPEIbase vX.X.
+time scales (1, 3, 6, 12, 24 and 48 months), extracted from SPEIbase v2.11.
 SPEI is a multi-scalar drought index based on the climatic water balance
 (precipitation minus potential evapotranspiration); negative values
 indicate drier-than-average conditions.
@@ -37,6 +36,14 @@ peak of events detected at longer scales (see \code{\link[=drought_timing]{droug
 Longer time scales need that many months of prior data, so \code{spei12},
 \code{spei24} and \code{spei48} are \code{NA} at the start of the series.
 }
+\section{License}{
+
+Data derived from SPEIbase, which is made available under the Open
+Database License (ODbL) v1.0, \url{https://opendatacommons.org/licenses/odbl/1-0/}.
+This subset is also distributed under the ODbL v1.0. Any public use must
+cite the SPEIbase references below. The package code is licensed under MIT.
+}
+
 \examples{
 data(spei_granada)
 tail(spei_granada)

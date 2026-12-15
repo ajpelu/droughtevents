@@ -23,9 +23,12 @@
   event, height = robustness, fill = mean Jaccard index (#18).
 * New `drought_timing()` finds the onset and peak of each event at a shorter
   time scale (e.g. SPEI-3 for events detected with SPEI-12) and returns the
-  lags in months (#T).
+  lags in months (#19).
 * `spei_granada` gains `spei1` and `spei3`; missing values are now `NA`
-  instead of `NaN` (#N).
+  instead of `NaN` (#20).
+* New example dataset `spei_pinus`: monthly SPEI for three *Pinus sylvestris*
+  sites (1950-2024) (#22).
+* Datasets now document their license (ODbL v1.0, inherited from SPEIbase).
 
 ## Minor improvements
 

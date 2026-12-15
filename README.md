@@ -65,21 +65,22 @@ data(spei_granada)
 result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
 
 result$drought_assessment
-#> # A tibble: 23 × 12
-#>    index_events d_duration d_intensity d_severity  peak month_peak minyear
-#>           <int>      <dbl>       <dbl>      <dbl> <dbl>      <dbl>   <dbl>
-#>  1            5         12       -1.88       22.5  -2.3         10    1945
-#>  2            9          5       -1.42        7.1  -1.6          5    1949
-#>  3           13          3       -1.43        4.3  -1.5         12    1950
-#>  4           15          2       -1.35        2.7  -1.4          9    1953
-#>  5           21          3       -1.37        4.1  -1.4          6    1965
-#>  6           23          2       -1.45        2.9  -1.6          3    1981
-#>  7           27          2       -1.55        3.1  -1.8         11    1981
-#>  8           29          2       -1.35        2.7  -1.4         10    1983
-#>  9           31          2       -1.4         2.8  -1.4          3    1992
-#> 10           33         15       -1.79       26.9  -2.2         10    1994
+#> # A tibble: 23 × 15
+#>    index_events d_duration d_duration_dry n_pooled d_intensity d_severity
+#>           <int>      <int>          <dbl>    <int>       <dbl>      <dbl>
+#>  1            4         12             12        1       -1.88       22.5
+#>  2            8          5              5        1       -1.42        7.1
+#>  3           12          3              3        1       -1.43        4.3
+#>  4           14          2              2        1       -1.35        2.7
+#>  5           20          3              3        1       -1.37        4.1
+#>  6           22          2              2        1       -1.45        2.9
+#>  7           26          2              2        1       -1.55        3.1
+#>  8           28          2              2        1       -1.35        2.7
+#>  9           30          2              2        1       -1.4         2.8
+#> 10           32         15             15        1       -1.79       26.9
 #> # ℹ 13 more rows
-#> # ℹ 5 more variables: maxyear <dbl>, rangeDate <chr>, date_start <date>,
+#> # ℹ 9 more variables: d_severity_dry <dbl>, peak <dbl>, month_peak <dbl>,
+#> #   minyear <dbl>, maxyear <dbl>, rangeDate <chr>, date_start <date>,
 #> #   date_end <date>, date_peak <date>
 ```
 
@@ -148,4 +149,7 @@ Precipitation Evapotranspiration Index. *Journal of Climate*, 23(7),
 
 ## License
 
-MIT - Antonio J. Pérez-Luque. See LICENSE.md.
+The package code is released under the MIT license. The example datasets
+(`spei_granada`, `spei_pinus`) are derived from SPEIbase and are
+distributed under the [Open Database License (ODbL)
+v1.0](https://opendatacommons.org/licenses/odbl/1-0/).

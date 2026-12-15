@@ -15,7 +15,8 @@ add_drought_events(
   line_type = "dashed",
   pol_fill = "gray70",
   pol_alpha = 0.5,
-  show_severity = FALSE
+  show_severity = FALSE,
+  point_col = "black"
 )
 }
 \arguments{
@@ -43,6 +44,8 @@ add_drought_events(
 \item{pol_alpha}{Transparency of polygon fill.}
 
 \item{show_severity}{Logical. If \code{TRUE}, plots a point and label for severity at top of each event.}
+
+\item{point_col}{Fill colour of the severity points (used only when \code{show_severity = TRUE}). Default is \code{"black"}.}
 }
 \value{
 A modified \code{ggplot} object.

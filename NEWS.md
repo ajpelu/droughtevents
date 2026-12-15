@@ -4,7 +4,7 @@
 
 ## Breaking changes
 
-* The `drought_assessment` column `lowest_spei` has been renamed to `peak`, as the package works with any standardised drought index (#11).
+* The `drought_assessment` column `lowest_spei` has been renamed to `peak`, as the package works with any standardised drought index (#4, #11).
 
 ## Bug fixes
 
@@ -17,6 +17,7 @@
 
 * `droughts()` now returns `date_start`, `date_end` and `date_peak` (class `Date`) in `drought_assessment` (#7).
 * `add_drought_events()` gains `metric = "peak"` (#11).
+* `add_drought_events()` gains point_col to set the colour of severity points (#5). 
 
 ## Deprecations
 

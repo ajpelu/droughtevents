@@ -448,3 +448,23 @@ test_that("metric = 'lowest_index' is deprecated but still works", {
   )
 })
 
+test_that("point_col is a string", {
+  expect_error(
+    add_drought_events(
+      p = make_base_plot(),
+      drought_assessment = make_drought_assessment(),
+      show_severity = TRUE,
+      point_col = 1
+    ),
+    "must be a single character string"
+  )
+})
+
+test_that("point_col sets the fill colour of the severity points", {
+  p  <- make_base_plot()
+  da <- make_drought_assessment()
+  result <- add_drought_events(p, da, type = "line", show_severity = TRUE, point_col = "darkred")
+  fills <- unlist(lapply(result$layers, function(l) l$aes_params$fill))
+  expect_true("darkred" %in% fills)
+})
+

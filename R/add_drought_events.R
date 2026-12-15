@@ -18,6 +18,7 @@
 #' @param pol_fill Fill color of polygon (if used).
 #' @param pol_alpha Transparency of polygon fill.
 #' @param show_severity Logical. If `TRUE`, plots a point and label for severity at top of each event.
+#' @param point_col Fill colour of the severity points (used only when `show_severity = TRUE`). Default is `"black"`.
 #'
 #' @return A modified `ggplot` object.
 #'
@@ -54,7 +55,8 @@ add_drought_events <- function(p,
                                line_type = "dashed",
                                pol_fill = "gray70",
                                pol_alpha = 0.5,
-                               show_severity = FALSE
+                               show_severity = FALSE,
+                               point_col = "black"
                                ) {
 
   which_events <- match.arg(which_events)
@@ -109,6 +111,10 @@ add_drought_events <- function(p,
 
   if (!is.character(pol_fill) || length(pol_fill) != 1) {
     cli::cli_abort("{.arg pol_fill} must be a single character string (a valid color).")
+  }
+
+  if (!is.character(point_col) || length(point_col) != 1) {
+    cli::cli_abort("{.arg point_col} must be a single character string (a valid color).")
   }
 
   # check column for top events filtering
@@ -213,7 +219,7 @@ add_drought_events <- function(p,
         y = y_max * 0.95,
         size = scaled_size,
         shape = 21,
-        fill = "black"
+        fill = point_col
       ) +
         ggplot2::annotate(
           "text",

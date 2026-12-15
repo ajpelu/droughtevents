@@ -64,7 +64,7 @@ add_drought_events <- function(p,
 
   if (metric == "lowest_index") {
     lifecycle::deprecate_warn(
-      "0.1.1",
+      "0.2.0",
       I('`add_drought_events(metric = "lowest_index")`'),
       I('`add_drought_events(metric = "peak")`')
     )

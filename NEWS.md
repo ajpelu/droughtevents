@@ -1,6 +1,6 @@
 # droughtevents (development version)
 
-# droughtevents 0.1.1
+# droughtevents 0.2.0
 
 ## Breaking changes
 

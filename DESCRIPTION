@@ -1,6 +1,6 @@
 Package: droughtevents
 Title: Identify and Characterize Drought Events from Drought Index Time Series
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R: 
     person("Antonio Jesus", "Perez-Luque", , "ajpelu@gmail.com", role = c("cre", "aut", "cph"),
            comment = c(ORCID = "0000-0002-1747-0469"))

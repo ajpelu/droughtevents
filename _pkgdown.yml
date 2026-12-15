@@ -3,13 +3,25 @@ template:
   bootstrap: 5
 
 reference:
-- title: "Detect drought events"
+- title: "Detect and characterise drought events"
   contents:
   - droughts
-- title: "Visualize drought events"
+
+- title: "Sensitivity, robustness and timing"
+  desc: Assess how events depend on detection parameters and time scale.
+  contents:
+  - drought_sensitivity
+  - drought_robustness
+  - drought_timing
+
+- title: "Visualisation"
   contents:
   - plot_drought_ts
   - add_drought_events
-- title: "Data"
+  - plot_sensitivity
+  - plot_robustness
+
+- title: "Datasets"
   contents:
   - spei_granada
+  - spei_pinus

@@ -1,9 +1,9 @@
 # Detect and summarize drought events from SPEI droughts index time series
 
-Identifies drought events in a time series when a given index (e.g.,
-SPEI) falls below a specified threshold for at least two consecutive
-months. Returns the processed dataset, the detected drought events, and
-a summary of their characteristics.
+Identifies drought events following run theory: an event is a run of
+consecutive months in which the index falls below `threshold`, lasting
+at least `min_duration` months. Returns the processed dataset, the
+detected drought events, and a summary of their characteristics.
 
 ## Usage
 
@@ -53,6 +53,24 @@ A named list with three elements:
   severity, peak (lowest index value), and timing (`date_start`,
   `date_end`, `date_peak`, `month_peak`, `minyear`, `maxyear`,
   `rangeDate`).
+
+## Details
+
+- A month is classified as drought when the index is strictly below
+  `threshold` (`x < threshold`); values equal to the threshold are not
+  drought.
+
+- Missing values (`NA`) terminate a drought event. Gaps are not
+  interpolated.
+
+- If the minimum index value occurs in more than one month of an event,
+  `date_peak` and `month_peak` refer to the first of them.
+
+- Events at the start or end of the series are kept, even if they may be
+  truncated.
+
+- If no event is detected, `drought_assessment` is an empty data frame
+  with all columns.
 
 ## Examples
 

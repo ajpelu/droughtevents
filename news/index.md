@@ -19,6 +19,10 @@
   align whatever day the input dates use.
 - `plot_drought_ts(by_year = TRUE)` now centres annual bars on
   mid-year.”
+- Added GitHub Actions (R CMD check, test coverage).
+- Added validation test against
+  [`lfstat::find_droughts()`](https://rdrr.io/pkg/lfstat/man/find_droughts.html)
+  on `spei_granada` (#).
 
 ## droughtevents 0.1.0
 

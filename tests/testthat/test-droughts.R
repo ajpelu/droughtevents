@@ -62,7 +62,7 @@ test_that("droughts detects exactly one drought event with correct stats", {
 
   expect_equal(nrow(da), 1)
   expect_equal(da$d_duration, 3)
-  expect_equal(da$lowest_spei, -2)
+  expect_equal(da$peak, -2)
   expect_equal(da$minyear, 1990)
   expect_equal(da$month_peak, 5)
 })
@@ -108,7 +108,7 @@ test_that("duration, peak and severity include the last month of each event", {
   r <- droughts(x, vname = "v", threshold = -1.28, min_duration = 2)$drought_assessment
   expect_equal(nrow(r), 2)
   expect_equal(r$d_duration, c(3, 3))
-  expect_equal(r$lowest_spei, c(-1.9, -2.0))  # peak of the 2nd event is its last month
+  expect_equal(r$peak, c(-1.9, -2.0))  # peak of the 2nd event is its last month
   expect_equal(r$d_severity, c(5.0, 4.7))
 })
 

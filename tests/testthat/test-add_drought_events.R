@@ -17,7 +17,7 @@ make_drought_assessment <- function() {
     d_duration   = c(4, 6, 2),
     d_severity   = c(1.5, 3.2, 0.8),
     d_intensity  = c(0.5, 1.1, 0.3),
-    lowest_spei  = c(-1.5, -2.3, -0.9),
+    peak  = c(-1.5, -2.3, -0.9),
     date_start   = as.Date(c("1990-01-01", "1995-05-01", "2000-10-01")),
     date_end     = as.Date(c("1990-04-01", "1995-10-01", "2000-11-01")),
     date_peak    = as.Date(c("1990-03-01", "1995-07-01", "2000-11-01"))
@@ -285,12 +285,12 @@ test_that("errors if the metric column is missing, for each metric option", {
     "requires column.*d_intensity"
   )
 
-  # lowest_index -> lowest_spei
+  # peak -> peak
   da <- base_da
-  da$lowest_spei <- NULL
+  da$peak <- NULL
   expect_error(
-    add_drought_events(p, da, which_events = "top", metric = "lowest_index"),
-    "requires column.*lowest_spei"
+    add_drought_events(p, da, which_events = "top", metric = "peak"),
+    "requires column.*peak"
   )
 })
 
@@ -390,11 +390,11 @@ test_that("which_events = 'top' actually keeps the highest-severity events", {
   expect_false("2000-11-16" %in% plotted_dates)
 })
 
-test_that("metric = 'lowest_index' works in the happy path", {
+test_that("metric = 'peak' works in the happy path", {
   p <- make_base_plot()
   da <- make_drought_assessment()
   expect_no_error(
-    add_drought_events(p, da, which_events = "top", metric = "lowest_index", top_n = 2, type = "line")
+    add_drought_events(p, da, which_events = "top", metric = "peak", top_n = 2, type = "line")
   )
 })
 
@@ -439,3 +439,12 @@ test_that("drought bands are drawn underneath the bars", {
   expect_true(all(geoms[seq_len(nrow(da))] == "GeomRect"))
   expect_equal(geoms[length(geoms)], "GeomCol")
 })
+
+test_that("metric = 'lowest_index' is deprecated but still works", {
+  p  <- make_base_plot()
+  da <- make_drought_assessment()
+  lifecycle::expect_deprecated(
+    add_drought_events(p, da, which_events = "top", metric = "lowest_index", top_n = 2, type = "line")
+  )
+})
+

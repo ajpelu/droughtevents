@@ -25,8 +25,8 @@ knitr::opts_chunk$set(
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![](https://cranlogs.r-pkg.org/badges/grand-total/droughtevents)](https://cranlogs.r-pkg.org/badges/grand-total/droughtevents)
-[![License: GPL
-v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: MIT
+v3](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![R-CMD-check](https://github.com/ajpelu/droughtevents/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ajpelu/droughtevents/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
@@ -36,11 +36,17 @@ v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/li
 events from drought-related index time series (e.g., SPEI, SPI). Given a
 time series and a threshold, the package identifies periods of sustained
 below-threshold values, computes summary statistics for each event
-(duration, intensity, severity, timing), and offers `ggplot2`-based
+(duration, intensity, severity, peak, and timing), and offers `ggplot2`-based
 plotting functions to visualize the time series and highlight the
 detected events.
 
 ## Installation
+
+Install the released version from CRAN:
+
+``` r
+install.packages("droughtevents")
+```
 
 You can install the development version of `droughtevents` from
 [GitHub](https://github.com/) with:
@@ -76,7 +82,8 @@ The returned object is a named list with three elements:
 - `data`: the original data, with drought flags and durations added.
 - `drought_events`: only the rows that belong to a detected drought event.
 - `drought_assessment`: one row per event, with its duration, intensity,
-  severity, and timing.
+  severity, peak (lowest index value) and timing (`date_start`, `date_end`,
+  `date_peak`).
 
 ### Plot the time series
 
@@ -95,7 +102,7 @@ plot_drought_ts(spei_granada, vname = "spei12", by_year = TRUE)
 
 ### Highlight drought events on the plot
 
-`add_drought_events()` overlays the detected events on top of a plot
+`add_drought_events()` adds the detected events to a plot 
 created with `plot_drought_ts()`, as shaded bands or vertical lines, or
 both. 
 
@@ -128,4 +135,4 @@ Precipitation Evapotranspiration Index. *Journal of Climate*, 23(7),
 
 ## License
 
-<!-- Add your license here, e.g. MIT, GPL-3 -->
+MIT - Antonio J. Pérez-Luque. See LICENSE.md.

@@ -8,7 +8,7 @@ add_drought_events(
   p,
   drought_assessment,
   which_events = c("all", "top"),
-  metric = c("duration", "severity", "intensity", "lowest_index"),
+  metric = c("duration", "severity", "intensity", "peak", "lowest_index"),
   top_n = 5,
   type = c("line", "polygon", "both"),
   line_col = "black",
@@ -28,7 +28,7 @@ add_drought_events(
 \item{which_events}{Display \code{"all"} droughts or only the \code{"top"} events.}
 
 \item{metric}{If \code{which_events = "top"}, use this column to rank events. Options:
-\code{"duration"}, \code{"severity"}, \code{"intensity"}, \code{"lowest_index"}.}
+\code{"duration"}, \code{"severity"}, \code{"intensity"}, \code{"peak"} (minimum index value; \code{"lowest_index"} is deprecated)"`.}
 
 \item{top_n}{Number of top events to display when \code{which_events = "top"}. Default to 5.}
 

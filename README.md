@@ -15,8 +15,9 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![](https://cranlogs.r-pkg.org/badges/grand-total/droughtevents)](https://cranlogs.r-pkg.org/badges/grand-total/droughtevents)
-[![License: GPL
-v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: MIT
+v3](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![R-CMD-check](https://github.com/ajpelu/droughtevents/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ajpelu/droughtevents/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Overview
@@ -25,11 +26,17 @@ v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/li
 drought events from drought-related index time series (e.g., SPEI, SPI).
 Given a time series and a threshold, the package identifies periods of
 sustained below-threshold values, computes summary statistics for each
-event (duration, intensity, severity, timing), and offers
+event (duration, intensity, severity, peak, and timing), and offers
 `ggplot2`-based plotting functions to visualize the time series and
 highlight the detected events.
 
 ## Installation
+
+Install the released version from CRAN:
+
+``` r
+install.packages("droughtevents")
+```
 
 You can install the development version of `droughtevents` from
 [GitHub](https://github.com/) with:
@@ -58,27 +65,22 @@ data(spei_granada)
 result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
 
 result$drought_assessment
-#> # A tibble: 17 × 9
-#>    index_events d_duration d_intensity d_severity lowest_spei month_peak minyear
-#>           <int>      <dbl>       <dbl>      <dbl>       <dbl>      <dbl>   <dbl>
-#>  1            3         11       -1.93       21.2        -2.3         10    1945
-#>  2            5          4       -1.45        5.8        -1.6          5    1949
-#>  3            7          2       -1.45        2.9        -1.5         12    1950
-#>  4           11          2       -1.35        2.7        -1.4          6    1965
-#>  5           21         14       -1.83       25.6        -2.2         10    1994
-#>  6           23          9       -1.63       14.7        -1.9          6    1998
-#>  7           27          7       -1.64       11.5        -1.7          7    2005
-#>  8           29          9       -1.92       17.3        -2.2          8    2012
-#>  9           31          5       -1.38        6.9        -1.5          5    2014
-#> 10           33          5       -1.64        8.2        -1.9          3    2015
-#> 11           35          3       -1.5         4.5        -1.7         10    2016
-#> 12           37         11       -1.6        17.6        -2.1         12    2017
-#> 13           39         11       -1.7        18.7        -2           10    2019
-#> 14           41          2       -1.5         3          -1.7         12    2020
-#> 15           43         21       -1.58       33.2        -2.1          1    2021
-#> 16           45         12       -1.91       22.9        -2.4          1    2023
-#> 17           47          5       -1.54        7.7        -1.7          9    2024
-#> # ℹ 2 more variables: maxyear <dbl>, rangeDate <chr>
+#> # A tibble: 23 × 12
+#>    index_events d_duration d_intensity d_severity  peak month_peak minyear
+#>           <int>      <dbl>       <dbl>      <dbl> <dbl>      <dbl>   <dbl>
+#>  1            5         12       -1.88       22.5  -2.3         10    1945
+#>  2            9          5       -1.42        7.1  -1.6          5    1949
+#>  3           13          3       -1.43        4.3  -1.5         12    1950
+#>  4           15          2       -1.35        2.7  -1.4          9    1953
+#>  5           21          3       -1.37        4.1  -1.4          6    1965
+#>  6           23          2       -1.45        2.9  -1.6          3    1981
+#>  7           27          2       -1.55        3.1  -1.8         11    1981
+#>  8           29          2       -1.35        2.7  -1.4         10    1983
+#>  9           31          2       -1.4         2.8  -1.4          3    1992
+#> 10           33         15       -1.79       26.9  -2.2         10    1994
+#> # ℹ 13 more rows
+#> # ℹ 5 more variables: maxyear <dbl>, rangeDate <chr>, date_start <date>,
+#> #   date_end <date>, date_peak <date>
 ```
 
 The returned object is a named list with three elements:
@@ -87,7 +89,8 @@ The returned object is a named list with three elements:
 - `drought_events`: only the rows that belong to a detected drought
   event.
 - `drought_assessment`: one row per event, with its duration, intensity,
-  severity, and timing.
+  severity, peak (lowest index value) and timing (`date_start`,
+  `date_end`, `date_peak`).
 
 ### Plot the time series
 
@@ -110,9 +113,8 @@ plot_drought_ts(spei_granada, vname = "spei12", by_year = TRUE)
 
 ### Highlight drought events on the plot
 
-`add_drought_events()` overlays the detected events on top of a plot
-created with `plot_drought_ts()`, as shaded bands or vertical lines, or
-both.
+`add_drought_events()` adds the detected events to a plot created with
+`plot_drought_ts()`, as shaded bands or vertical lines, or both.
 
 ``` r
 p <- plot_drought_ts(spei_granada, vname = "spei12", title = "SPEI-12 Time Series")
@@ -146,4 +148,4 @@ Precipitation Evapotranspiration Index. *Journal of Climate*, 23(7),
 
 ## License
 
-<!-- Add your license here, e.g. MIT, GPL-3 -->
+MIT - Antonio J. Pérez-Luque. See LICENSE.md.

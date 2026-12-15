@@ -1,7 +1,7 @@
 # Plot Drought Index Time Series with Positive/Negative Bars
 
 Creates a bar plot of a drought-related time series (e.g., SPEI or SPI),
-where values above and below zero are colored differently. Optionally,
+where values above and below zero are coloured differently. Optionally,
 the time series can be aggregated and displayed by year.
 
 ## Usage
@@ -42,15 +42,15 @@ plot_drought_ts(
 
 - pos_color:
 
-  Color used for positive values (default is `"blue"`).
+  Colour used for positive values (default is `"blue"`).
 
 - neg_color:
 
-  Color used for negative values (default is `"red"`).
+  Colour used for negative values (default is `"red"`).
 
 - zero_line_color:
 
-  Color of the horizontal line at zero (default is `"black"`).
+  Colour of the horizontal line at zero (default is `"black"`).
 
 - zero_line_linetype:
 

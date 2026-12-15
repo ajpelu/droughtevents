@@ -2,13 +2,15 @@
 
 Identifies drought events following run theory: an event is a run of
 consecutive months in which the index falls below `threshold`, lasting
-at least `min_duration` months. Returns the processed dataset, the
-detected drought events, and a summary of their characteristics.
+at least `min_duration` months. Optionally, drought runs separated by
+short non-drought periods can be pooled into a single event (`max_gap`).
+Returns the processed dataset, the detected drought events, and a
+summary of their characteristics.
 
 ## Usage
 
 ``` r
-droughts(df, vname, threshold, min_duration = 2)
+droughts(df, vname, threshold, min_duration = 2, max_gap = 0)
 ```
 
 ## Arguments
@@ -37,22 +39,54 @@ droughts(df, vname, threshold, min_duration = 2)
 
 - min_duration:
 
-  Minimum number of consecutive months below `threshold` required for an
-  event to be considered a drought. Default is 2.
+  Minimum number of consecutive months below `threshold` for a run to be
+  considered a drought event. A single integer \>= 1.
+
+- max_gap:
+
+  Maximum number of consecutive non-drought months allowed between two
+  drought runs for them to be pooled into a single event (inter-event
+  time criterion). Pooling is applied before `min_duration`. Default `0`
+  (no pooling). Comparable to `tmin` in
+  [`lfstat::pool_it()`](https://rdrr.io/pkg/lfstat/man/pool_ic.html),
+  which is expressed in days.
 
 ## Value
 
-A named list with three elements:
+A named list of class `"droughts"` with three elements:
 
-- `data`: the original data frame with drought flags and durations.
+- `data`: the input data frame with helper columns: `is_drought` (1 if
+  below `threshold`), `run_id`, `bridge` (non-drought month pooled into
+  an event), `in_event`, `index_events` and `drought_duration`.
 
-- `drought_events`: only the rows that are part of drought events
-  (duration \>= `min_duration`).
+- `drought_events`: only the rows that belong to drought events
+  (`drought_duration >= min_duration`), including pooled gap months.
 
-- `drought_assessment`: one row per event with its duration, intensity,
-  severity, peak (lowest index value), and timing (`date_start`,
-  `date_end`, `date_peak`, `month_peak`, `minyear`, `maxyear`,
-  `rangeDate`).
+- `drought_assessment`: one row per event with:
+
+  - `index_events`: event identifier.
+
+  - `d_duration`: event duration in months (full span, including pooled
+    gap months).
+
+  - `d_duration_dry`: number of months below `threshold`.
+
+  - `n_pooled`: number of drought runs pooled into the event (1 if not
+    pooled).
+
+  - `d_intensity`: mean index value over the event.
+
+  - `d_severity`: `-sum(x)` over the event (positive values in pooled
+    gaps reduce it).
+
+  - `d_severity_dry`: `-sum(x)` over months below `threshold` only.
+
+  - `peak`: lowest index value in the event.
+
+  - `date_start`, `date_end`, `date_peak`: first, last and peak month
+    (first day of the month).
+
+  - `month_peak`, `minyear`, `maxyear`, `rangeDate`: timing helpers.
 
 ## Details
 
@@ -72,10 +106,73 @@ A named list with three elements:
 - If no event is detected, `drought_assessment` is an empty data frame
   with all columns.
 
+**Pooling of dependent events.** If `max_gap > 0`, drought runs
+separated by `max_gap` or fewer consecutive non-drought months are
+pooled into a single event (inter-event time criterion; Tallaksen et al.
+1997; Fleig et al. 2006). Pooling is applied before `min_duration`, so
+two short runs may form a valid event. For a pooled event, `d_duration`,
+`d_severity`, `d_intensity` and `peak` are computed over the full span,
+including the non-drought months of the gap. Positive values in the gap
+therefore reduce `d_severity`, and `d_intensity` can be above
+`threshold`. `d_duration_dry` and `d_severity_dry` use only the months
+below `threshold`. NA values are never bridged: an NA always ends an
+event. `max_gap` is comparable to `tmin` in
+[`lfstat::pool_it()`](https://rdrr.io/pkg/lfstat/man/pool_ic.html), but
+`tmin` is expressed in days; with monthly data, `max_gap = 2`
+corresponds to approximately `tmin = 106`.
+
+## References
+
+Tallaksen, L. M., Madsen, H., & Clausen, B. (1997). On the definition
+and modelling of streamflow drought duration and deficit volume.
+*Hydrological Sciences Journal*, 42(1), 15-33.
+[doi:10.1080/02626669709492003](https://doi.org/10.1080/02626669709492003)
+
+Fleig, A. K., Tallaksen, L. M., Hisdal, H., & Demuth, S. (2006). A
+global evaluation of streamflow drought characteristics. *Hydrology and
+Earth System Sciences*, 10(4), 535-552.
+[doi:10.5194/hess-10-535-2006](https://doi.org/10.5194/hess-10-535-2006)
+
 ## Examples
 
 ``` r
 data(spei_granada)
-# Detect droughts in the SPEI-12 time series with a threshold of -1.28
-droughts_result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+
+# Drought events in the SPEI-12 series (threshold = 10th percentile)
+r <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+head(r$drought_assessment)
+#> # A tibble: 6 × 15
+#>   index_events d_duration d_duration_dry n_pooled d_intensity d_severity
+#>          <int>      <int>          <dbl>    <int>       <dbl>      <dbl>
+#> 1            4         12             12        1       -1.88       22.5
+#> 2            8          5              5        1       -1.42        7.1
+#> 3           12          3              3        1       -1.43        4.3
+#> 4           14          2              2        1       -1.35        2.7
+#> 5           20          3              3        1       -1.37        4.1
+#> 6           22          2              2        1       -1.45        2.9
+#> # ℹ 9 more variables: d_severity_dry <dbl>, peak <dbl>, month_peak <dbl>,
+#> #   minyear <dbl>, maxyear <dbl>, rangeDate <chr>, date_start <date>,
+#> #   date_end <date>, date_peak <date>
+
+# Pool events separated by up to 2 non-drought months
+r_pooled <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
+                     max_gap = 2)
+nrow(r$drought_assessment)
+#> [1] 23
+nrow(r_pooled$drought_assessment)
+#> [1] 20
+
+# Pooled events and their dry-month metrics
+subset(r_pooled$drought_assessment, n_pooled > 1,
+       select = c(date_start, date_end, d_duration, d_duration_dry,
+                  n_pooled, d_severity, d_severity_dry))
+#> # A tibble: 5 × 7
+#>   date_start date_end   d_duration d_duration_dry n_pooled d_severity
+#>   <date>     <date>          <int>          <dbl>    <int>      <dbl>
+#> 1 1949-02-01 1949-08-01          7              6        2        9.7
+#> 2 1950-09-01 1951-01-01          5              4        2        7  
+#> 3 1981-02-01 1981-06-01          5              3        2        6.4
+#> 4 2005-05-01 2006-02-01         10              9        2       15.9
+#> 5 2020-11-01 2024-10-01         48             44        4       76.5
+#> # ℹ 1 more variable: d_severity_dry <dbl>
 ```

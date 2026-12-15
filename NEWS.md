@@ -1,12 +1,37 @@
+# droughtevents (development version)
+
 # droughtevents 0.1.1
-* Fixed: the last month of each drought event was excluded, which shortened durations 
-by one month, biased intensity, severity and peak, and discarded true 2-month events.
-* `droughts()` now returns `date_start`, `date_end` and `date_peak` (class `Date`) in `drought_assessment`.
-* Fixed: `add_drought_events()` built the event bands from the onset year and the peak month, shifting bands and peak lines by up to a year. Bands and lines now use the actual event dates (#2).
-* `plot_drought_ts()` now places monthly bars at mid-month, so that bars and event bands align whatever day the input dates use.
-* `plot_drought_ts(by_year = TRUE)` now centres annual bars on mid-year."
-* Added GitHub Actions (R CMD check, test coverage).
-* Added validation test against `lfstat::find_droughts()` on `spei_granada` (#).
+
+## Breaking changes
+
+* The `drought_assessment` column `lowest_spei` has been renamed to `peak`, as the package works with any standardised drought index (#11).
+
+## Bug fixes
+
+* `droughts()` excluded the last month of each drought event. As a result, durations were one month too short, intensity, severity and peak ignored
+  the last month, and true 2-month events were discarded. Results obtained with version 0.1.0 should be recomputed (#6).
+* `add_drought_events()` built event bands and peak lines from the onset year and the peak month, which shifted them by up to one year. They now
+  use the actual event dates (#7).
+
+## New features
+
+* `droughts()` now returns `date_start`, `date_end` and `date_peak` (class `Date`) in `drought_assessment` (#7).
+* `add_drought_events()` gains `metric = "peak"` (#11).
+
+## Deprecations
+
+* `add_drought_events(metric = "lowest_index")` is deprecated in favour of `metric = "peak"` (#11).
+
+## Minor improvements
+
+* `plot_drought_ts()` places monthly bars at mid-month and, with `by_year = TRUE`, annual bars on 1 July, so that bars and event bands align. Event bands are drawn underneath the bars (#8).
+* Documented the behaviour of `droughts()` in edge cases: the threshold is exclusive (`x < threshold`), `NA` values terminate an event, and ties at the peak return the first month (#9).
+
+## Testing and infrastructure
+
+* Added unit tests for edge cases and a validation test against `lfstat::find_droughts()` on `spei_granada` (#9).
+* Added GitHub Actions for R CMD check and test coverage.
+
 
 # droughtevents 0.1.0
 

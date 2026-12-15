@@ -1,24 +1,22 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes
+0 errors | 0 warnings | 0 notes
 
-* This is a new release.
-* The "unable to verify current time" note (when present) is caused by an
-  external time-verification service used internally by `R CMD check`
-  being unavailable; it is unrelated to the package.
+* Checked locally on macOS (aarch64), R 4.5.2.
+* Checked on win-builder (R-devel).
+* Checked on GitHub Actions (macOS, Windows, Ubuntu; R release, devel and oldrel).
 
-## Test environments
+## Submission notes
 
-* Local: macOS (R 4.x), via `devtools::check(remote = TRUE, manual = TRUE)`
-  -- 0 errors | 0 warnings | 2 notes (see above; both expected/unrelated
-  to the package).
-* macOS builder (r-release-macosx-arm64, R 4.6.0, via mac.r-project.org)
-  -- Status: OK (0 errors | 0 warnings | 0 notes).
-* win-builder (R-devel), via `devtools::check_win_devel()`
-  -- Status: 1 NOTE (New submission; possibly misspelled words flagged are
-  correct: a scientific term, an index acronym, and standard Latin
-  citation abbreviations).
+This release fixes a bug in version 0.1.0 that excluded the last month of
+each detected drought event, which affected all computed event metrics
+(duration, intensity, severity and peak). It also fixes the alignment of
+event bands in the plotting functions.
 
-## Downstream dependencies
+The output column `lowest_spei` has been renamed to `peak`, as the package
+works with any standardised drought index. The previous value of the
+`metric` argument is kept as a deprecated alias.
 
-This is a new package with no downstream dependencies.
+## Reverse dependencies
+
+There are currently no reverse dependencies.

@@ -99,4 +99,15 @@ test_that("monthly bars are placed at mid-month regardless of input day", {
   )
 })
 
+test_that("annual bars are centred on mid-year when by_year = TRUE", {
+  x <- data.frame(
+    date = seq(as.Date("2000-01-15"), by = "month", length.out = 24),
+    v    = c(rep(-1, 12), rep(1, 12))
+  )
+  p <- plot_drought_ts(x, vname = "v", by_year = TRUE)
+  bars <- ggplot2::layer_data(p, i = 1)
+  expect_equal(as.Date(bars$x), as.Date(c("2000-07-01", "2001-07-01")))
+  expect_equal(bars$y, c(-1, 1))
+})
+
 

@@ -102,7 +102,8 @@ plot_drought_ts <- function(df,
         value = mean(.data[[vname]], na.rm = TRUE),
         .groups = "drop"
       ) |>
-      dplyr::mutate(plot_date = lubridate::make_date(year = .data$year, month = 1, day = 1))
+      # Centre each annual bar on mid-year so that it spans the whole calendar year
+      dplyr::mutate(plot_date = lubridate::make_date(year = .data$year, month = 7, day = 1))
 
     vname <- "value"  # Rename to use the plot
     date_col <- "plot_date"

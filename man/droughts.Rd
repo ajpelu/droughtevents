@@ -33,9 +33,22 @@ peak (lowest index value), and timing (\code{date_start}, \code{date_end}, \code
 }
 }
 \description{
-Identifies drought events in a time series when a given index (e.g., SPEI) falls below a specified threshold
-for at least two consecutive months. Returns the processed dataset, the detected drought events,
-and a summary of their characteristics.
+Identifies drought events following run theory: an event is a run of consecutive
+months in which the index falls below \code{threshold}, lasting at least \code{min_duration}
+months. Returns the processed dataset, the detected drought events, and a summary
+of their characteristics.
+}
+\details{
+\itemize{
+\item A month is classified as drought when the index is strictly below \code{threshold}
+(\code{x < threshold}); values equal to the threshold are not drought.
+\item Missing values (\code{NA}) terminate a drought event. Gaps are not interpolated.
+\item If the minimum index value occurs in more than one month of an event,
+\code{date_peak} and \code{month_peak} refer to the first of them.
+\item Events at the start or end of the series are kept, even if they may be truncated.
+\item If no event is detected, \code{drought_assessment} is an empty data frame with all
+columns.
+}
 }
 \examples{
 data(spei_granada)

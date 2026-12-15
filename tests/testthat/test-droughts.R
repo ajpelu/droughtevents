@@ -120,3 +120,41 @@ test_that("events at the start and at the end of the series are detected", {
   r <- droughts(x, vname = "v", threshold = -1.28)$drought_assessment
   expect_equal(r$d_duration, c(2, 2))
 })
+
+make_series <- function(v) {
+  data.frame(date = seq(as.Date("2000-01-01"), by = "month", length.out = length(v)), v = v)
+}
+
+test_that("NA values terminate a drought event", {
+  r <- droughts(make_series(c(-1.5, -1.5, NA, -1.5, -1.5)), vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(r$d_duration, c(2, 2))
+})
+
+test_that("ties at the peak return the first month with the minimum value", {
+  r <- droughts(make_series(c(0, -1.5, -2, -2, 0)), vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(r$date_peak, as.Date("2000-03-01"))
+})
+
+test_that("values equal to the threshold are not considered drought", {
+  r <- droughts(make_series(c(0, -1.28, -1.28, 0)), vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(nrow(r), 0)
+})
+
+test_that("an all-wet series returns an empty assessment with all columns", {
+  r <- droughts(make_series(rep(1, 12)), vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(nrow(r), 0)
+  expect_true(all(c("d_duration", "d_severity", "date_start", "date_end", "date_peak") %in% names(r)))
+})
+
+test_that("an all-dry series returns a single event spanning the whole series", {
+  r <- droughts(make_series(rep(-2, 12)), vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(nrow(r), 1)
+  expect_equal(r$d_duration, 12)
+  expect_equal(r$date_start, as.Date("2000-01-01"))
+  expect_equal(r$date_end, as.Date("2000-12-01"))
+})
+
+test_that("min_duration = 1 keeps single-month events", {
+  r <- droughts(make_series(c(0, -1.5, 0, -1.5, -1.5, 0)), vname = "v", threshold = -1.28, min_duration = 1)$drought_assessment
+  expect_equal(r$d_duration, c(1, 2))
+})

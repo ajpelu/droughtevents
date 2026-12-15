@@ -13,6 +13,8 @@
   index time scale (`vname`), `threshold`, `min_duration` and `max_gap`,
   and summarises the events of each combination. Use
   `return_events = TRUE` to also get all events (#15).
+* New `plot_sensitivity()` draws a heatmap of a `drought_sensitivity()`
+  metric by `threshold`, `min_duration`, `max_gap` and time scale (#17).
 * New `drought_robustness()` computes, for each event of a reference
   configuration, the fraction of alternative configurations in which an
   overlapping event is detected (`robustness`) and the mean Jaccard index

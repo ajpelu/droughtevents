@@ -34,6 +34,13 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="droughtevents-011">droughtevents 0.1.1<a class="anchor" aria-label="anchor" href="#droughtevents-011"></a></h2>
 <ul><li>Fixed: the last month of each drought event was excluded, which shortened durations by one month, biased intensity, severity and peak, and discarded true 2-month events.</li>
+<li>
+<code><a href="../reference/droughts.html">droughts()</a></code> now returns <code>date_start</code>, <code>date_end</code> and <code>date_peak</code> (class <code>Date</code>) in <code>drought_assessment</code>.</li>
+<li>Fixed: <code><a href="../reference/add_drought_events.html">add_drought_events()</a></code> built the event bands from the onset year and the peak month, shifting bands and peak lines by up to a year. Bands and lines now use the actual event dates (<a href="https://github.com/ajpelu/droughtevents/issues/2" class="external-link">#2</a>).</li>
+<li>
+<code><a href="../reference/plot_drought_ts.html">plot_drought_ts()</a></code> now places monthly bars at mid-month, so that bars and event bands align whatever day the input dates use.</li>
+<li>
+<code>plot_drought_ts(by_year = TRUE)</code> now centres annual bars on mid-year.”</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="droughtevents-010">droughtevents 0.1.0<a class="anchor" aria-label="anchor" href="#droughtevents-010"></a></h2><p class="text-muted">CRAN release: 2026-06-30</p>

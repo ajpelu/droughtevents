@@ -161,10 +161,11 @@ add_drought_events <- function(p,
     1  # fallback if not plottable yet
   })
 
+  band_layers <- list()
   # Add the plot elements
   for (i in seq_len(nrow(x))) {
     if (type %in% c("polygon", "both")) {
-      p <- p + ggplot2::annotate(
+      band_layers[[length(band_layers) + 1]] <- ggplot2::annotate(
         "rect",
         xmin = x$start_date[i],
         xmax = x$end_date[i],
@@ -214,6 +215,8 @@ add_drought_events <- function(p,
         )
     }
   }
+  # Draw bands underneath the existing layers (bars), not on top of them
+  p$layers <- c(band_layers, p$layers)
 
   return(p)
 }

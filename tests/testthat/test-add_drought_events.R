@@ -425,7 +425,17 @@ test_that("drought bands start and end at the event dates", {
   )
   r <- droughts(x, vname = "v", threshold = -1.28)$drought_assessment
   p <- add_drought_events(plot_drought_ts(x, vname = "v"), r, type = "polygon")
-  rect <- ggplot2::layer_data(p, i = length(p$layers))
+  rect <- ggplot2::layer_data(p, i = 1)
   expect_equal(as.Date(rect$xmin), as.Date("2000-11-01"))
   expect_equal(as.Date(rect$xmax), as.Date("2001-02-01"))
+})
+
+test_that("drought bands are drawn underneath the bars", {
+  p  <- make_base_plot()
+  da <- make_drought_assessment()
+  result <- add_drought_events(p, da, type = "polygon")
+  geoms <- unname(vapply(result$layers, function(l) class(l$geom)[1], character(1)))
+  # the bands (GeomRect) come first, the bars (GeomCol) last
+  expect_true(all(geoms[seq_len(nrow(da))] == "GeomRect"))
+  expect_equal(geoms[length(geoms)], "GeomCol")
 })

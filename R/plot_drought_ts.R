@@ -31,7 +31,7 @@
 #'
 #' @seealso [droughts()]
 #'
-#' @importFrom lubridate year make_date
+#' @importFrom lubridate year month make_date
 #' @importFrom rlang .data
 #' @importFrom dplyr mutate filter group_by summarise
 #' @importFrom ggplot2 ggplot aes geom_col geom_hline labs scale_fill_manual theme_bw theme element_rect element_text
@@ -80,6 +80,18 @@ plot_drought_ts <- function(df,
   }
 
   df <- df |> dplyr::filter(!is.na(.data[[vname]]))
+
+  # Place each monthly bar at mid-month so that it matches the bands
+  # drawn by add_drought_events(), whatever day the input dates use
+  if (!by_year) {
+    df <- df |>
+      dplyr::mutate(plot_date = lubridate::make_date(
+        lubridate::year(.data[[date_col]]),
+        lubridate::month(.data[[date_col]]),
+        15
+      ))
+    date_col <- "plot_date"
+  }
 
   # by year?
   if (by_year) {

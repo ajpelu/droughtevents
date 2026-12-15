@@ -86,5 +86,17 @@ test_that("by_year = TRUE with no title still works and shows the suffix", {
   expect_equal(result$labels$title, "(grouped by year)")
 })
 
+test_that("monthly bars are placed at mid-month regardless of input day", {
+  x <- data.frame(
+    date = seq(as.Date("2000-01-01"), by = "month", length.out = 3),
+    v    = c(-1, 0.5, -2)
+  )
+  p <- plot_drought_ts(x, vname = "v")
+  bars <- ggplot2::layer_data(p, i = 1)
+  expect_equal(
+    as.Date(bars$x),
+    as.Date(c("2000-01-15", "2000-02-15", "2000-03-15"))
+  )
+})
 
 

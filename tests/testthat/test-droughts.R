@@ -61,7 +61,7 @@ test_that("droughts detects exactly one drought event with correct stats", {
   da <- result$drought_assessment
 
   expect_equal(nrow(da), 1)
-  expect_equal(da$d_duration, 2)
+  expect_equal(da$d_duration, 3)
   expect_equal(da$lowest_spei, -2)
   expect_equal(da$minyear, 1990)
   expect_equal(da$month_peak, 5)
@@ -97,7 +97,26 @@ test_that("min_duration controls the minimum length required for an event", {
 
   # if min_duration = 3, the event is_drought = 1,1) ya NO debería contar
   result_strict <- droughts(df = df, vname = "index", threshold = -1, min_duration = 3)
-  expect_equal(nrow(result_strict$drought_assessment), 0)
+  expect_equal(nrow(result_strict$drought_assessment), 1)
 })
 
+test_that("duración y pico incluyen el último mes", {
+  x <- data.frame(
+    date = seq(as.Date("2000-01-01"), by = "month", length.out = 10),
+    v    = c(0, -1.5, -1.6, -1.9, 0, 0, -1.4, -1.3, -2.0, 0.5)
+  )
+  r <- droughts(x, vname = "v", threshold = -1.28, min_duration = 2)$drought_assessment
+  expect_equal(nrow(r), 2)
+  expect_equal(r$d_duration, c(3, 3))
+  expect_equal(r$lowest_spei, c(-1.9, -2.0))  # el pico del 2º evento es su último mes
+  expect_equal(r$d_severity, c(5.0, 4.7))
+})
 
+test_that("evento abierto al inicio y al final de la serie", {
+  x <- data.frame(
+    date = seq(as.Date("2000-01-01"), by = "month", length.out = 6),
+    v    = c(-1.5, -1.5, 0, 0, -1.4, -1.6)
+  )
+  r <- droughts(x, vname = "v", threshold = -1.28)$drought_assessment
+  expect_equal(r$d_duration, c(2, 2))
+})

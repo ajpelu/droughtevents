@@ -57,10 +57,7 @@ droughts <- function(df, vname, threshold, min_duration = 2) {
 
   aux <- df |>
     dplyr::mutate(
-      is_drought = ifelse(
-        .data[[vname]] < threshold & dplyr::lead(.data[[vname]], default = NA) < threshold,
-        1, 0
-      ),
+      is_drought = ifelse(.data[[vname]] < threshold, 1, 0),
       date = lubridate::make_date(.data$year, .data$month)
     )
 

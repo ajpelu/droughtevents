@@ -4,10 +4,10 @@
 #' Adds shaded polygons, vertical lines, or both to a `ggplot` object to highlight drought events,
 #' based on a drought assessment summary (as returned by `droughts()`). Optionally,
 #' labels or points can be added to indicate drought severity.
-#'
 #' @param p A `ggplot` object created by `plot_drought_ts()`.
-#' @param drought_assessment A data frame with columns `minyear`, `month_peak`, `d_duration`,
-#' `d_severity`, and others, as returned by `droughts()`.
+#' @param drought_assessment A data frame as returned by `droughts()`. Must contain
+#' `date_start`, `date_end` and `date_peak` (class `Date`), plus the column used by
+#' `metric` when `which_events = "top"` and `d_severity` when `show_severity = TRUE`.
 #' @param which_events Display `"all"` droughts or only the `"top"` events.
 #' @param metric If `which_events = "top"`, use this column to rank events. Options:
 #' `"duration"`, `"severity"`, `"intensity"`, `"lowest_index"`.
@@ -73,7 +73,7 @@ add_drought_events <- function(p,
     cli::cli_abort("{.arg drought_assessment} has no rows. There is nothing to plot.")
   }
 
-  required_cols <- c("minyear", "month_peak", "d_duration")
+  required_cols <- c("date_start", "date_end", "date_peak")
   missing_cols <- setdiff(required_cols, names(drought_assessment))
   if (length(missing_cols) > 0) {
     cli::cli_abort(c(
@@ -141,8 +141,8 @@ add_drought_events <- function(p,
   # Calculate date range of drought events
   x <- drought_assessment |>
     dplyr::mutate(
-      start_date = lubridate::make_date(.data$minyear, .data$month_peak, 1),
-      end_date = .data$start_date %m+% months(.data$d_duration - 1)
+      start_date = .data$date_start,
+      end_date   = .data$date_end %m+% months(1)
     )
 
   # Top events filtering. Use max or min depending on metric
@@ -176,11 +176,7 @@ add_drought_events <- function(p,
     }
 
     if (type %in% c("line", "both")) {
-      drought_month <- lubridate::make_date(
-        year = x$minyear[i],
-        month = x$month_peak[i],
-        day = 1
-      )
+      drought_month <- x$date_peak[i] + 15
 
       p <- p + ggplot2::annotate(
         "segment",

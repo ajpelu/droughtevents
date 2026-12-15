@@ -17,10 +17,12 @@ make_drought_assessment <- function() {
     d_duration   = c(4, 6, 2),
     d_severity   = c(1.5, 3.2, 0.8),
     d_intensity  = c(0.5, 1.1, 0.3),
-    lowest_spei  = c(-1.5, -2.3, -0.9)
+    lowest_spei  = c(-1.5, -2.3, -0.9),
+    date_start   = as.Date(c("1990-01-01", "1995-05-01", "2000-10-01")),
+    date_end     = as.Date(c("1990-04-01", "1995-10-01", "2000-11-01")),
+    date_peak    = as.Date(c("1990-03-01", "1995-07-01", "2000-11-01"))
   )
 }
-
 
 test_that("p is not a ggplot object", {
   expect_error(
@@ -52,27 +54,27 @@ test_that("drought_assessment has zero rows", {
   )
 })
 
-test_that("drought_assessment has required names col minyear",{
+test_that("drought_assessment has required names col date_start", {
   x <- make_drought_assessment()
-  names(x)[names(x) == "minyear"] <- "year"
+  names(x)[names(x) == "date_start"] <- "start"
   expect_error(
     add_drought_events(p = make_base_plot(), drought_assessment = x),
     "missing required column"
   )
 })
 
-test_that("drought_assessment has required names col month_peak",{
+test_that("drought_assessment has required names col date_end", {
   x <- make_drought_assessment()
-  names(x)[names(x) == "month_peak"] <- "mp"
+  names(x)[names(x) == "date_end"] <- "end"
   expect_error(
     add_drought_events(p = make_base_plot(), drought_assessment = x),
     "missing required column"
   )
 })
 
-test_that("drought_assessment has required names col d_duration",{
+test_that("drought_assessment has required names col date_peak", {
   x <- make_drought_assessment()
-  names(x)[names(x) == "d_duration"] <- "duration"
+  names(x)[names(x) == "date_peak"] <- "peak"
   expect_error(
     add_drought_events(p = make_base_plot(), drought_assessment = x),
     "missing required column"
@@ -264,7 +266,7 @@ test_that("errors if the metric column is missing, for each metric option", {
   da$d_duration <- NULL
   expect_error(
     add_drought_events(p, da, which_events = "top", metric = "duration"),
-    "missing required column"
+    "requires column.*d_duration"
   )
 
   # severity -> d_severity (no es obligatoria de entrada, así que SÍ llega al check de metric_col)
@@ -381,11 +383,11 @@ test_that("which_events = 'top' actually keeps the highest-severity events", {
   new_layers <- result$layers[(length(p$layers) + 1):length(result$layers)]
   plotted_dates <- vapply(new_layers, function(l) as.character(l$data$x), character(1))
 
-  # The most severity events are 1995-07 (3.2) and 1990-03 (1.5)
-  expect_setequal(plotted_dates, c("1995-07-01", "1990-03-01"))
+  # Most severe events: 1995-07 (3.2) and 1990-03 (1.5); peak line drawn mid-month
+  expect_setequal(plotted_dates, c("1995-07-16", "1990-03-16"))
 
-  # The less severity events is 2000-11 (0.8)
-  expect_false("2000-11-01" %in% plotted_dates)
+  # Least severe event: 2000-11 (0.8)
+  expect_false("2000-11-16" %in% plotted_dates)
 })
 
 test_that("metric = 'lowest_index' works in the happy path", {
@@ -416,3 +418,14 @@ test_that("which_events = 'top', type = 'both', and show_severity = TRUE work to
 })
 
 
+test_that("drought bands start and end at the event dates", {
+  x <- data.frame(
+    date = seq(as.Date("2000-01-16"), by = "month", length.out = 24),
+    v    = c(rep(0, 10), -1.5, -1.6, -1.9, rep(0, 11))  # event: Nov 2000 - Jan 2001
+  )
+  r <- droughts(x, vname = "v", threshold = -1.28)$drought_assessment
+  p <- add_drought_events(plot_drought_ts(x, vname = "v"), r, type = "polygon")
+  rect <- ggplot2::layer_data(p, i = length(p$layers))
+  expect_equal(as.Date(rect$xmin), as.Date("2000-11-01"))
+  expect_equal(as.Date(rect$xmax), as.Date("2001-02-01"))
+})

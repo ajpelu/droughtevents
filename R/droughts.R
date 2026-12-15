@@ -18,7 +18,9 @@
 #' @return A named list with three elements:
 #' * `data`: the original data frame with drought flags and durations.
 #' * `drought_events`: only the rows that are part of drought events (duration >= `min_duration`).
-#' * `drought_assessment`: summary of each event, including duration, intensity, severity, and timing.
+#' * `drought_assessment`: one row per event with its duration, intensity, severity,
+#'   peak (lowest index value), and timing (`date_start`, `date_end`, `date_peak`,
+#'   `month_peak`, `minyear`, `maxyear`, `rangeDate`).
 #'
 #' @examples
 #' data(spei_granada)
@@ -80,7 +82,10 @@ droughts <- function(df, vname, threshold, min_duration = 2) {
       month_peak = integer(0),
       minyear = integer(0),
       maxyear = integer(0),
-      rangeDate = character(0)
+      rangeDate = character(0),
+      date_start = as.Date(character(0)),
+      date_end   = as.Date(character(0)),
+      date_peak  = as.Date(character(0))
     )
   } else {
     da <- is_drought_event |>
@@ -98,6 +103,9 @@ droughts <- function(df, vname, threshold, min_duration = 2) {
           "-",
           format(max(.data$date, na.rm = TRUE), "%b")
         ),
+        date_start = min(.data$date),
+        date_end   = max(.data$date),
+        date_peak  = .data$date[which.min(.data[[vname]])],
         .groups = "drop"
       )
   }

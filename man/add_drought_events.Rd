@@ -21,8 +21,9 @@ add_drought_events(
 \arguments{
 \item{p}{A \code{ggplot} object created by \code{plot_drought_ts()}.}
 
-\item{drought_assessment}{A data frame with columns \code{minyear}, \code{month_peak}, \code{d_duration},
-\code{d_severity}, and others, as returned by \code{droughts()}.}
+\item{drought_assessment}{A data frame as returned by \code{droughts()}. Must contain
+\code{date_start}, \code{date_end} and \code{date_peak} (class \code{Date}), plus the column used by
+\code{metric} when \code{which_events = "top"} and \code{d_severity} when \code{show_severity = TRUE}.}
 
 \item{which_events}{Display \code{"all"} droughts or only the \code{"top"} events.}
 

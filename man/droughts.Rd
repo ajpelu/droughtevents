@@ -27,7 +27,9 @@ A named list with three elements:
 \itemize{
 \item \code{data}: the original data frame with drought flags and durations.
 \item \code{drought_events}: only the rows that are part of drought events (duration >= \code{min_duration}).
-\item \code{drought_assessment}: summary of each event, including duration, intensity, severity, and timing.
+\item \code{drought_assessment}: one row per event with its duration, intensity, severity,
+peak (lowest index value), and timing (\code{date_start}, \code{date_end}, \code{date_peak},
+\code{month_peak}, \code{minyear}, \code{maxyear}, \code{rangeDate}).
 }
 }
 \description{

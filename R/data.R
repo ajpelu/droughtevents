@@ -29,7 +29,7 @@
 #' }
 #'
 #' @source SPEIbase v2.11, NetCDF files (one per time scale) from
-#'   \url{https://spei.csic.es/spei_database_2_11}, downloaded on
+#'   \url{https://spei.csic.es/spei_database_2_11/}, downloaded on
 #'   2026-12-16. Values were extracted with full precision; see
 #'   `data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the
 #'   package source.
@@ -80,7 +80,7 @@
 #' }
 #'
 #' @source SPEIbase v2.11, NetCDF files (one per time scale) from
-#'   \url{https://spei.csic.es/spei_database_2_11}, downloaded on
+#'   \url{https://spei.csic.es/spei_database_2_11/}, downloaded on
 #'   2026-12-16. Values were extracted with full precision; see
 #'   `data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the
 #'   package source.

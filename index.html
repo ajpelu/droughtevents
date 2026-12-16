@@ -36,7 +36,14 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/droughtevents.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="articles/validation-lfstat.html">Validation against lfstat</a></li>
+  </ul>
+</li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -91,23 +98,22 @@
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/droughts.html">droughts</a></span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>, threshold <span class="op">=</span> <span class="op">-</span><span class="fl">1.28</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">drought_assessment</span></span>
-<span><span class="co">#&gt; # A tibble: 23 × 15</span></span>
-<span><span class="co">#&gt;    index_events d_duration d_duration_dry n_pooled d_intensity d_severity</span></span>
-<span><span class="co">#&gt;           &lt;int&gt;      &lt;int&gt;          &lt;dbl&gt;    &lt;int&gt;       &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1            4         12             12        1       -1.88       22.5</span></span>
-<span><span class="co">#&gt;  2            8          5              5        1       -1.42        7.1</span></span>
-<span><span class="co">#&gt;  3           12          3              3        1       -1.43        4.3</span></span>
-<span><span class="co">#&gt;  4           14          2              2        1       -1.35        2.7</span></span>
-<span><span class="co">#&gt;  5           20          3              3        1       -1.37        4.1</span></span>
-<span><span class="co">#&gt;  6           22          2              2        1       -1.45        2.9</span></span>
-<span><span class="co">#&gt;  7           26          2              2        1       -1.55        3.1</span></span>
-<span><span class="co">#&gt;  8           28          2              2        1       -1.35        2.7</span></span>
-<span><span class="co">#&gt;  9           30          2              2        1       -1.4         2.8</span></span>
-<span><span class="co">#&gt; 10           32         15             15        1       -1.79       26.9</span></span>
+<span><span class="co">#&gt; # A tibble: 23 × 11</span></span>
+<span><span class="co">#&gt;    event_id date_start date_end   date_peak  d_duration d_severity d_intensity</span></span>
+<span><span class="co">#&gt;       &lt;int&gt; &lt;date&gt;     &lt;date&gt;     &lt;date&gt;          &lt;int&gt;      &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -1.88</span></span>
+<span><span class="co">#&gt;  2        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -1.42</span></span>
+<span><span class="co">#&gt;  3       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -1.43</span></span>
+<span><span class="co">#&gt;  4       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -1.35</span></span>
+<span><span class="co">#&gt;  5       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -1.37</span></span>
+<span><span class="co">#&gt;  6       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -1.45</span></span>
+<span><span class="co">#&gt;  7       26 1981-10-01 1981-11-01 1981-11-01          2        3.1       -1.55</span></span>
+<span><span class="co">#&gt;  8       28 1983-09-01 1983-10-01 1983-10-01          2        2.7       -1.35</span></span>
+<span><span class="co">#&gt;  9       30 1992-03-01 1992-04-01 1992-03-01          2        2.8       -1.4 </span></span>
+<span><span class="co">#&gt; 10       32 1994-10-01 1995-12-01 1995-10-01         15       26.9       -1.79</span></span>
 <span><span class="co">#&gt; # ℹ 13 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 9 more variables: d_severity_dry &lt;dbl&gt;, peak &lt;dbl&gt;, month_peak &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   minyear &lt;dbl&gt;, maxyear &lt;dbl&gt;, rangeDate &lt;chr&gt;, date_start &lt;date&gt;,</span></span>
-<span><span class="co">#&gt; #   date_end &lt;date&gt;, date_peak &lt;date&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; # ℹ 4 more variables: peak &lt;dbl&gt;, d_duration_dry &lt;dbl&gt;, d_severity_dry &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   n_pooled &lt;int&gt;</span></span></code></pre></div>
 <p>The returned object is a named list with three elements:</p>
 <ul>
 <li>

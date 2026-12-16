@@ -23,7 +23,12 @@ detected drought events, and a summary of their characteristics."><meta property
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/droughtevents.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -90,23 +95,22 @@ which is expressed in days.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list of class <code>"droughts"</code> with three elements:</p><ul><li><p><code>data</code>: the input data frame with helper columns: <code>is_drought</code>
 (1 if below <code>threshold</code>), <code>run_id</code>, <code>bridge</code> (non-drought month pooled
-into an event), <code>in_event</code>, <code>index_events</code> and <code>drought_duration</code>.</p></li>
+into an event), <code>in_event</code>, <code>event_id</code> and <code>drought_duration</code>.</p></li>
 <li><p><code>drought_events</code>: only the rows that belong to drought events
 (<code>drought_duration &gt;= min_duration</code>), including pooled gap months.</p></li>
-<li><p><code>drought_assessment</code>: one row per event with:</p><ul><li><p><code>index_events</code>: event identifier.</p></li>
-<li><p><code>d_duration</code>: event duration in months (full span, including pooled
-gap months).</p></li>
-<li><p><code>d_duration_dry</code>: number of months below <code>threshold</code>.</p></li>
-<li><p><code>n_pooled</code>: number of drought runs pooled into the event
-(1 if not pooled).</p></li>
-<li><p><code>d_intensity</code>: mean index value over the event.</p></li>
-<li><p><code>d_severity</code>: <code>-sum(x)</code> over the event (positive values in pooled gaps
-reduce it).</p></li>
-<li><p><code>d_severity_dry</code>: <code>-sum(x)</code> over months below <code>threshold</code> only.</p></li>
-<li><p><code>peak</code>: lowest index value in the event.</p></li>
+<li><p><code>drought_assessment</code>: a tibble with one row per event and columns:</p><ul><li><p><code>event_id</code>: event identifier.</p></li>
 <li><p><code>date_start</code>, <code>date_end</code>, <code>date_peak</code>: first, last and peak month
 (first day of the month).</p></li>
-<li><p><code>month_peak</code>, <code>minyear</code>, <code>maxyear</code>, <code>rangeDate</code>: timing helpers.</p></li>
+<li><p><code>d_duration</code>: event duration in months (full span, including pooled
+gap months).</p></li>
+<li><p><code>d_severity</code>: <code>-sum(x)</code> over the event (positive values in pooled gaps
+reduce it).</p></li>
+<li><p><code>d_intensity</code>: mean index value over the event.</p></li>
+<li><p><code>peak</code>: lowest index value in the event.</p></li>
+<li><p><code>d_duration_dry</code>: number of months below <code>threshold</code>.</p></li>
+<li><p><code>d_severity_dry</code>: <code>-sum(x)</code> over months below <code>threshold</code> only.</p></li>
+<li><p><code>n_pooled</code>: number of drought runs pooled into the event
+(1 if not pooled).</p></li>
 </ul></li>
 </ul></div>
     <div class="section level2">
@@ -116,9 +120,9 @@ reduce it).</p></li>
 (<code>x &lt; threshold</code>); values equal to the threshold are not drought.</p></li>
 <li><p>Missing values (<code>NA</code>) terminate a drought event. Gaps are not interpolated.</p></li>
 <li><p>If the minimum index value occurs in more than one month of an event,
-<code>date_peak</code> and <code>month_peak</code> refer to the first of them.</p></li>
+<code>date_peak</code> refers to the first of them.</p></li>
 <li><p>Events at the start or end of the series are kept, even if they may be truncated.</p></li>
-<li><p>If no event is detected, <code>drought_assessment</code> is an empty data frame with all
+<li><p>If no event is detected, <code>drought_assessment</code> is an empty tibble with all
 columns.</p></li>
 </ul><p><strong>Pooling of dependent events.</strong> If <code>max_gap &gt; 0</code>, drought runs separated
 by <code>max_gap</code> or fewer consecutive non-drought months are pooled into a
@@ -154,18 +158,17 @@ System Sciences</em>, 10(4), 535-552. <a href="https://doi.org/10.5194/hess-10-5
 <span class="r-in"><span><span class="co"># Drought events in the SPEI-12 series (threshold = 10th percentile)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">droughts</span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>, threshold <span class="op">=</span> <span class="op">-</span><span class="fl">1.28</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">drought_assessment</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 15</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   index_events d_duration d_duration_dry n_pooled d_intensity d_severity</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>            4         12             12        1       -<span style="color: #BB0000;">1.88</span>       22.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>            8          5              5        1       -<span style="color: #BB0000;">1.42</span>        7.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>           12          3              3        1       -<span style="color: #BB0000;">1.43</span>        4.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>           14          2              2        1       -<span style="color: #BB0000;">1.35</span>        2.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>           20          3              3        1       -<span style="color: #BB0000;">1.37</span>        4.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>           22          2              2        1       -<span style="color: #BB0000;">1.45</span>        2.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 9 more variables: d_severity_dry &lt;dbl&gt;, peak &lt;dbl&gt;, month_peak &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   minyear &lt;dbl&gt;, maxyear &lt;dbl&gt;, rangeDate &lt;chr&gt;, date_start &lt;date&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   date_end &lt;date&gt;, date_peak &lt;date&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 11</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   event_id date_start date_end   date_peak  d_duration d_severity d_intensity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -<span style="color: #BB0000;">1.88</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -<span style="color: #BB0000;">1.42</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -<span style="color: #BB0000;">1.43</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -<span style="color: #BB0000;">1.35</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -<span style="color: #BB0000;">1.37</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -<span style="color: #BB0000;">1.45</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: peak &lt;dbl&gt;, d_duration_dry &lt;dbl&gt;, d_severity_dry &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   n_pooled &lt;int&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Pool events separated by up to 2 non-drought months</span></span></span>
 <span class="r-in"><span><span class="va">r_pooled</span> <span class="op">&lt;-</span> <span class="fu">droughts</span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>, threshold <span class="op">=</span> <span class="op">-</span><span class="fl">1.28</span>,</span></span>

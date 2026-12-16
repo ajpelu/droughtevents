@@ -66,6 +66,16 @@
 - `data.table` is no longer a dependency
   ([\#21](https://github.com/ajpelu/droughtevents/issues/21)).
 
+### Breaking changes
+
+- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md):
+  the event identifier is now `event_id` (was `index_events`). The
+  legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
+  removed from `drought_assessment`; use `date_start`, `date_end` and
+  `date_peak` instead. Columns are now ordered: identifier, dates,
+  metrics, pooling
+  ([\#23](https://github.com/ajpelu/droughtevents/issues/23)).
+
 ## droughtevents 0.2.0
 
 ### Breaking changes

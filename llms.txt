@@ -50,23 +50,22 @@ data(spei_granada)
 result <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
 
 result$drought_assessment
-#> # A tibble: 23 × 15
-#>    index_events d_duration d_duration_dry n_pooled d_intensity d_severity
-#>           <int>      <int>          <dbl>    <int>       <dbl>      <dbl>
-#>  1            4         12             12        1       -1.88       22.5
-#>  2            8          5              5        1       -1.42        7.1
-#>  3           12          3              3        1       -1.43        4.3
-#>  4           14          2              2        1       -1.35        2.7
-#>  5           20          3              3        1       -1.37        4.1
-#>  6           22          2              2        1       -1.45        2.9
-#>  7           26          2              2        1       -1.55        3.1
-#>  8           28          2              2        1       -1.35        2.7
-#>  9           30          2              2        1       -1.4         2.8
-#> 10           32         15             15        1       -1.79       26.9
+#> # A tibble: 23 × 11
+#>    event_id date_start date_end   date_peak  d_duration d_severity d_intensity
+#>       <int> <date>     <date>     <date>          <int>      <dbl>       <dbl>
+#>  1        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -1.88
+#>  2        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -1.42
+#>  3       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -1.43
+#>  4       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -1.35
+#>  5       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -1.37
+#>  6       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -1.45
+#>  7       26 1981-10-01 1981-11-01 1981-11-01          2        3.1       -1.55
+#>  8       28 1983-09-01 1983-10-01 1983-10-01          2        2.7       -1.35
+#>  9       30 1992-03-01 1992-04-01 1992-03-01          2        2.8       -1.4 
+#> 10       32 1994-10-01 1995-12-01 1995-10-01         15       26.9       -1.79
 #> # ℹ 13 more rows
-#> # ℹ 9 more variables: d_severity_dry <dbl>, peak <dbl>, month_peak <dbl>,
-#> #   minyear <dbl>, maxyear <dbl>, rangeDate <chr>, date_start <date>,
-#> #   date_end <date>, date_peak <date>
+#> # ℹ 4 more variables: peak <dbl>, d_duration_dry <dbl>, d_severity_dry <dbl>,
+#> #   n_pooled <int>
 ```
 
 The returned object is a named list with three elements:
@@ -183,3 +182,11 @@ Assess how events depend on detection parameters and time scale.
 - [`spei_pinus`](https://ajpelu.github.io/droughtevents/reference/spei_pinus.md)
   : SPEI time series for three Pinus sylvestris sites
 
+# Articles
+
+### All vignettes
+
+- [Get started with
+  droughtevents](https://ajpelu.github.io/droughtevents/articles/droughtevents.md):
+- [Validation against
+  lfstat](https://ajpelu.github.io/droughtevents/articles/validation-lfstat.md):

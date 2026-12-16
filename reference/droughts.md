@@ -57,36 +57,34 @@ A named list of class `"droughts"` with three elements:
 
 - `data`: the input data frame with helper columns: `is_drought` (1 if
   below `threshold`), `run_id`, `bridge` (non-drought month pooled into
-  an event), `in_event`, `index_events` and `drought_duration`.
+  an event), `in_event`, `event_id` and `drought_duration`.
 
 - `drought_events`: only the rows that belong to drought events
   (`drought_duration >= min_duration`), including pooled gap months.
 
-- `drought_assessment`: one row per event with:
+- `drought_assessment`: a tibble with one row per event and columns:
 
-  - `index_events`: event identifier.
-
-  - `d_duration`: event duration in months (full span, including pooled
-    gap months).
-
-  - `d_duration_dry`: number of months below `threshold`.
-
-  - `n_pooled`: number of drought runs pooled into the event (1 if not
-    pooled).
-
-  - `d_intensity`: mean index value over the event.
-
-  - `d_severity`: `-sum(x)` over the event (positive values in pooled
-    gaps reduce it).
-
-  - `d_severity_dry`: `-sum(x)` over months below `threshold` only.
-
-  - `peak`: lowest index value in the event.
+  - `event_id`: event identifier.
 
   - `date_start`, `date_end`, `date_peak`: first, last and peak month
     (first day of the month).
 
-  - `month_peak`, `minyear`, `maxyear`, `rangeDate`: timing helpers.
+  - `d_duration`: event duration in months (full span, including pooled
+    gap months).
+
+  - `d_severity`: `-sum(x)` over the event (positive values in pooled
+    gaps reduce it).
+
+  - `d_intensity`: mean index value over the event.
+
+  - `peak`: lowest index value in the event.
+
+  - `d_duration_dry`: number of months below `threshold`.
+
+  - `d_severity_dry`: `-sum(x)` over months below `threshold` only.
+
+  - `n_pooled`: number of drought runs pooled into the event (1 if not
+    pooled).
 
 ## Details
 
@@ -98,13 +96,13 @@ A named list of class `"droughts"` with three elements:
   interpolated.
 
 - If the minimum index value occurs in more than one month of an event,
-  `date_peak` and `month_peak` refer to the first of them.
+  `date_peak` refers to the first of them.
 
 - Events at the start or end of the series are kept, even if they may be
   truncated.
 
-- If no event is detected, `drought_assessment` is an empty data frame
-  with all columns.
+- If no event is detected, `drought_assessment` is an empty tibble with
+  all columns.
 
 **Pooling of dependent events.** If `max_gap > 0`, drought runs
 separated by `max_gap` or fewer consecutive non-drought months are
@@ -143,18 +141,17 @@ data(spei_granada)
 # Drought events in the SPEI-12 series (threshold = 10th percentile)
 r <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
 head(r$drought_assessment)
-#> # A tibble: 6 × 15
-#>   index_events d_duration d_duration_dry n_pooled d_intensity d_severity
-#>          <int>      <int>          <dbl>    <int>       <dbl>      <dbl>
-#> 1            4         12             12        1       -1.88       22.5
-#> 2            8          5              5        1       -1.42        7.1
-#> 3           12          3              3        1       -1.43        4.3
-#> 4           14          2              2        1       -1.35        2.7
-#> 5           20          3              3        1       -1.37        4.1
-#> 6           22          2              2        1       -1.45        2.9
-#> # ℹ 9 more variables: d_severity_dry <dbl>, peak <dbl>, month_peak <dbl>,
-#> #   minyear <dbl>, maxyear <dbl>, rangeDate <chr>, date_start <date>,
-#> #   date_end <date>, date_peak <date>
+#> # A tibble: 6 × 11
+#>   event_id date_start date_end   date_peak  d_duration d_severity d_intensity
+#>      <int> <date>     <date>     <date>          <int>      <dbl>       <dbl>
+#> 1        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -1.88
+#> 2        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -1.42
+#> 3       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -1.43
+#> 4       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -1.35
+#> 5       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -1.37
+#> 6       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -1.45
+#> # ℹ 4 more variables: peak <dbl>, d_duration_dry <dbl>, d_severity_dry <dbl>,
+#> #   n_pooled <int>
 
 # Pool events separated by up to 2 non-drought months
 r_pooled <- droughts(spei_granada, vname = "spei12", threshold = -1.28,

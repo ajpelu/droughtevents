@@ -68,3 +68,18 @@ test_that("short-scale runs of a previous event are not reused", {
   expect_equal(r$onset_short, as.Date(c("2000-01-01", "2000-09-01")))
   expect_equal(r$lag_onset, c(1, 1))
 })
+
+test_that("a short-scale run is not assigned to two events", {
+  df <- data.frame(
+    date = seq(as.Date("2000-01-16"), by = "month", length.out = 24),
+    long = 0, short = 0
+  )
+  df$long[c(3:4, 7:8)] <- -1.5
+  df$short[4:6] <- -1.5
+  tm <- drought_timing(df, vname = "long", vname_short = "short")
+  expect_equal(nrow(tm), 2)
+  expect_equal(tm$onset_short[1], as.Date("2000-04-01"))
+  expect_equal(tm$lag_onset[1], -1L)
+  expect_true(is.na(tm$onset_short[2]))
+  expect_equal(tm$n_runs_short[2], 0L)
+})

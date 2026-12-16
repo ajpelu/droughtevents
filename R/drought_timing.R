@@ -25,8 +25,8 @@
 #' value between `onset_short` and `date_end`. Lags are positive when the
 #' short scale leads the long scale. Events without any short-scale drought
 #' run in the window get `NA` and `n_runs_short = 0`.
-#' The window never starts before the month after the end of the previous
-#' event, so a short-scale run is not assigned to two events.
+#' Runs that start before the end of the previous event are not used, so a
+#' short-scale run is never assigned to two events.
 #' Negative lags mean that the long scale crosses the threshold first. This
 #' typically happens when an event starts shortly after a previous one: the
 #' long scale still carries the earlier deficit, so the new event is a
@@ -80,14 +80,15 @@ drought_timing <- function(df, vname, vname_short,
                           peak_short_value = NA_real_, n_runs_short = 0L)
 
   timing <- lapply(seq_len(nrow(ref)), function(i) {
-    # Search window: lookback months before the event, but never before the
-    # end of the previous event (short-scale runs are not shared)
+    # Search window: runs that overlap the lookback window keep their real
+    # start, but runs that started during the previous event are excluded,
+    # so a short-scale run is never assigned to two events
     window_start <- ref$date_start[i] %m-% months(lookback)
-    if (i > 1) {
-      window_start <- max(window_start, ref$date_end[i - 1] %m+% months(1))
-    }
     r <- runs[runs$date_end >= window_start &
                 runs$date_start <= ref$date_end[i], ]
+    if (i > 1) {
+      r <- r[r$date_start > ref$date_end[i - 1], ]
+    }
     if (nrow(r) == 0) return(empty_row)
 
     onset <- min(r$date_start)

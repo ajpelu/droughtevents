@@ -76,11 +76,16 @@
 <h2 id="why-it-matters">Why it matters<a class="anchor" aria-label="anchor" href="#why-it-matters"></a>
 </h2>
 <p>The drought events detected by <code><a href="../reference/droughts.html">droughts()</a></code> depend on four
-choices: the time scale of the index, the threshold, the minimum
-duration and the maximum gap for pooling (see the section <em>Choosing
-parameters</em> in <code><a href="../articles/droughtevents.html">vignette("droughtevents")</a></code>). This article
-shows how much these choices change the results for Granada, and how to
-identify the events that do not depend on them.</p>
+choices:</p>
+<ul>
+<li>the time scale of the index</li>
+<li>the threshold</li>
+<li>the minimum duration</li>
+<li>the maximum gap for pooling (see the section <em>Choosing
+parameters</em> in <code><a href="../articles/droughtevents.html">vignette("droughtevents")</a></code>).</li>
+</ul>
+<p>This article shows how much these choices change the results for
+Granada, and how to identify the events that do not depend on them.</p>
 </div>
 <div class="section level2">
 <h2 id="sensitivity-of-the-whole-series">Sensitivity of the whole series<a class="anchor" aria-label="anchor" href="#sensitivity-of-the-whole-series"></a>
@@ -175,9 +180,9 @@ are dropped on their own can form a valid pooled event:</p>
 </tr>
 </tbody>
 </table>
-<p>This happens in 6 of 27 combinations, mostly with the strictest
-minimum duration (<code>min_duration = 3</code>), where more short runs
-are dropped on their own.</p>
+<p>This happens in 6 of 27 combinations, all with the strictest minimum
+duration (<code>min_duration = 3</code>), where more short runs are
+dropped on their own.</p>
 </div>
 <div class="section level2">
 <h2 id="the-most-severe-event-depends-on-the-choices">The most severe event depends on the choices<a class="anchor" aria-label="anchor" href="#the-most-severe-event-depends-on-the-choices"></a>
@@ -275,15 +280,15 @@ therefore only meaningful for a given time scale, and should be checked
 against other thresholds. Severity values should not be compared across
 time scales: severity is a sum over the event, and events at long time
 scales are longer.</p>
-<p>At SPEI-12, the most severe event is the 2020–2021 drought with
-thresholds of -1 and -1.28, but the 1994–1995 drought with -1.5. From
-September 2020 to October 2024, 49 of 50 months were below -1, but 23 of
-them were between -1.5 and -1. With a threshold of -1 the recent drought
-is a single long event; with -1.5 it is split into several shorter
-events, none of which is more severe than the 1994–1995 drought. Because
-severity is a sum over the event, it combines duration and intensity,
-and the threshold controls how a long drought with short partial
-recoveries is divided.</p>
+<p>At SPEI-12, the most severe event belongs to the recent drought with
+thresholds of -1 and -1.28, but it is the 1994–1995 drought with -1.5.
+From July 2020 to December 2024, 53 of 54 months were below -1, but 27
+of them were between -1.5 and -1. With a threshold of -1, the recent
+drought forms 2 long events; with stricter thresholds it is split into
+more and shorter events, and with -1.5 none of them is more severe than
+the 1994–1995 drought. Because severity is a sum over the event, it
+combines duration and intensity, and the threshold controls how a long
+drought with short partial recoveries is divided.</p>
 <p>Pooling recovers part of it: with a threshold of -1.5 and
 <code>max_gap = 2</code>, the most severe event starts in March 2023 and
 belongs to the recent drought, but gaps longer than two months still
@@ -501,10 +506,11 @@ detected with <code>min_duration = 3</code>, unless a less strict
 threshold or pooling makes it longer. A low robustness of a short event
 means that it depends on the minimum duration, not that it is not a
 drought. Duration is not the only factor: the six-month event of 2014
-has a robustness of 0.77 because its lowest value is close to -1.5, so
-it is not detected with that threshold.</p>
+has a robustness of 0.77 because only one month (May 2014, -1.53) is
+below -1.5, so it is missed with that threshold when the minimum
+duration is two or three months.</p>
 <p>Robustness and <code>mean_jaccard</code> answer different questions.
-The events from November 2020 onwards are detected by most
+The events from December 2020 onwards are detected by most
 configurations (robustness 0.65–1), but their mean Jaccard is low
 (0.21–0.6): the other configurations divide the 2020–2024 drought in a
 different way. The drought itself is robust; its division into events is

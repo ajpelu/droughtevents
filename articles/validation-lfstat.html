@@ -220,7 +220,7 @@ columns.</p>
 <span>  start    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">start</span><span class="op">)</span>, <span class="st">"%Y-%m"</span><span class="op">)</span>,</span>
 <span>  end_lf   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">end</span><span class="op">)</span>, <span class="st">"%Y-%m"</span><span class="op">)</span>,</span>
 <span>  dur_lf   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">duration</span><span class="op">)</span>,</span>
-<span>  peak_lf  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">qmin</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  peak_lf  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">lf</span><span class="op">$</span><span class="va">qmin</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, by <span class="op">=</span> <span class="st">"start"</span>, all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">cmp</span><span class="op">$</span><span class="va">identical</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">cmp</span>, <span class="va">end_de</span> <span class="op">==</span> <span class="va">end_lf</span> <span class="op">&amp;</span> <span class="va">dur_de</span> <span class="op">==</span> <span class="va">dur_lf</span> <span class="op">&amp;</span></span>
@@ -255,8 +255,8 @@ columns.</p>
 <td align="right">-2.27</td>
 <td align="left">1946-03</td>
 <td align="right">12</td>
-<td align="right">-2.3</td>
-<td align="left">FALSE</td>
+<td align="right">-2.27</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">1949-04</td>
@@ -265,8 +265,8 @@ columns.</p>
 <td align="right">-1.61</td>
 <td align="left">1949-08</td>
 <td align="right">5</td>
-<td align="right">-1.6</td>
-<td align="left">FALSE</td>
+<td align="right">-1.61</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">1950-11</td>
@@ -275,8 +275,8 @@ columns.</p>
 <td align="right">-1.53</td>
 <td align="left">1951-01</td>
 <td align="right">3</td>
-<td align="right">-1.5</td>
-<td align="left">FALSE</td>
+<td align="right">-1.53</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">1965-06</td>
@@ -285,8 +285,8 @@ columns.</p>
 <td align="right">-1.38</td>
 <td align="left">1965-08</td>
 <td align="right">3</td>
-<td align="right">-1.4</td>
-<td align="left">FALSE</td>
+<td align="right">-1.38</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">1981-02</td>
@@ -295,8 +295,8 @@ columns.</p>
 <td align="right">-1.56</td>
 <td align="left">1981-03</td>
 <td align="right">2</td>
-<td align="right">-1.6</td>
-<td align="left">FALSE</td>
+<td align="right">-1.56</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">1981-10</td>
@@ -305,8 +305,8 @@ columns.</p>
 <td align="right">-1.79</td>
 <td align="left">1981-11</td>
 <td align="right">2</td>
-<td align="right">-1.8</td>
-<td align="left">FALSE</td>
+<td align="right">-1.79</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">1983-09</td>
@@ -315,8 +315,8 @@ columns.</p>
 <td align="right">-1.45</td>
 <td align="left">1983-10</td>
 <td align="right">2</td>
-<td align="right">-1.4</td>
-<td align="left">FALSE</td>
+<td align="right">-1.45</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">1992-03</td>
@@ -325,8 +325,8 @@ columns.</p>
 <td align="right">-1.41</td>
 <td align="left">1992-04</td>
 <td align="right">2</td>
-<td align="right">-1.4</td>
-<td align="left">FALSE</td>
+<td align="right">-1.41</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">1994-10</td>
@@ -335,8 +335,8 @@ columns.</p>
 <td align="right">-2.16</td>
 <td align="left">1995-12</td>
 <td align="right">15</td>
-<td align="right">-2.2</td>
-<td align="left">FALSE</td>
+<td align="right">-2.16</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">1998-12</td>
@@ -345,8 +345,8 @@ columns.</p>
 <td align="right">-1.89</td>
 <td align="left">1999-09</td>
 <td align="right">10</td>
-<td align="right">-1.9</td>
-<td align="left">FALSE</td>
+<td align="right">-1.89</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2000-02</td>
@@ -355,8 +355,8 @@ columns.</p>
 <td align="right">-1.56</td>
 <td align="left">2000-03</td>
 <td align="right">2</td>
-<td align="right">-1.6</td>
-<td align="left">FALSE</td>
+<td align="right">-1.56</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2005-05</td>
@@ -365,8 +365,8 @@ columns.</p>
 <td align="right">-1.83</td>
 <td align="left">2005-12</td>
 <td align="right">8</td>
-<td align="right">-1.8</td>
-<td align="left">FALSE</td>
+<td align="right">-1.83</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2012-01</td>
@@ -375,8 +375,8 @@ columns.</p>
 <td align="right">-2.19</td>
 <td align="left">2012-10</td>
 <td align="right">10</td>
-<td align="right">-2.2</td>
-<td align="left">FALSE</td>
+<td align="right">-2.19</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2014-04</td>
@@ -385,8 +385,8 @@ columns.</p>
 <td align="right">-1.53</td>
 <td align="left">2014-09</td>
 <td align="right">6</td>
-<td align="right">-1.5</td>
-<td align="left">FALSE</td>
+<td align="right">-1.53</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2015-11</td>
@@ -395,8 +395,8 @@ columns.</p>
 <td align="right">-1.93</td>
 <td align="left">2016-04</td>
 <td align="right">6</td>
-<td align="right">-1.9</td>
-<td align="left">FALSE</td>
+<td align="right">-1.93</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2016-09</td>
@@ -405,8 +405,8 @@ columns.</p>
 <td align="right">-1.67</td>
 <td align="left">2016-10</td>
 <td align="right">2</td>
-<td align="right">-1.7</td>
-<td align="left">FALSE</td>
+<td align="right">-1.67</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2017-05</td>
@@ -415,8 +415,8 @@ columns.</p>
 <td align="right">-1.38</td>
 <td align="left">2017-07</td>
 <td align="right">3</td>
-<td align="right">-1.4</td>
-<td align="left">FALSE</td>
+<td align="right">-1.38</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2017-09</td>
@@ -425,8 +425,8 @@ columns.</p>
 <td align="right">-2.09</td>
 <td align="left">2018-04</td>
 <td align="right">8</td>
-<td align="right">-2.1</td>
-<td align="left">FALSE</td>
+<td align="right">-2.09</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2019-05</td>
@@ -435,8 +435,8 @@ columns.</p>
 <td align="right">-2.02</td>
 <td align="left">2020-04</td>
 <td align="right">12</td>
-<td align="right">-2.0</td>
-<td align="left">FALSE</td>
+<td align="right">-2.02</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2020-12</td>
@@ -445,8 +445,8 @@ columns.</p>
 <td align="right">-1.65</td>
 <td align="left">2021-01</td>
 <td align="right">2</td>
-<td align="right">-1.7</td>
-<td align="left">FALSE</td>
+<td align="right">-1.65</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2021-03</td>
@@ -455,8 +455,8 @@ columns.</p>
 <td align="right">-1.41</td>
 <td align="left">2021-05</td>
 <td align="right">3</td>
-<td align="right">-1.4</td>
-<td align="left">FALSE</td>
+<td align="right">-1.41</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2021-08</td>
@@ -465,8 +465,8 @@ columns.</p>
 <td align="right">-2.13</td>
 <td align="left">2022-12</td>
 <td align="right">17</td>
-<td align="right">-2.1</td>
-<td align="left">FALSE</td>
+<td align="right">-2.13</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">2023-03</td>
@@ -475,8 +475,8 @@ columns.</p>
 <td align="right">-2.43</td>
 <td align="left">2024-03</td>
 <td align="right">13</td>
-<td align="right">-2.4</td>
-<td align="left">FALSE</td>
+<td align="right">-2.43</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">2024-05</td>
@@ -485,8 +485,8 @@ columns.</p>
 <td align="right">-1.67</td>
 <td align="left">2024-09</td>
 <td align="right">5</td>
-<td align="right">-1.7</td>
-<td align="left">FALSE</td>
+<td align="right">-1.67</td>
+<td align="left">TRUE</td>
 </tr>
 </tbody>
 </table>
@@ -494,8 +494,8 @@ columns.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>droughtevents <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">de</span><span class="op">)</span>, lfstat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">lf</span><span class="op">)</span>,</span>
 <span>  identical <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">$</span><span class="va">identical</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; droughtevents        lfstat     identical </span></span>
-<span><span class="co">#&gt;            24            24             0</span></span></code></pre></div>
-<p>All 0 of 24 events have the same start, end, duration and peak in
+<span><span class="co">#&gt;            24            24            24</span></span></code></pre></div>
+<p>All 24 of 24 events have the same start, end, duration and peak in
 both packages.</p>
 </div>
 <div class="section level2">

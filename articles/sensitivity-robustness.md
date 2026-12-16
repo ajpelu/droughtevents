@@ -9,10 +9,14 @@ library(droughtevents)
 
 The drought events detected by
 [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
-depend on four choices: the time scale of the index, the threshold, the
-minimum duration and the maximum gap for pooling (see the section
-*Choosing parameters* in
-[`vignette("droughtevents")`](https://ajpelu.github.io/droughtevents/articles/droughtevents.md)).
+depend on four choices:
+
+- the time scale of the index
+- the threshold
+- the minimum duration
+- the maximum gap for pooling (see the section *Choosing parameters* in
+  [`vignette("droughtevents")`](https://ajpelu.github.io/droughtevents/articles/droughtevents.md)).
+
 This article shows how much these choices change the results for
 Granada, and how to identify the events that do not depend on them.
 
@@ -79,7 +83,7 @@ knitr::kable(inc, row.names = FALSE)
 | spei6  |     -1.28 |            3 |            21 |            24 |
 | spei6  |     -1.50 |            3 |            14 |            16 |
 
-This happens in 6 of 27 combinations, mostly with the strictest minimum
+This happens in 6 of 27 combinations, all with the strictest minimum
 duration (`min_duration = 3`), where more short runs are dropped on
 their own.
 
@@ -125,15 +129,15 @@ other thresholds. Severity values should not be compared across time
 scales: severity is a sum over the event, and events at long time scales
 are longer.
 
-At SPEI-12, the most severe event is the 2020–2021 drought with
-thresholds of -1 and -1.28, but the 1994–1995 drought with -1.5. From
-September 2020 to October 2024, 49 of 50 months were below -1, but 23 of
-them were between -1.5 and -1. With a threshold of -1 the recent drought
-is a single long event; with -1.5 it is split into several shorter
-events, none of which is more severe than the 1994–1995 drought. Because
-severity is a sum over the event, it combines duration and intensity,
-and the threshold controls how a long drought with short partial
-recoveries is divided.
+At SPEI-12, the most severe event belongs to the recent drought with
+thresholds of -1 and -1.28, but it is the 1994–1995 drought with -1.5.
+From July 2020 to December 2024, 53 of 54 months were below -1, but 27
+of them were between -1.5 and -1. With a threshold of -1, the recent
+drought forms 2 long events; with stricter thresholds it is split into
+more and shorter events, and with -1.5 none of them is more severe than
+the 1994–1995 drought. Because severity is a sum over the event, it
+combines duration and intensity, and the threshold controls how a long
+drought with short partial recoveries is divided.
 
 Pooling recovers part of it: with a threshold of -1.5 and `max_gap = 2`,
 the most severe event starts in March 2023 and belongs to the recent
@@ -207,11 +211,12 @@ detected with `min_duration = 3`, unless a less strict threshold or
 pooling makes it longer. A low robustness of a short event means that it
 depends on the minimum duration, not that it is not a drought. Duration
 is not the only factor: the six-month event of 2014 has a robustness of
-0.77 because its lowest value is close to -1.5, so it is not detected
-with that threshold.
+0.77 because only one month (May 2014, -1.53) is below -1.5, so it is
+missed with that threshold when the minimum duration is two or three
+months.
 
 Robustness and `mean_jaccard` answer different questions. The events
-from November 2020 onwards are detected by most configurations
+from December 2020 onwards are detected by most configurations
 (robustness 0.65–1), but their mean Jaccard is low (0.21–0.6): the other
 configurations divide the 2020–2024 drought in a different way. The
 drought itself is robust; its division into events is not.

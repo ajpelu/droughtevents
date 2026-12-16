@@ -9,7 +9,7 @@ type: software
 license: MIT
 title: 'droughtevents: Identify and Characterize Drought Events from Drought Index
   Time Series'
-version: 0.2.0.9000
+version: 1.0.0
 doi: 10.32614/CRAN.package.droughtevents
 abstract: Identifies and characterises drought events in monthly time series of standardised
   drought indices, such as the Standardized Precipitation-Evapotranspiration Index

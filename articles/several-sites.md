@@ -18,7 +18,8 @@ parameters, and what can and cannot be compared between them.
 
 ## Detecting events at several sites
 
-Split the data by site and apply
+The series cover 1950–2024 at the three sites. Split the data by site
+and apply
 [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
 with the same parameters to each series:
 
@@ -92,27 +93,31 @@ prop <- do.call(rbind, lapply(thr, function(t) {
   }))
 }))
 prop$ratio <- prop$p_1990_2024 / prop$p_1950_1989
+prop <- prop[order(factor(prop$site, levels = levels(pinus$site)), prop$threshold), ]
 knitr::kable(prop, digits = 3, row.names = FALSE)
 ```
 
 | site     | threshold | expected | p_1950_1989 | p_1990_2024 | ratio |
 |:---------|----------:|---------:|------------:|------------:|------:|
-| baza     |     -1.00 |    0.159 |       0.131 |       0.338 | 2.576 |
-| pfynwald |     -1.00 |    0.159 |       0.104 |       0.212 | 2.034 |
-| hyytiala |     -1.00 |    0.159 |       0.188 |       0.176 | 0.940 |
-| baza     |     -1.28 |    0.100 |       0.056 |       0.231 | 4.106 |
-| pfynwald |     -1.28 |    0.100 |       0.062 |       0.133 | 2.133 |
-| hyytiala |     -1.28 |    0.100 |       0.102 |       0.088 | 0.863 |
 | baza     |     -1.50 |    0.067 |       0.031 |       0.179 | 5.714 |
+| baza     |     -1.28 |    0.100 |       0.056 |       0.231 | 4.106 |
+| baza     |     -1.00 |    0.159 |       0.131 |       0.338 | 2.576 |
 | pfynwald |     -1.50 |    0.067 |       0.035 |       0.081 | 2.286 |
+| pfynwald |     -1.28 |    0.100 |       0.062 |       0.133 | 2.133 |
+| pfynwald |     -1.00 |    0.159 |       0.104 |       0.212 | 2.034 |
 | hyytiala |     -1.50 |    0.067 |       0.062 |       0.060 | 0.952 |
+| hyytiala |     -1.28 |    0.100 |       0.102 |       0.088 | 0.863 |
+| hyytiala |     -1.00 |    0.159 |       0.188 |       0.176 | 0.940 |
 
 At Baza, the proportion of months below -1.28 rose from 0.06 in
 1950–1989 to 0.23 in 1990–2024. The increase is larger for stricter
 thresholds (ratio 2.6 to 5.7): the most intense droughts became more
 frequent. At Pfynwald the proportion also increased (ratio 2 to 2.3),
-while at Hyytiälä it did not change (ratio 0.9 to 1). The pattern is the
-same for the three thresholds.
+while at Hyytiälä it did not change (ratio 0.9 to 1). At Pfynwald, the
+proportion in 1950–1989 was below the reference value, so part of the
+increase is a return towards it. At Baza, the proportion in 1990–2024 is
+more than twice the reference value. The pattern is the same for the
+three thresholds.
 
 These numbers describe a contrast between two periods, not a tested
 trend. Two limitations apply:

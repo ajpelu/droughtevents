@@ -371,7 +371,7 @@ threshold, `min_duration`, `max_gap`, and the package version.
 The articles on the package website cover more specific uses:
 
 - [*Sensitivity and
-  robustness*](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html)
+  robustness*](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html):
   how to choose and justify the parameters, with
   [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md),
   [`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md),
@@ -383,9 +383,13 @@ The articles on the package website cover more specific uses:
   how to relate events at a long time scale to the onset and peak of
   drought at a short time scale, with
   [`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md).
-- *Several sites*: how to run the analysis for many sites with
-  `spei_pinus`.
-- *Validation against lfstat*: a comparison of
+- [*Several
+  sites*](https://ajpelu.github.io/droughtevents/articles/several-sites.html):
+  how to analyse several sites with `spei_pinus`, and what can be
+  compared between them.
+- [*Validation against
+  lfstat*](https://ajpelu.github.io/droughtevents/articles/validation-lfstat.html):
+  a comparison of
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
   with
   [`lfstat::find_droughts()`](https://rdrr.io/pkg/lfstat/man/find_droughts.html)

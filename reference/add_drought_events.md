@@ -34,11 +34,9 @@ add_drought_events(
 
 - drought_assessment:
 
-  A data frame as returned by
-  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md).
-  Must contain `date_start`, `date_end` and `date_peak` (class `Date`),
-  plus the column used by `metric` when `which_events = "top"` and
-  `d_severity` when `show_severity = TRUE`.
+  A `droughts` object returned by
+  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md),
+  or its `drought_assessment` element.
 
 - which_events:
 

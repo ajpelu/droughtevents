@@ -56,6 +56,10 @@
   ([\#22](https://github.com/ajpelu/droughtevents/issues/22)).
 - Datasets now document their license (ODbL v1.0, inherited from
   SPEIbase).
+- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
+  now also accepts the `droughts` object returned by
+  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  ([\#26](https://github.com/ajpelu/droughtevents/issues/26)).
 
 ### Minor improvements
 

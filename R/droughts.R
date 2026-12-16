@@ -46,6 +46,9 @@
 #' @details
 #' * A month is classified as drought when the index is strictly below `threshold`
 #'   (`x < threshold`); values equal to the threshold are not drought.
+#' * Some sources round the index (for example, to one decimal). With
+#'   rounded data, values equal to `threshold` are common, and they are
+#'   not drought months. Use data with full precision when possible.
 #' * Missing values (`NA`) terminate a drought event. Gaps are not interpolated.
 #' * If the minimum index value occurs in more than one month of an event,
 #'   `date_peak` refers to the first of them.

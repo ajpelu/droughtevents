@@ -65,6 +65,9 @@ detected drought events, and a summary of their characteristics.
 \itemize{
 \item A month is classified as drought when the index is strictly below \code{threshold}
 (\code{x < threshold}); values equal to the threshold are not drought.
+\item Some sources round the index (for example, to one decimal). With
+rounded data, values equal to \code{threshold} are common, and they are
+not drought months. Use data with full precision when possible.
 \item Missing values (\code{NA}) terminate a drought event. Gaps are not interpolated.
 \item If the minimum index value occurs in more than one month of an event,
 \code{date_peak} refers to the first of them.

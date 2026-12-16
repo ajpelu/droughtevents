@@ -17,8 +17,11 @@ A tibble with 1,483 rows and 7 columns:
 }
 }
 \source{
-SPEIbase, \url{https://spei.csic.es/spei_database/}. Downloaded on
-2026-12-15. See \code{data-raw/spei_granada.R} in the package source.
+SPEIbase v2.11, NetCDF files (one per time scale) from
+\url{https://spei.csic.es/spei_database_2_11}, downloaded on
+2026-12-16. Values were extracted with full precision; see
+\code{data-raw/speibase_cells.R} and \code{data-raw/spei_granada.R} in the
+package source.
 }
 \usage{
 spei_granada
@@ -35,6 +38,10 @@ Short time scales (\code{spei1}, \code{spei3}) are useful to study the onset and
 peak of events detected at longer scales (see \code{\link[=drought_timing]{drought_timing()}}).
 Longer time scales need that many months of prior data, so \code{spei12},
 \code{spei24} and \code{spei48} are \code{NA} at the start of the series.
+
+Values are stored with full precision. The CSV files of the SPEIbase web
+viewer round the index to one decimal, which creates many values equal
+to common thresholds such as -1 or -1.5.
 }
 \section{License}{
 

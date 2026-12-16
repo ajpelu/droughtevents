@@ -13,6 +13,10 @@
 #' Longer time scales need that many months of prior data, so `spei12`,
 #' `spei24` and `spei48` are `NA` at the start of the series.
 #'
+#' Values are stored with full precision. The CSV files of the SPEIbase web
+#' viewer round the index to one decimal, which creates many values equal
+#' to common thresholds such as -1 or -1.5.
+#'
 #' @format A tibble with 1,483 rows and 7 columns:
 #' \describe{
 #'   \item{date}{Date (class `Date`), monthly from 1901-06 to 2024-12. Dates are mid-month, as in SPEIbase (day 16; day 15 in February).}
@@ -24,8 +28,11 @@
 #'   \item{spei48}{SPEI at the 48-month time scale (42 `NA` at the start).}
 #' }
 #'
-#' @source SPEIbase, \url{https://spei.csic.es/spei_database/}. Downloaded on
-#'   2026-12-15. See `data-raw/spei_granada.R` in the package source.
+#' @source SPEIbase v2.11, NetCDF files (one per time scale) from
+#'   \url{https://spei.csic.es/spei_database_2_11}, downloaded on
+#'   2026-12-16. Values were extracted with full precision; see
+#'   `data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the
+#'   package source.
 #'
 #' @section License:
 #' Data derived from SPEIbase, which is made available under the Open
@@ -59,7 +66,10 @@
 #' *Pinus sylvestris* sites along a latitudinal gradient, extracted from
 #' SPEIbase v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern
 #' range limit), Pfynwald (dry inner-alpine valley, Switzerland) and
-#' Hyytiala (boreal forest, Finland).
+#' Hyytiälä (boreal forest, Finland).
+#' Values are stored with full precision. The CSV files of the SPEIbase web
+#' viewer round the index to one decimal, which creates many values equal
+#' to common thresholds such as -1 or -1.5.
 #'
 #' @format A tibble with 2,700 rows and 8 columns:
 #' \describe{
@@ -69,8 +79,11 @@
 #'   \item{spei1, spei3, spei6, spei12}{SPEI at 1, 3, 6 and 12 months.}
 #' }
 #'
-#' @source SPEIbase, \url{https://spei.csic.es/spei_database/}. Downloaded on
-#'   2026-12-15. See `data-raw/spei_pinus.R` in the package source.
+#' @source SPEIbase v2.11, NetCDF files (one per time scale) from
+#'   \url{https://spei.csic.es/spei_database_2_11}, downloaded on
+#'   2026-12-16. Values were extracted with full precision; see
+#'   `data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the
+#'   package source.
 #'
 #' @section License:
 #' Data derived from SPEIbase, which is made available under the Open

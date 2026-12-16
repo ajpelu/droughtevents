@@ -1,5 +1,15 @@
 # droughtevents (development version)
 
+## Breaking changes
+
+* `droughts()`: the event identifier is now `event_id` (was `index_events`).
+  The legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
+  removed from `drought_assessment`; use `date_start`, `date_end` and
+  `date_peak` instead. Columns are now ordered: identifier, dates, metrics,
+  pooling (#23).
+* `add_drought_events(metric = "lowest_index")` is now defunct; use
+  `metric = "peak"` (#24).
+
 ## New features
 
 * `droughts()` gains `max_gap` to pool dependent drought runs separated by
@@ -8,7 +18,6 @@
   previous behaviour (#13).
 * `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
   `n_pooled` (#13).
-* Pooled events validated against `lfstat::pool_it()` (#13).
 * New `drought_sensitivity()` runs `droughts()` over all combinations of
   index time scale (`vname`), `threshold`, `min_duration` and `max_gap`,
   and summarises the events of each combination. Use
@@ -24,13 +33,31 @@
 * New `drought_timing()` finds the onset and peak of each event at a shorter
   time scale (e.g. SPEI-3 for events detected with SPEI-12) and returns the
   lags in months (#19).
+* `add_drought_events()` now also accepts the `droughts` object returned
+  by `droughts()` (#26).
+
+## Datasets
+
+* `spei_granada` and `spei_pinus` are now built from the SPEIbase v2.11
+  NetCDF files with full precision. The previous versions came from CSV
+  files rounded to one decimal, which created many values equal to
+  thresholds such as -1 and -1.5. Results of the examples change slightly
+  (#28).
 * `spei_granada` gains `spei1` and `spei3`; missing values are now `NA`
   instead of `NaN` (#20).
 * New example dataset `spei_pinus`: monthly SPEI for three *Pinus sylvestris*
   sites (1950-2024) (#22).
 * Datasets now document their license (ODbL v1.0, inherited from SPEIbase).
-* `add_drought_events()` now also accepts the `droughts` object returned
-  by `droughts()` (#26).
+
+## Documentation
+
+* New "Get started" vignette, `vignette("droughtevents")`.
+* New articles on the package website: validation against lfstat, and
+  sensitivity and robustness of detected events (#27).
+* The documentation of `droughts()` explains the definition of severity
+  (`-sum(x)`) and its relation to the deficit below the threshold (#25),
+  and the effect of rounded input data on values equal to the threshold.
+* Added `CITATION.cff` and updated the package description.
 
 ## Minor improvements
 
@@ -40,15 +67,9 @@
   (#14).
 * `data.table` is no longer a dependency (#21).
 
-## Breaking changes
+## Testing and infrastructure
 
-* `droughts()`: the event identifier is now `event_id` (was `index_events`).
-  The legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
-  removed from `drought_assessment`; use `date_start`, `date_end` and
-  `date_peak` instead. Columns are now ordered: identifier, dates, metrics,
-  pooling (#23).
-* `add_drought_events(metric = "lowest_index")` is now defunct; use
-  `metric = "peak"` (#24).
+* Pooled events are validated against `lfstat::pool_it()` (#13).
 
 # droughtevents 0.2.0
 

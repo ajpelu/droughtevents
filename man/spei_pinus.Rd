@@ -14,8 +14,11 @@ A tibble with 2,700 rows and 8 columns:
 }
 }
 \source{
-SPEIbase, \url{https://spei.csic.es/spei_database/}. Downloaded on
-2026-12-15. See \code{data-raw/spei_pinus.R} in the package source.
+SPEIbase v2.11, NetCDF files (one per time scale) from
+\url{https://spei.csic.es/spei_database_2_11}, downloaded on
+2026-12-16. Values were extracted with full precision; see
+\code{data-raw/speibase_cells.R} and \code{data-raw/spei_granada.R} in the
+package source.
 }
 \usage{
 spei_pinus
@@ -25,7 +28,10 @@ Monthly SPEI at 1, 3, 6 and 12 months (1950-2024) for three
 \emph{Pinus sylvestris} sites along a latitudinal gradient, extracted from
 SPEIbase v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern
 range limit), Pfynwald (dry inner-alpine valley, Switzerland) and
-Hyytiala (boreal forest, Finland).
+Hyytiälä (boreal forest, Finland).
+Values are stored with full precision. The CSV files of the SPEIbase web
+viewer round the index to one decimal, which creates many values equal
+to common thresholds such as -1 or -1.5.
 }
 \section{License}{
 

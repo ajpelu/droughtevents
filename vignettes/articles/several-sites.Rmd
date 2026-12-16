@@ -27,7 +27,7 @@ and what can and cannot be compared between them.
 
 ## Detecting events at several sites
 
-Split the data by site and apply `droughts()` with the same parameters
+The series cover 1950–2024 at the three sites. Split the data by site and apply `droughts()` with the same parameters
 to each series:
 
 ```{r detect}
@@ -88,6 +88,7 @@ prop <- do.call(rbind, lapply(thr, function(t) {
   }))
 }))
 prop$ratio <- prop$p_1990_2024 / prop$p_1950_1989
+prop <- prop[order(factor(prop$site, levels = levels(pinus$site)), prop$threshold), ]
 knitr::kable(prop, digits = 3, row.names = FALSE)
 ```
 
@@ -102,7 +103,9 @@ in 1990–2024. The increase is larger for stricter thresholds (ratio
 `r r("baza")[1]` to `r r("baza")[2]`): the most intense droughts became
 more frequent. At Pfynwald the proportion also increased (ratio
 `r r("pfynwald")[1]` to `r r("pfynwald")[2]`), while at Hyytiälä it did
-not change (ratio `r r("hyytiala")[1]` to `r r("hyytiala")[2]`). The
+not change (ratio `r r("hyytiala")[1]` to `r r("hyytiala")[2]`). At Pfynwald, the proportion in 1950–1989 was below the reference value,
+so part of the increase is a return towards it. At Baza, the proportion
+in 1990–2024 is more than twice the reference value. The
 pattern is the same for the three thresholds.
 
 These numbers describe a contrast between two periods, not a tested

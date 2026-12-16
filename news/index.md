@@ -1,6 +1,16 @@
 # Changelog
 
-## droughtevents (development version)
+## droughtevents 1.0.0
+
+First stable release.
+[`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md),
+its output and the plotting functions are now stable; future changes
+will follow a deprecation cycle.
+[`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md),
+[`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md)
+and
+[`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md)
+are marked as experimental and may still change.
 
 ### Breaking changes
 

@@ -1,5 +1,7 @@
 # Onset and peak of drought events at a shorter time scale
 
+**\[experimental\]**
+
 Drought events detected at long time scales (e.g. SPEI-12) start and
 peak late because of the accumulation window. For each event detected at
 `vname`, this function finds its onset and peak at a shorter time scale

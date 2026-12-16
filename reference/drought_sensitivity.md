@@ -1,5 +1,7 @@
 # Sensitivity of drought events to detection parameters
 
+**\[experimental\]**
+
 Runs
 [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
 over all combinations of index time scale (`vname`), `threshold`,

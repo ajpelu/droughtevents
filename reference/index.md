@@ -11,11 +11,14 @@
 Assess how events depend on detection parameters and time scale.
 
 - [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md)
-  : Sensitivity of drought events to detection parameters
+  **\[experimental\]** : Sensitivity of drought events to detection
+  parameters
 - [`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md)
-  : Robustness of drought events to detection parameters
+  **\[experimental\]** : Robustness of drought events to detection
+  parameters
 - [`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md)
-  : Onset and peak of drought events at a shorter time scale
+  **\[experimental\]** : Onset and peak of drought events at a shorter
+  time scale
 
 ## Visualisation
 

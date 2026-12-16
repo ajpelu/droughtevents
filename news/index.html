@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">droughtevents</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,16 +40,17 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="droughtevents-development-version">droughtevents (development version)<a class="anchor" aria-label="anchor" href="#droughtevents-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="droughtevents-100">droughtevents 1.0.0<a class="anchor" aria-label="anchor" href="#droughtevents-100"></a></h2>
+<p>First stable release. <code><a href="../reference/droughts.html">droughts()</a></code>, its output and the plotting functions are now stable; future changes will follow a deprecation cycle. <code><a href="../reference/drought_sensitivity.html">drought_sensitivity()</a></code>, <code><a href="../reference/drought_robustness.html">drought_robustness()</a></code> and <code><a href="../reference/drought_timing.html">drought_timing()</a></code> are marked as experimental and may still change.</p>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-1-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/droughts.html">droughts()</a></code>: the event identifier is now <code>event_id</code> (was <code>index_events</code>). The legacy columns <code>month_peak</code>, <code>minyear</code>, <code>maxyear</code> and <code>rangeDate</code> were removed from <code>drought_assessment</code>; use <code>date_start</code>, <code>date_end</code> and <code>date_peak</code> instead. Columns are now ordered: identifier, dates, metrics, pooling (<a href="https://github.com/ajpelu/droughtevents/issues/23" class="external-link">#23</a>).</li>
 <li>
 <code>add_drought_events(metric = "lowest_index")</code> is now defunct; use <code>metric = "peak"</code> (<a href="https://github.com/ajpelu/droughtevents/issues/24" class="external-link">#24</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/droughts.html">droughts()</a></code> gains <code>max_gap</code> to pool dependent drought runs separated by short non-drought periods (inter-event time criterion; Tallaksen et al. 1997). Pooling is applied before <code>min_duration</code>. Default <code>0</code> keeps the previous behaviour (<a href="https://github.com/ajpelu/droughtevents/issues/13" class="external-link">#13</a>).</li>
 <li>
@@ -63,7 +64,7 @@
 <code><a href="../reference/add_drought_events.html">add_drought_events()</a></code> now also accepts the <code>droughts</code> object returned by <code><a href="../reference/droughts.html">droughts()</a></code> (<a href="https://github.com/ajpelu/droughtevents/issues/26" class="external-link">#26</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="datasets-development-version">Datasets<a class="anchor" aria-label="anchor" href="#datasets-development-version"></a></h3>
+<h3 id="datasets-1-0-0">Datasets<a class="anchor" aria-label="anchor" href="#datasets-1-0-0"></a></h3>
 <ul><li>
 <code>spei_granada</code> and <code>spei_pinus</code> are now built from the SPEIbase v2.11 NetCDF files with full precision. The previous versions came from CSV files rounded to one decimal, which created many values equal to thresholds such as -1 and -1.5. Results of the examples change slightly (<a href="https://github.com/ajpelu/droughtevents/issues/28" class="external-link">#28</a>).</li>
 <li>
@@ -72,14 +73,14 @@
 <li>Datasets now document their license (ODbL v1.0, inherited from SPEIbase).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-1-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-0-0"></a></h3>
 <ul><li>New “Get started” vignette, <code><a href="../articles/droughtevents.html">vignette("droughtevents")</a></code>.</li>
 <li>New articles on the package website: validation against lfstat, and sensitivity and robustness of detected events (<a href="https://github.com/ajpelu/droughtevents/issues/27" class="external-link">#27</a>).</li>
 <li>The documentation of <code><a href="../reference/droughts.html">droughts()</a></code> explains the definition of severity (<code>-sum(x)</code>) and its relation to the deficit below the threshold (<a href="https://github.com/ajpelu/droughtevents/issues/25" class="external-link">#25</a>), and the effect of rounded input data on values equal to the threshold.</li>
 <li>Added <code>CITATION.cff</code> and updated the package description.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-development-version">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
+<h3 id="minor-improvements-1-0-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-1-0-0"></a></h3>
 <ul><li>
 <code>d_severity</code> is now computed as <code>-sum(x)</code>. Results are identical for non-pooled events with a negative <code>threshold</code>.</li>
 <li>Stricter validation of <code>min_duration</code>: it must be a single integer &gt;= 1 (<a href="https://github.com/ajpelu/droughtevents/issues/14" class="external-link">#14</a>).</li>
@@ -87,7 +88,7 @@
 <code>data.table</code> is no longer a dependency (<a href="https://github.com/ajpelu/droughtevents/issues/21" class="external-link">#21</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="testing-and-infrastructure-development-version">Testing and infrastructure<a class="anchor" aria-label="anchor" href="#testing-and-infrastructure-development-version"></a></h3>
+<h3 id="testing-and-infrastructure-1-0-0">Testing and infrastructure<a class="anchor" aria-label="anchor" href="#testing-and-infrastructure-1-0-0"></a></h3>
 <ul><li>Pooled events are validated against <code><a href="https://rdrr.io/pkg/lfstat/man/pool_ic.html" class="external-link">lfstat::pool_it()</a></code> (<a href="https://github.com/ajpelu/droughtevents/issues/13" class="external-link">#13</a>).</li>
 </ul></div>
 </div>

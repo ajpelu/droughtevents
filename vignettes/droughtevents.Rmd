@@ -295,7 +295,7 @@ plot_robustness(rob)
 
 Events with high robustness do not depend on the parameter choice. Events
 with low robustness should be interpreted with care. The article
-`vignette("sensitivity-robustness")` gives more detail.
+[Sensitivity and robustness](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html) gives more detail.
 
 ### What to report
 
@@ -307,7 +307,7 @@ source, the time scale, the reference period of the index, the threshold,
 
 The articles on the package website cover more specific uses:
 
-- *Sensitivity and robustness*: how to choose and justify the parameters,
+- [*Sensitivity and robustness*](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html) how to choose and justify the parameters,
   with `drought_sensitivity()`, `drought_robustness()`, `plot_sensitivity()`
   and `plot_robustness()`.
 - *Multi-scale timing*: how to relate events at a long time scale to the

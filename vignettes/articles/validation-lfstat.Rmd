@@ -93,7 +93,7 @@ b <- data.frame(
   start    = format(as.Date(lf$start), "%Y-%m"),
   end_lf   = format(as.Date(lf$end), "%Y-%m"),
   dur_lf   = as.numeric(lf$duration),
-  peak_lf  = round(as.numeric(lf$qmin), 1)
+  peak_lf  = round(as.numeric(lf$qmin), 2)
 )
 cmp <- merge(a, b, by = "start", all = TRUE)
 cmp$identical <- with(cmp, end_de == end_lf & dur_de == dur_lf &

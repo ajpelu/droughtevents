@@ -15,12 +15,16 @@ library(droughtevents)
 
 ## Why it matters
 
-The drought events detected by `droughts()` depend on four choices: the
-time scale of the index, the threshold, the minimum duration and the
-maximum gap for pooling (see the section *Choosing parameters* in
-`vignette("droughtevents")`). This article shows how much these choices
-change the results for Granada, and how to identify the events that do
-not depend on them.
+The drought events detected by `droughts()` depend on four choices:
+
+- the time scale of the index
+- the threshold
+- the minimum duration 
+- the maximum gap for pooling (see the section *Choosing parameters* in
+`vignette("droughtevents")`). 
+
+This article shows how much these choices change the results for Granada, 
+and how to identify the events that do not depend on them.
 
 ## Sensitivity of the whole series
 
@@ -58,7 +62,7 @@ inc <- m[m$n_events_gap2 > m$n_events_gap0,
 knitr::kable(inc, row.names = FALSE)
 ```
 
-This happens in `r nrow(inc)` of `r nrow(m)` combinations, mostly with
+This happens in `r nrow(inc)` of `r nrow(m)` combinations, all with
 the strictest minimum duration (`min_duration = 3`), where more short
 runs are dropped on their own.
 
@@ -89,20 +93,26 @@ scales: severity is a sum over the event, and events at long time scales
 are longer.
 
 ```{r recent-drought, include = FALSE}
-x <- spei_granada$spei12[spei_granada$date >= as.Date("2020-09-01") &
-                         spei_granada$date <  as.Date("2024-11-01")]
+ev1 <- droughts(spei_granada, vname = "spei12",
+                threshold = -1)$drought_assessment
+ev1 <- ev1[ev1$date_start >= as.Date("2020-01-01"), ]
+ym  <- format(spei_granada$date, "%Y-%m")
+x   <- spei_granada$spei12[ym >= format(min(ev1$date_start), "%Y-%m") &
+                           ym <= format(max(ev1$date_end), "%Y-%m")]
 n_all    <- length(x)
 n_below1 <- sum(x < -1)
 n_mid    <- sum(x >= -1.5 & x < -1)
+fmt <- function(d) format(d, "%B %Y")
 ```
 
-At SPEI-12, the most severe event is the 2020–2021 drought with
-thresholds of -1 and -1.28, but the 1994–1995 drought with -1.5. From
-September 2020 to October 2024, `r n_below1` of `r n_all` months were
-below -1, but `r n_mid` of them were between -1.5 and -1. With a
-threshold of -1 the recent drought is a single long event; with -1.5 it
-is split into several shorter events, none of which is more severe than
-the 1994–1995 drought. Because severity is a sum over the event, it
+At SPEI-12, the most severe event belongs to the recent drought with
+thresholds of -1 and -1.28, but it is the 1994–1995 drought with -1.5.
+From `r fmt(min(ev1$date_start))` to `r fmt(max(ev1$date_end))`,
+`r n_below1` of `r n_all` months were below -1, but `r n_mid` of them
+were between -1.5 and -1. With a threshold of -1, the recent drought
+forms `r nrow(ev1)` long events; with stricter thresholds it is split
+into more and shorter events, and with -1.5 none of them is more severe
+than the 1994–1995 drought. Because severity is a sum over the event, it
 combines duration and intensity, and the threshold controls how a long
 drought with short partial recoveries is divided.
 
@@ -162,11 +172,12 @@ pooling makes it longer. A low robustness of a short event means that
 it depends on the minimum duration, not that it is not a drought.
 Duration is not the only factor: the six-month event of 2014 has a
 robustness of `r round(rob$robustness[format(rob$date_start, "%Y") == "2014"], 2)`
-because its lowest value is close to -1.5, so it is not detected with
-that threshold.
+because only one month (May 2014, -1.53) is below -1.5, so it is
+missed with that threshold when the minimum duration is two or three
+months.
 
 Robustness and `mean_jaccard` answer different questions. The events
-from November 2020 onwards are detected by most configurations
+from December 2020 onwards are detected by most configurations
 (robustness `r round(min(recent$robustness), 2)`–`r round(max(recent$robustness), 2)`),
 but their mean Jaccard is low (`r round(min(recent$mean_jaccard), 2)`–`r round(max(recent$mean_jaccard), 2)`):
 the other configurations divide the 2020–2024 drought in a different

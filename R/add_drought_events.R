@@ -5,9 +5,8 @@
 #' based on a drought assessment summary (as returned by `droughts()`). Optionally,
 #' labels or points can be added to indicate drought severity.
 #' @param p A `ggplot` object created by `plot_drought_ts()`.
-#' @param drought_assessment A data frame as returned by `droughts()`. Must contain
-#' `date_start`, `date_end` and `date_peak` (class `Date`), plus the column used by
-#' `metric` when `which_events = "top"` and `d_severity` when `show_severity = TRUE`.
+#' @param drought_assessment A `droughts` object returned by [droughts()],
+#'   or its `drought_assessment` element.
 #' @param which_events Display `"all"` droughts or only the `"top"` events.
 #' @param metric If `which_events = "top"`, use this column to rank events. Options:
 #' `"duration"`, `"severity"`, `"intensity"` or `"peak"` (minimum index value).
@@ -58,6 +57,9 @@ add_drought_events <- function(p,
                                show_severity = FALSE,
                                point_col = "black"
                                ) {
+  if (inherits(drought_assessment, "droughts")) {
+    drought_assessment <- drought_assessment$drought_assessment
+  }
 
   which_events <- match.arg(which_events)
 

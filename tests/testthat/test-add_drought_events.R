@@ -468,3 +468,14 @@ test_that("point_col sets the fill colour of the severity points", {
   expect_true("darkred" %in% fills)
 })
 
+test_that("add_drought_events() accepts a droughts object", {
+  r  <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+  p  <- plot_drought_ts(spei_granada, vname = "spei12")
+
+  p1 <- add_drought_events(p, r$drought_assessment, type = "polygon")
+  p2 <- add_drought_events(p, r, type = "polygon")
+
+  expect_s3_class(p2, "ggplot")
+  expect_equal(ggplot2::ggplot_build(p2)$data,
+               ggplot2::ggplot_build(p1)$data)
+})

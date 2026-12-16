@@ -29,6 +29,8 @@
 * New example dataset `spei_pinus`: monthly SPEI for three *Pinus sylvestris*
   sites (1950-2024) (#22).
 * Datasets now document their license (ODbL v1.0, inherited from SPEIbase).
+* `add_drought_events()` now also accepts the `droughts` object returned
+  by `droughts()` (#26).
 
 ## Minor improvements
 

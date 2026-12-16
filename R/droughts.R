@@ -69,6 +69,14 @@
 #' As a consequence, pooling can increase the number of events: short runs
 #' that do not reach `min_duration` alone may form a valid pooled event.
 #'
+#' **Severity.** `d_severity` is `-sum(x)` over the event, the convention
+#' used for standardised indices (e.g. Spinoni et al. 2019). It does not
+#' depend on `threshold`, so the severity of the same event can be compared
+#' across thresholds. In hydrology, severity is often the deficit below the
+#' threshold, `sum(threshold - x)`. For an event without pooling, the
+#' deficit is `d_severity + d_duration * threshold`. This does not hold for
+#' pooled events, because the months of the gap are above the threshold.
+#'
 #' @examples
 #' data(spei_granada)
 #'
@@ -96,6 +104,12 @@
 #' Fleig, A. K., Tallaksen, L. M., Hisdal, H., & Demuth, S. (2006). A global
 #' evaluation of streamflow drought characteristics. *Hydrology and Earth
 #' System Sciences*, 10(4), 535-552. \doi{10.5194/hess-10-535-2006}
+#'
+#' Spinoni, J., Barbosa, P., De Jager, A., McCormick, N., Naumann, G.,
+#' Vogt, J. V., Magni, D., Masante, D., & Mazzeschi, M. (2019). A new global
+#' database of meteorological drought events from 1951 to 2016. *Journal of
+#' Hydrology: Regional Studies*, 22, 100593.
+#' \doi{10.1016/j.ejrh.2019.100593}
 #'
 #' @importFrom lubridate make_date
 #' @importFrom dplyr mutate group_by summarise filter ungroup

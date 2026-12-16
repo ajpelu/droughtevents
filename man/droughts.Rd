@@ -88,6 +88,14 @@ expressed in days; with monthly data, \code{max_gap = 2} corresponds to
 approximately \code{tmin = 106}.
 As a consequence, pooling can increase the number of events: short runs
 that do not reach \code{min_duration} alone may form a valid pooled event.
+
+\strong{Severity.} \code{d_severity} is \code{-sum(x)} over the event, the convention
+used for standardised indices (e.g. Spinoni et al. 2019). It does not
+depend on \code{threshold}, so the severity of the same event can be compared
+across thresholds. In hydrology, severity is often the deficit below the
+threshold, \code{sum(threshold - x)}. For an event without pooling, the
+deficit is \code{d_severity + d_duration * threshold}. This does not hold for
+pooled events, because the months of the gap are above the threshold.
 }
 \examples{
 data(spei_granada)
@@ -117,4 +125,10 @@ modelling of streamflow drought duration and deficit volume.
 Fleig, A. K., Tallaksen, L. M., Hisdal, H., & Demuth, S. (2006). A global
 evaluation of streamflow drought characteristics. \emph{Hydrology and Earth
 System Sciences}, 10(4), 535-552. \doi{10.5194/hess-10-535-2006}
+
+Spinoni, J., Barbosa, P., De Jager, A., McCormick, N., Naumann, G.,
+Vogt, J. V., Magni, D., Masante, D., & Mazzeschi, M. (2019). A new global
+database of meteorological drought events from 1951 to 2016. \emph{Journal of
+Hydrology: Regional Studies}, 22, 100593.
+\doi{10.1016/j.ejrh.2019.100593}
 }

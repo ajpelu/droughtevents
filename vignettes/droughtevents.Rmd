@@ -35,7 +35,7 @@ The package adds three tools to this classical approach:
 - **Multi-scale timing**: onset and peak of events at a shorter time scale
   (`drought_timing()`).
 
-```{r concept, echo = FALSE, fig.cap = "Run theory. Months below the threshold (red) form drought runs. With `max_gap = 1`, the two runs in 2000 are pooled into one event; its duration includes the one-month gap. Event 2 is a separate two-month event."}
+```{r concept, echo = FALSE, fig.cap = "Run theory. Months below the threshold (red) form drought runs. With max_gap = 1, the two runs in 2000 are pooled into one event; its duration includes the one-month gap. Event 2 is a separate two-month event."}
 x <- data.frame(
   date = seq(as.Date("2000-01-01"), by = "month", length.out = 24),
   spei = c(0.6, 0.3, -0.4, -1.4, -1.9, -2.2, -1.6, -0.9, -1.5, -1.8, -1.1,

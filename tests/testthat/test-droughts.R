@@ -63,8 +63,8 @@ test_that("droughts detects exactly one drought event with correct stats", {
   expect_equal(nrow(da), 1)
   expect_equal(da$d_duration, 3)
   expect_equal(da$peak, -2)
-  expect_equal(da$minyear, 1990)
-  expect_equal(da$month_peak, 5)
+  expect_equal(lubridate::year(da$date_start), 1990)
+  expect_equal(da$date_peak, as.Date("1990-05-01"))
 })
 
 test_that("droughts returns no events when nothing crosses the threshold", {
@@ -174,3 +174,24 @@ test_that("invalid min_duration gives an error", {
   }
 })
 
+test_that("drought_assessment has the expected columns in order", {
+  cols <- c("event_id", "date_start", "date_end", "date_peak",
+            "d_duration", "d_severity", "d_intensity", "peak",
+            "d_duration_dry", "d_severity_dry", "n_pooled")
+
+  r <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+  expect_named(r$drought_assessment, cols)
+
+  # empty case: same columns
+  r0 <- droughts(spei_granada, vname = "spei12", threshold = -10)
+  expect_equal(nrow(r0$drought_assessment), 0)
+  expect_named(r0$drought_assessment, cols)
+  expect_s3_class(r0$drought_assessment, "tbl_df")
+})
+
+test_that("event identifier is called event_id in all outputs", {
+  r <- droughts(spei_granada, vname = "spei12", threshold = -1.28)
+  expect_true("event_id" %in% names(r$data))
+  expect_true("event_id" %in% names(r$drought_events))
+  expect_false("index_events" %in% names(r$data))
+})

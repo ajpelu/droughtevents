@@ -84,7 +84,7 @@ test_that("print.droughts prints the summary header", {
 
 test_that("print.droughts prints the drought_assessment content", {
   result <- make_drought_result()
-  # minyear = 1990 should appear in the printed table
+  # column names should appear in the printed table
   expect_output(print(result), "d_duration")
 })
 

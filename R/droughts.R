@@ -25,33 +25,32 @@
 #' @return A named list of class `"droughts"` with three elements:
 #' * `data`: the input data frame with helper columns: `is_drought`
 #'   (1 if below `threshold`), `run_id`, `bridge` (non-drought month pooled
-#'   into an event), `in_event`, `index_events` and `drought_duration`.
+#'   into an event), `in_event`, `event_id` and `drought_duration`.
 #' * `drought_events`: only the rows that belong to drought events
 #'   (`drought_duration >= min_duration`), including pooled gap months.
-#' * `drought_assessment`: one row per event with:
-#'   - `index_events`: event identifier.
-#'   - `d_duration`: event duration in months (full span, including pooled
-#'     gap months).
-#'   - `d_duration_dry`: number of months below `threshold`.
-#'   - `n_pooled`: number of drought runs pooled into the event
-#'     (1 if not pooled).
-#'   - `d_intensity`: mean index value over the event.
-#'   - `d_severity`: `-sum(x)` over the event (positive values in pooled gaps
-#'     reduce it).
-#'   - `d_severity_dry`: `-sum(x)` over months below `threshold` only.
-#'   - `peak`: lowest index value in the event.
+#' * `drought_assessment`: a tibble with one row per event and columns:
+#'   - `event_id`: event identifier.
 #'   - `date_start`, `date_end`, `date_peak`: first, last and peak month
 #'     (first day of the month).
-#'   - `month_peak`, `minyear`, `maxyear`, `rangeDate`: timing helpers.
+#'   - `d_duration`: event duration in months (full span, including pooled
+#'     gap months).
+#'   - `d_severity`: `-sum(x)` over the event (positive values in pooled gaps
+#'     reduce it).
+#'   - `d_intensity`: mean index value over the event.
+#'   - `peak`: lowest index value in the event.
+#'   - `d_duration_dry`: number of months below `threshold`.
+#'   - `d_severity_dry`: `-sum(x)` over months below `threshold` only.
+#'   - `n_pooled`: number of drought runs pooled into the event
+#'     (1 if not pooled).
 #'
 #' @details
 #' * A month is classified as drought when the index is strictly below `threshold`
 #'   (`x < threshold`); values equal to the threshold are not drought.
 #' * Missing values (`NA`) terminate a drought event. Gaps are not interpolated.
 #' * If the minimum index value occurs in more than one month of an event,
-#'   `date_peak` and `month_peak` refer to the first of them.
+#'   `date_peak` refers to the first of them.
 #' * Events at the start or end of the series are kept, even if they may be truncated.
-#' * If no event is detected, `drought_assessment` is an empty data frame with all
+#' * If no event is detected, `drought_assessment` is an empty tibble with all
 #'   columns.
 #'
 #' **Pooling of dependent events.** If `max_gap > 0`, drought runs separated
@@ -165,9 +164,9 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
     dplyr::left_join(dplyr::select(runs, "run_id", "bridge"), by = "run_id") |>
     dplyr::mutate(
       in_event = .data$is_drought %in% 1 | .data$bridge,
-      index_events = .rleid(.data$in_event)
+      event_id = .rleid(.data$in_event)
     ) |>
-    dplyr::group_by(.data$index_events) |>
+    dplyr::group_by(.data$event_id) |>
     dplyr::mutate(drought_duration = ifelse(.data$in_event, dplyr::n(), 0)) |>
     dplyr::ungroup()
 
@@ -176,8 +175,8 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
 
   if (nrow(is_drought_event) == 0) {
     # No events detected, build empty summary with the right columns
-    da <- data.frame(
-      index_events = integer(0),
+    da <- dplyr::tibble(
+      event_id = integer(0),
       d_duration = integer(0),
       d_duration_dry = numeric(0),
       n_pooled = integer(0),
@@ -185,17 +184,13 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
       d_severity = numeric(0),
       d_severity_dry = numeric(0),
       peak = numeric(0),
-      month_peak = integer(0),
-      minyear = integer(0),
-      maxyear = integer(0),
-      rangeDate = character(0),
       date_start = as.Date(character(0)),
       date_end   = as.Date(character(0)),
       date_peak  = as.Date(character(0))
     )
   } else {
     da <- is_drought_event |>
-      dplyr::group_by(.data$index_events) |>
+      dplyr::group_by(.data$event_id) |>
       dplyr::summarise(
         d_duration = dplyr::n(),
         d_duration_dry = sum(.data$is_drought),
@@ -204,20 +199,17 @@ droughts <- function(df, vname, threshold, min_duration = 2, max_gap = 0) {
         d_severity = -sum(.data[[vname]], na.rm = TRUE),
         d_severity_dry = -sum(.data[[vname]][.data$is_drought == 1], na.rm = TRUE),
         peak = min(.data[[vname]]),
-        month_peak = .data$month[which.min(.data[[vname]])],
-        minyear = min(.data$year),
-        maxyear = max(.data$year),
-        rangeDate = paste(
-          format(min(.data$date, na.rm = TRUE), "%b"),
-          "-",
-          format(max(.data$date, na.rm = TRUE), "%b")
-        ),
         date_start = min(.data$date),
         date_end   = max(.data$date),
         date_peak  = .data$date[which.min(.data[[vname]])],
         .groups = "drop"
       )
   }
+
+  assessment_cols <- c("event_id", "date_start", "date_end", "date_peak",
+                       "d_duration", "d_severity", "d_intensity", "peak",
+                       "d_duration_dry", "d_severity_dry", "n_pooled")
+  da <- da[, assessment_cols]
 
   out <- list(
     data = events_computation,

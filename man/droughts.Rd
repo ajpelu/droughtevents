@@ -33,25 +33,24 @@ A named list of class \code{"droughts"} with three elements:
 \itemize{
 \item \code{data}: the input data frame with helper columns: \code{is_drought}
 (1 if below \code{threshold}), \code{run_id}, \code{bridge} (non-drought month pooled
-into an event), \code{in_event}, \code{index_events} and \code{drought_duration}.
+into an event), \code{in_event}, \code{event_id} and \code{drought_duration}.
 \item \code{drought_events}: only the rows that belong to drought events
 (\code{drought_duration >= min_duration}), including pooled gap months.
-\item \code{drought_assessment}: one row per event with:
+\item \code{drought_assessment}: a tibble with one row per event and columns:
 \itemize{
-\item \code{index_events}: event identifier.
-\item \code{d_duration}: event duration in months (full span, including pooled
-gap months).
-\item \code{d_duration_dry}: number of months below \code{threshold}.
-\item \code{n_pooled}: number of drought runs pooled into the event
-(1 if not pooled).
-\item \code{d_intensity}: mean index value over the event.
-\item \code{d_severity}: \code{-sum(x)} over the event (positive values in pooled gaps
-reduce it).
-\item \code{d_severity_dry}: \code{-sum(x)} over months below \code{threshold} only.
-\item \code{peak}: lowest index value in the event.
+\item \code{event_id}: event identifier.
 \item \code{date_start}, \code{date_end}, \code{date_peak}: first, last and peak month
 (first day of the month).
-\item \code{month_peak}, \code{minyear}, \code{maxyear}, \code{rangeDate}: timing helpers.
+\item \code{d_duration}: event duration in months (full span, including pooled
+gap months).
+\item \code{d_severity}: \code{-sum(x)} over the event (positive values in pooled gaps
+reduce it).
+\item \code{d_intensity}: mean index value over the event.
+\item \code{peak}: lowest index value in the event.
+\item \code{d_duration_dry}: number of months below \code{threshold}.
+\item \code{d_severity_dry}: \code{-sum(x)} over months below \code{threshold} only.
+\item \code{n_pooled}: number of drought runs pooled into the event
+(1 if not pooled).
 }
 }
 }
@@ -68,9 +67,9 @@ detected drought events, and a summary of their characteristics.
 (\code{x < threshold}); values equal to the threshold are not drought.
 \item Missing values (\code{NA}) terminate a drought event. Gaps are not interpolated.
 \item If the minimum index value occurs in more than one month of an event,
-\code{date_peak} and \code{month_peak} refer to the first of them.
+\code{date_peak} refers to the first of them.
 \item Events at the start or end of the series are kept, even if they may be truncated.
-\item If no event is detected, \code{drought_assessment} is an empty data frame with all
+\item If no event is detected, \code{drought_assessment} is an empty tibble with all
 columns.
 }
 

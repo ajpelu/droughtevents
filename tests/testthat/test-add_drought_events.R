@@ -12,8 +12,6 @@ make_base_plot <- function() {
 
 make_drought_assessment <- function() {
   data.frame(
-    minyear      = c(1990, 1995, 2000),
-    month_peak   = c(3, 7, 11),
     d_duration   = c(4, 6, 2),
     d_severity   = c(1.5, 3.2, 0.8),
     d_intensity  = c(0.5, 1.1, 0.3),

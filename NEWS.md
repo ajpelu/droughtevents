@@ -38,6 +38,14 @@
   (#14).
 * `data.table` is no longer a dependency (#21).
 
+## Breaking changes
+
+* `droughts()`: the event identifier is now `event_id` (was `index_events`).
+  The legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
+  removed from `drought_assessment`; use `date_start`, `date_end` and
+  `date_peak` instead. Columns are now ordered: identifier, dates, metrics,
+  pooling (#23).
+
 # droughtevents 0.2.0
 
 ## Breaking changes

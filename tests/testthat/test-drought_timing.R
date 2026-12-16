@@ -83,3 +83,44 @@ test_that("a short-scale run is not assigned to two events", {
   expect_true(is.na(tm$onset_short[2]))
   expect_equal(tm$n_runs_short[2], 0L)
 })
+
+test_that("gap_previous counts the months between events", {
+  df <- data.frame(
+    date = seq(as.Date("2000-01-16"), by = "month", length.out = 24),
+    long = 0, short = 0
+  )
+  df$long[c(3:4, 7:8)] <- -1.5
+  tm <- drought_timing(df, vname = "long", vname_short = "short")
+  expect_equal(tm$gap_previous, c(NA, 2L))
+})
+
+test_that("onset_type classifies onsets", {
+  df <- data.frame(
+    date = seq(as.Date("2000-01-16"), by = "month", length.out = 24),
+    long = 0, short = 0
+  )
+  df$long[c(3:4, 7:8)] <- -1.5
+  df$short[4:8] <- -1.5
+  tm <- drought_timing(df, vname = "long", vname_short = "short")
+  expect_equal(tm$onset_type, c("new", "continued"))
+  expect_true(is.na(tm$lag_onset[2]))
+
+  df$short <- 0
+  tm <- drought_timing(df, vname = "long", vname_short = "short")
+  expect_equal(tm$onset_type, c("none", "none"))
+})
+
+test_that("peak_short is searched up to the long-scale peak", {
+  df <- data.frame(
+    date = seq(as.Date("2000-01-16"), by = "month", length.out = 24),
+    long = 0, short = 0
+  )
+  df$long[3:8] <- -1.5
+  df$long[4] <- -2
+  df$short[2:8] <- -1.5
+  df$short[3] <- -2
+  df$short[7] <- -3
+  tm <- drought_timing(df, vname = "long", vname_short = "short")
+  expect_equal(tm$peak_short, as.Date("2000-03-01"))
+  expect_equal(tm$lag_peak, 1L)
+})

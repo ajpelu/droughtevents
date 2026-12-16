@@ -21,21 +21,33 @@
 #' pooling). The onset (`onset_short`) is the start of the first short-scale
 #' run that overlaps the window from `date_start - lookback` months to
 #' `date_end`. If that run started before the window, its real start is
-#' used. The peak (`peak_short`) is the month with the lowest short-scale
-#' value between `onset_short` and `date_end`. Lags are positive when the
-#' short scale leads the long scale. Events without any short-scale drought
-#' run in the window get `NA` and `n_runs_short = 0`.
-#' Runs that start before the end of the previous event are not used, so a
-#' short-scale run is never assigned to two events.
-#' Negative lags mean that the long scale crosses the threshold first. This
-#' typically happens when an event starts shortly after a previous one: the
-#' long scale still carries the earlier deficit, so the new event is a
-#' re-intensification rather than a new drought.
+#' used. Runs that start before the end of the previous event are not used,
+#' so a short-scale run is never assigned to two events.
+#'
+#' `onset_type` is `"new"` when a short-scale run starts in the window,
+#' `"continued"` when no run starts in the window but a run that started
+#' during the previous event is still active when the event starts, and
+#' `"none"` when there is no short-scale run. Onset, peak and lags are `NA`
+#' unless `onset_type` is `"new"`. An event with `onset_type = "none"` is
+#' usually carried by the accumulation window of the long time scale,
+#' without a new short-term deficit.
+#'
+#' The peak (`peak_short`) is the month with the lowest short-scale value
+#' between `onset_short` and `date_peak`, so `lag_peak` is never negative.
+#' It is `NA` when the onset comes after `date_peak`.
+#'
+#' Lags are positive when the short scale leads the long scale. A negative
+#' `lag_onset` means that the long scale crosses the threshold first. This
+#' typically happens when an event starts shortly after a previous one
+#' (small `gap_previous`): the long scale still carries the earlier
+#' deficit, so the new event is a re-intensification rather than a new
+#' drought.
 #'
 #' @return The `drought_assessment` of `vname` as a tibble, with extra
 #'   columns `onset_short`, `peak_short`, `peak_short_value`, `n_runs_short`
-#'   (number of short-scale runs in the window), `lag_onset` and `lag_peak`
-#'   (in months).
+#'   (number of short-scale runs in the window), `onset_type`, `gap_previous` (months
+#'   between the end of the previous event and the start of the event; `NA`
+#'   for the first event), `lag_onset` and `lag_peak` (in months).
 #'
 #' @seealso [droughts()]
 #'
@@ -77,7 +89,8 @@ drought_timing <- function(df, vname, vname_short,
   series <- short$data[, c("date", vname_short)]
 
   empty_row <- data.frame(onset_short = as.Date(NA), peak_short = as.Date(NA),
-                          peak_short_value = NA_real_, n_runs_short = 0L)
+                          peak_short_value = NA_real_, n_runs_short = 0L,
+                          onset_type = NA_character_)
 
   timing <- lapply(seq_len(nrow(ref)), function(i) {
     # Search window: runs that overlap the lookback window keep their real
@@ -89,16 +102,28 @@ drought_timing <- function(df, vname, vname_short,
     if (i > 1) {
       r <- r[r$date_start > ref$date_end[i - 1], ]
     }
-    if (nrow(r) == 0) return(empty_row)
+    if (nrow(r) == 0) {
+      # No new run: check whether a run that started during the previous
+      # event is still active when this event starts
+      continued <- i > 1 && any(runs$date_start <= ref$date_end[i - 1] &
+                                  runs$date_end >= ref$date_start[i])
+      out <- empty_row
+      out$onset_type <- if (continued) "continued" else "none"
+      return(out)
+    }
 
     onset <- min(r$date_start)
-    s <- series[series$date >= onset & series$date <= ref$date_end[i], ]
+    # Short-scale peak: lowest value between the onset and the long-scale
+    # peak (NA if the onset comes after the long-scale peak)
+    s <- series[series$date >= onset & series$date <= ref$date_peak[i], ]
     k <- which.min(s[[vname_short]])
+    has_peak <- length(k) == 1
 
     data.frame(onset_short = onset,
-               peak_short = s$date[k],
-               peak_short_value = s[[vname_short]][k],
-               n_runs_short = nrow(r))
+               peak_short = if (has_peak) s$date[k] else as.Date(NA),
+               peak_short_value = if (has_peak) s[[vname_short]][k] else NA_real_,
+               n_runs_short = nrow(r),
+               onset_type = "new")
   })
   # empty_row[0, ] keeps the columns when there are no events
   timing <- dplyr::bind_rows(c(list(empty_row[0, ]), timing))
@@ -110,6 +135,8 @@ drought_timing <- function(df, vname, vname_short,
 
   dplyr::bind_cols(ref, timing) |>
     dplyr::mutate(
+      gap_previous = month_index(.data$date_start) -
+        month_index(dplyr::lag(.data$date_end)) - 1L,
       lag_onset = month_index(.data$date_start) - month_index(.data$onset_short),
       lag_peak = month_index(.data$date_peak) - month_index(.data$peak_short)
     )

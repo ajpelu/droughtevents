@@ -32,7 +32,9 @@
   event, height = robustness, fill = mean Jaccard index (#18).
 * New `drought_timing()` finds the onset and peak of each event at a shorter
   time scale (e.g. SPEI-3 for events detected with SPEI-12) and returns the
-  lags in months (#19).
+  lags in months. Each event is classified by `onset_type` (`"new"`,
+  `"continued"` or `"none"`) and `gap_previous` gives the months since the
+  previous event (#19, #31).
 * `add_drought_events()` now also accepts the `droughts` object returned
   by `droughts()` (#26).
 

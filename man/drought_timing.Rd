@@ -34,8 +34,9 @@ at the short scale is searched. Default \code{12}.}
 \value{
 The \code{drought_assessment} of \code{vname} as a tibble, with extra
 columns \code{onset_short}, \code{peak_short}, \code{peak_short_value}, \code{n_runs_short}
-(number of short-scale runs in the window), \code{lag_onset} and \code{lag_peak}
-(in months).
+(number of short-scale runs in the window), \code{onset_type}, \code{gap_previous} (months
+between the end of the previous event and the start of the event; \code{NA}
+for the first event), \code{lag_onset} and \code{lag_peak} (in months).
 }
 \description{
 Drought events detected at long time scales (e.g. SPEI-12) start and peak
@@ -48,16 +49,27 @@ All drought runs at the short scale are used (no minimum duration, no
 pooling). The onset (\code{onset_short}) is the start of the first short-scale
 run that overlaps the window from \code{date_start - lookback} months to
 \code{date_end}. If that run started before the window, its real start is
-used. The peak (\code{peak_short}) is the month with the lowest short-scale
-value between \code{onset_short} and \code{date_end}. Lags are positive when the
-short scale leads the long scale. Events without any short-scale drought
-run in the window get \code{NA} and \code{n_runs_short = 0}.
-The window never starts before the month after the end of the previous
-event, so a short-scale run is not assigned to two events.
-Negative lags mean that the long scale crosses the threshold first. This
-typically happens when an event starts shortly after a previous one: the
-long scale still carries the earlier deficit, so the new event is a
-re-intensification rather than a new drought.
+used. Runs that start before the end of the previous event are not used,
+so a short-scale run is never assigned to two events.
+
+\code{onset_type} is \code{"new"} when a short-scale run starts in the window,
+\code{"continued"} when no run starts in the window but a run that started
+during the previous event is still active when the event starts, and
+\code{"none"} when there is no short-scale run. Onset, peak and lags are \code{NA}
+unless \code{onset_type} is \code{"new"}. An event with \code{onset_type = "none"} is
+usually carried by the accumulation window of the long time scale,
+without a new short-term deficit.
+
+The peak (\code{peak_short}) is the month with the lowest short-scale value
+between \code{onset_short} and \code{date_peak}, so \code{lag_peak} is never negative.
+It is \code{NA} when the onset comes after \code{date_peak}.
+
+Lags are positive when the short scale leads the long scale. A negative
+\code{lag_onset} means that the long scale crosses the threshold first. This
+typically happens when an event starts shortly after a previous one
+(small \code{gap_previous}): the long scale still carries the earlier
+deficit, so the new event is a re-intensification rather than a new
+drought.
 }
 \examples{
 data(spei_granada)

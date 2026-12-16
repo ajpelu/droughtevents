@@ -2,15 +2,17 @@ Package: droughtevents
 Title: Identify and Characterize Drought Events from Drought Index Time Series
 Version: 0.2.0.9000
 Authors@R: 
-    person("Antonio Jesus", "Perez-Luque", , "ajpelu@gmail.com", role = c("cre", "aut", "cph"),
+    person("Antonio Jesús", "Pérez-Luque", , "ajpelu@gmail.com", role = c("cre", "aut", "cph"),
            comment = c(ORCID = "0000-0002-1747-0469"))
-Description: Detects, describes, and analyzes drought events from time series
-    of drought indices, such as the Standardized Precipitation-Evapotranspiration
-    Index (SPEI). Identifies drought episodes based on threshold values and calculates 
-    their duration, intensity, severity, peak value and timing (onset, end and month of peak).
-    Includes utilities for summarizing and visualizing drought dynamics over time. 
-    The Standardized Precipitation-Evapotranspiration Index is described in Vicente-Serrano et al. (2010) 
-    <doi:10.1175/2009JCLI2909.1>.
+Description: Identifies and characterises drought events in monthly time
+    series of standardised drought indices, such as the Standardized
+    Precipitation-Evapotranspiration Index (SPEI; Vicente-Serrano et al.
+    2010 <doi:10.1175/2009JCLI2909.1>). Events are defined by run theory,
+    with optional pooling of dependent events, and are described by their
+    duration, severity, intensity, peak and timing. Includes tools to assess
+    the sensitivity and robustness of detected events to the choice of
+    parameters, to relate events across index time scales, and to visualise
+    drought events.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -39,3 +41,4 @@ Config/roxygen2/version: 8.0.0
 Language: en-GB
 VignetteBuilder: knitr
 Config/Needs/website: rmarkdown
+X-schema.org-keywords: drought, SPEI, SPI, run theory, drought events, climate extremes, time series

@@ -13,7 +13,7 @@ add_drought_events(
   p,
   drought_assessment,
   which_events = c("all", "top"),
-  metric = c("duration", "severity", "intensity", "peak", "lowest_index"),
+  metric = c("duration", "severity", "intensity", "peak"),
   top_n = 5,
   type = c("line", "polygon", "both"),
   line_col = "black",
@@ -47,8 +47,8 @@ add_drought_events(
 - metric:
 
   If `which_events = "top"`, use this column to rank events. Options:
-  `"duration"`, `"severity"`, `"intensity"`, `"peak"` (minimum index
-  value; `"lowest_index"` is deprecated)"\`.
+  `"duration"`, `"severity"`, `"intensity"` or `"peak"` (minimum index
+  value).
 
 - top_n:
 

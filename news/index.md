@@ -75,6 +75,9 @@
   `date_peak` instead. Columns are now ordered: identifier, dates,
   metrics, pooling
   ([\#23](https://github.com/ajpelu/droughtevents/issues/23)).
+- `add_drought_events(metric = "lowest_index")` is now defunct; use
+  `metric = "peak"`
+  ([\#24](https://github.com/ajpelu/droughtevents/issues/24)).
 
 ## droughtevents 0.2.0
 

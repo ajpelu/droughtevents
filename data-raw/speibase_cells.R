@@ -1,5 +1,5 @@
 # Extract SPEI time series for selected grid cells from SPEIbase v2.11.
-# Source: https://spei.csic.es/spei_database_2_11 (one NetCDF file per
+# Source: https://spei.csic.es/spei_database_2_11/ (one NetCDF file per
 # time scale, about 380 MB each). The NetCDF files are not stored in the
 # repository. Output: data-raw/speibase_cells.csv (full precision).
 

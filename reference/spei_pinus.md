@@ -38,7 +38,7 @@ A tibble with 2,700 rows and 8 columns:
 ## Source
 
 SPEIbase v2.11, NetCDF files (one per time scale) from
-<https://spei.csic.es/spei_database_2_11>, downloaded on 2026-12-16.
+<https://spei.csic.es/spei_database_2_11/>, downloaded on 2026-12-16.
 Values were extracted with full precision; see
 `data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the package
 source.

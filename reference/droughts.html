@@ -27,7 +27,8 @@ detected drought events, and a summary of their characteristics."><meta property
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/sensitivity-robustness.html">Sensitivity and robustness</a></li>
+    <li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -118,6 +119,9 @@ reduce it).</p></li>
 
 <ul><li><p>A month is classified as drought when the index is strictly below <code>threshold</code>
 (<code>x &lt; threshold</code>); values equal to the threshold are not drought.</p></li>
+<li><p>Some sources round the index (for example, to one decimal). With
+rounded data, values equal to <code>threshold</code> are common, and they are
+not drought months. Use data with full precision when possible.</p></li>
 <li><p>Missing values (<code>NA</code>) terminate a drought event. Gaps are not interpolated.</p></li>
 <li><p>If the minimum index value occurs in more than one month of an event,
 <code>date_peak</code> refers to the first of them.</p></li>
@@ -173,12 +177,12 @@ Hydrology: Regional Studies</em>, 22, 100593.
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   event_id date_start date_end   date_peak  d_duration d_severity d_intensity</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -<span style="color: #BB0000;">1.88</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -<span style="color: #BB0000;">1.42</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -<span style="color: #BB0000;">1.43</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -<span style="color: #BB0000;">1.35</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -<span style="color: #BB0000;">1.37</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -<span style="color: #BB0000;">1.45</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>        4 1945-04-01 1946-03-01 1945-10-01         12      22.3        -<span style="color: #BB0000;">1.86</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>        8 1949-04-01 1949-08-01 1949-05-01          5       7.14       -<span style="color: #BB0000;">1.43</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>       12 1950-11-01 1951-01-01 1950-12-01          3       4.35       -<span style="color: #BB0000;">1.45</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>       18 1965-06-01 1965-08-01 1965-06-01          3       4.09       -<span style="color: #BB0000;">1.36</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>       20 1981-02-01 1981-03-01 1981-03-01          2       2.88       -<span style="color: #BB0000;">1.44</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>       22 1981-10-01 1981-11-01 1981-11-01          2       3.09       -<span style="color: #BB0000;">1.54</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: peak &lt;dbl&gt;, d_duration_dry &lt;dbl&gt;, d_severity_dry &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   n_pooled &lt;int&gt;</span></span>
 <span class="r-in"><span></span></span>
@@ -186,9 +190,9 @@ Hydrology: Regional Studies</em>, 22, 100593.
 <span class="r-in"><span><span class="va">r_pooled</span> <span class="op">&lt;-</span> <span class="fu">droughts</span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>, threshold <span class="op">=</span> <span class="op">-</span><span class="fl">1.28</span>,</span></span>
 <span class="r-in"><span>                     max_gap <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">drought_assessment</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 24</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r_pooled</span><span class="op">$</span><span class="va">drought_assessment</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 19</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Pooled events and their dry-month metrics</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">r_pooled</span><span class="op">$</span><span class="va">drought_assessment</span>, <span class="va">n_pooled</span> <span class="op">&gt;</span> <span class="fl">1</span>,</span></span>
@@ -197,11 +201,11 @@ Hydrology: Regional Studies</em>, 22, 100593.
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   date_start date_end   d_duration d_duration_dry n_pooled d_severity</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 1949-02-01 1949-08-01          7              6        2        9.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 1950-09-01 1951-01-01          5              4        2        7  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 1981-02-01 1981-06-01          5              3        2        6.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 2005-05-01 2006-02-01         10              9        2       15.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 2020-11-01 2024-10-01         48             44        4       76.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 1949-02-01 1949-08-01          7              6        2       9.73</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> 1950-09-01 1951-01-01          5              4        2       7.09</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> 2005-05-01 2006-02-01         10              9        2      15.8 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> 2017-05-01 2018-04-01         12             11        2      18.9 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> 2020-12-01 2024-09-01         46             40        5      74.0 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: d_severity_dry &lt;dbl&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

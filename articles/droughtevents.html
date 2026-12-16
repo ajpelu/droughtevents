@@ -38,7 +38,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+<li><a class="dropdown-item" href="../articles/sensitivity-robustness.html">Sensitivity and robustness</a></li>
+    <li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -115,14 +116,14 @@ grid cell that contains Granada (SE Spain), from SPEIbase v2.11 <span class="cit
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">spei_granada</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">spei_granada</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
-<span><span class="co">#&gt;   date       spei1 spei3 spei6 spei12 spei24 spei48</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1901-06-16  -<span style="color: #BB0000;">0.8</span>   0.2   1.5     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1901-07-16  -<span style="color: #BB0000;">0.1</span>  -<span style="color: #BB0000;">0.1</span>   1.4     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1901-08-16   0.9  -<span style="color: #BB0000;">0.4</span>   1.2     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 1901-09-16   1.4   1.2   0.7     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 1901-10-16   0.6   1.2   0.8     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 1901-11-16   1.4   1.6   1.3     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
+<span><span class="co">#&gt;   date         spei1  spei3 spei6 spei12 spei24 spei48</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1901-06-16 -<span style="color: #BB0000;">0.807</span>   0.239 1.51      <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1901-07-16 -<span style="color: #BB0000;">0.068</span><span style="color: #BB0000; text-decoration: underline;">5</span> -<span style="color: #BB0000;">0.112</span> 1.37      <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1901-08-16  0.937  -<span style="color: #BB0000;">0.378</span> 1.21      <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 1901-09-16  1.35    1.19  0.731     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 1901-10-16  0.607   1.22  0.832     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 1901-11-16  1.41    1.64  1.25      <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
 <p>The time scale is the number of months over which the climatic water
 balance is accumulated. Long scales need that many months of prior data,
 so they start with <code>NA</code>. See <a href="#choosing-parameters">Choosing parameters</a> for how to choose
@@ -139,14 +140,14 @@ several sites.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">spei_pinus</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">spei_pinus</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 8</span></span></span>
-<span><span class="co">#&gt;   site    lat   lon date       spei1 spei3 spei6 spei12</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-01-16   0.2   0     0.5    0.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-02-15  -<span style="color: #BB0000;">1.1</span>  -<span style="color: #BB0000;">0.3</span>  -<span style="color: #BB0000;">0.2</span>    0.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-03-16  -<span style="color: #BB0000;">1.3</span>  -<span style="color: #BB0000;">1.3</span>  -<span style="color: #BB0000;">1.6</span>   -<span style="color: #BB0000;">0.1</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-04-16  -<span style="color: #BB0000;">1.2</span>  -<span style="color: #BB0000;">1.8</span>  -<span style="color: #BB0000;">1.3</span>   -<span style="color: #BB0000;">0.8</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-05-16   0.1  -<span style="color: #BB0000;">1.2</span>  -<span style="color: #BB0000;">1.1</span>   -<span style="color: #BB0000;">0.8</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-06-16  -<span style="color: #BB0000;">1.5</span>  -<span style="color: #BB0000;">1.3</span>  -<span style="color: #BB0000;">1.6</span>   -<span style="color: #BB0000;">1.1</span></span></span></code></pre></div>
+<span><span class="co">#&gt;   site    lat   lon date         spei1    spei3  spei6 spei12</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-01-16  0.244  -<span style="color: #BB0000;">0.001</span><span style="color: #BB0000; text-decoration: underline;">96</span>  0.457  0.524</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-02-15 -<span style="color: #BB0000;">1.13</span>   -<span style="color: #BB0000;">0.255</span>   -<span style="color: #BB0000;">0.182</span>  0.179</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-03-16 -<span style="color: #BB0000;">1.30</span>   -<span style="color: #BB0000;">1.30</span>    -<span style="color: #BB0000;">1.59</span>  -<span style="color: #BB0000;">0.100</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-04-16 -<span style="color: #BB0000;">1.16</span>   -<span style="color: #BB0000;">1.76</span>    -<span style="color: #BB0000;">1.34</span>  -<span style="color: #BB0000;">0.774</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-05-16  0.094<span style="text-decoration: underline;">5</span> -<span style="color: #BB0000;">1.24</span>    -<span style="color: #BB0000;">1.12</span>  -<span style="color: #BB0000;">0.837</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> baza   37.2 -<span style="color: #BB0000;">2.75</span> 1950-06-16 -<span style="color: #BB0000;">1.48</span>   -<span style="color: #BB0000;">1.25</span>    -<span style="color: #BB0000;">1.61</span>  -<span style="color: #BB0000;">1.06</span></span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_drought_ts.html">plot_drought_ts</a></span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>,</span>
 <span>                title <span class="op">=</span> <span class="st">"SPEI-12, Granada"</span><span class="op">)</span></span></code></pre></div>
@@ -164,20 +165,20 @@ duration of an event in months (<code>min_duration</code>, default
 <span>              min_duration <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">r</span></span>
 <span><span class="co">#&gt; Drought Assessment Summary:</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 23 × 11</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 24 × 11</span></span></span>
 <span><span class="co">#&gt;    event_id date_start date_end   date_peak  d_duration d_severity d_intensity</span></span>
 <span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -<span style="color: #BB0000;">1.88</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -<span style="color: #BB0000;">1.42</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -<span style="color: #BB0000;">1.43</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -<span style="color: #BB0000;">1.35</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -<span style="color: #BB0000;">1.37</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -<span style="color: #BB0000;">1.45</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>       26 1981-10-01 1981-11-01 1981-11-01          2        3.1       -<span style="color: #BB0000;">1.55</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>       28 1983-09-01 1983-10-01 1983-10-01          2        2.7       -<span style="color: #BB0000;">1.35</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>       30 1992-03-01 1992-04-01 1992-03-01          2        2.8       -<span style="color: #BB0000;">1.4</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>       32 1994-10-01 1995-12-01 1995-10-01         15       26.9       -<span style="color: #BB0000;">1.79</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 13 more rows</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span>        4 1945-04-01 1946-03-01 1945-10-01         12      22.3        -<span style="color: #BB0000;">1.86</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span>        8 1949-04-01 1949-08-01 1949-05-01          5       7.14       -<span style="color: #BB0000;">1.43</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span>       12 1950-11-01 1951-01-01 1950-12-01          3       4.35       -<span style="color: #BB0000;">1.45</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span>       18 1965-06-01 1965-08-01 1965-06-01          3       4.09       -<span style="color: #BB0000;">1.36</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span>       20 1981-02-01 1981-03-01 1981-03-01          2       2.88       -<span style="color: #BB0000;">1.44</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span>       22 1981-10-01 1981-11-01 1981-11-01          2       3.09       -<span style="color: #BB0000;">1.54</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span>       24 1983-09-01 1983-10-01 1983-10-01          2       2.75       -<span style="color: #BB0000;">1.38</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span>       26 1992-03-01 1992-04-01 1992-04-01          2       2.79       -<span style="color: #BB0000;">1.40</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>       28 1994-10-01 1995-12-01 1995-10-01         15      26.7        -<span style="color: #BB0000;">1.78</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>       30 1998-12-01 1999-09-01 1999-09-01         10      16.5        -<span style="color: #BB0000;">1.65</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 14 more rows</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 4 more variables: peak &lt;dbl&gt;, d_duration_dry &lt;dbl&gt;, d_severity_dry &lt;dbl&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   n_pooled &lt;int&gt;</span></span></span></code></pre></div>
 <p>The result is a list with three elements:</p>
@@ -196,20 +197,20 @@ metrics.</li>
 <code class="sourceCode R"><span><span class="va">ev</span> <span class="op">&lt;-</span> <span class="va">r</span><span class="op">$</span><span class="va">drought_assessment</span></span>
 <span><span class="va">ev</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date_start"</span>, <span class="st">"date_end"</span>, <span class="st">"d_duration"</span>, <span class="st">"d_severity"</span>,</span>
 <span>       <span class="st">"d_intensity"</span>, <span class="st">"peak"</span>, <span class="st">"date_peak"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 23 × 7</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 24 × 7</span></span></span>
 <span><span class="co">#&gt;    date_start date_end   d_duration d_severity d_intensity  peak date_peak </span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 1945-04-01 1946-03-01         12       22.5       -<span style="color: #BB0000;">1.88</span>  -<span style="color: #BB0000;">2.3</span> 1945-10-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 1949-04-01 1949-08-01          5        7.1       -<span style="color: #BB0000;">1.42</span>  -<span style="color: #BB0000;">1.6</span> 1949-05-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 1950-11-01 1951-01-01          3        4.3       -<span style="color: #BB0000;">1.43</span>  -<span style="color: #BB0000;">1.5</span> 1950-12-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 1953-08-01 1953-09-01          2        2.7       -<span style="color: #BB0000;">1.35</span>  -<span style="color: #BB0000;">1.4</span> 1953-09-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 1965-06-01 1965-08-01          3        4.1       -<span style="color: #BB0000;">1.37</span>  -<span style="color: #BB0000;">1.4</span> 1965-06-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 1981-02-01 1981-03-01          2        2.9       -<span style="color: #BB0000;">1.45</span>  -<span style="color: #BB0000;">1.6</span> 1981-03-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 1981-10-01 1981-11-01          2        3.1       -<span style="color: #BB0000;">1.55</span>  -<span style="color: #BB0000;">1.8</span> 1981-11-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 1983-09-01 1983-10-01          2        2.7       -<span style="color: #BB0000;">1.35</span>  -<span style="color: #BB0000;">1.4</span> 1983-10-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 1992-03-01 1992-04-01          2        2.8       -<span style="color: #BB0000;">1.4</span>   -<span style="color: #BB0000;">1.4</span> 1992-03-01</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 1994-10-01 1995-12-01         15       26.9       -<span style="color: #BB0000;">1.79</span>  -<span style="color: #BB0000;">2.2</span> 1995-10-01</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 13 more rows</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 1945-04-01 1946-03-01         12      22.3        -<span style="color: #BB0000;">1.86</span> -<span style="color: #BB0000;">2.27</span> 1945-10-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 1949-04-01 1949-08-01          5       7.14       -<span style="color: #BB0000;">1.43</span> -<span style="color: #BB0000;">1.61</span> 1949-05-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 1950-11-01 1951-01-01          3       4.35       -<span style="color: #BB0000;">1.45</span> -<span style="color: #BB0000;">1.53</span> 1950-12-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 1965-06-01 1965-08-01          3       4.09       -<span style="color: #BB0000;">1.36</span> -<span style="color: #BB0000;">1.38</span> 1965-06-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 1981-02-01 1981-03-01          2       2.88       -<span style="color: #BB0000;">1.44</span> -<span style="color: #BB0000;">1.56</span> 1981-03-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 1981-10-01 1981-11-01          2       3.09       -<span style="color: #BB0000;">1.54</span> -<span style="color: #BB0000;">1.79</span> 1981-11-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 1983-09-01 1983-10-01          2       2.75       -<span style="color: #BB0000;">1.38</span> -<span style="color: #BB0000;">1.45</span> 1983-10-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 1992-03-01 1992-04-01          2       2.79       -<span style="color: #BB0000;">1.40</span> -<span style="color: #BB0000;">1.41</span> 1992-04-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 1994-10-01 1995-12-01         15      26.7        -<span style="color: #BB0000;">1.78</span> -<span style="color: #BB0000;">2.16</span> 1995-10-01</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 1998-12-01 1999-09-01         10      16.5        -<span style="color: #BB0000;">1.65</span> -<span style="color: #BB0000;">1.89</span> 1999-09-01</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 14 more rows</span></span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -272,8 +273,8 @@ be truncated.</li>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 4</span></span></span>
 <span><span class="co">#&gt;   date_start date_end   d_duration d_severity</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2021-03-01 2022-12-01         22       34.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1994-10-01 1995-12-01         15       26.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2021-08-01 2022-12-01         17       27.8</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1994-10-01 1995-12-01         15       26.7</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2023-03-01 2024-03-01         13       24.3</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -314,9 +315,9 @@ default, <code>max_gap = 0</code>, does not pool.</p>
 <code class="sourceCode R"><span><span class="va">r2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/droughts.html">droughts</a></span><span class="op">(</span><span class="va">spei_granada</span>, vname <span class="op">=</span> <span class="st">"spei12"</span>, threshold <span class="op">=</span> <span class="op">-</span><span class="fl">1.28</span>,</span>
 <span>               max_gap <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">drought_assessment</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 23</span></span>
+<span><span class="co">#&gt; [1] 24</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r2</span><span class="op">$</span><span class="va">drought_assessment</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 20</span></span>
+<span><span class="co">#&gt; [1] 19</span></span>
 <span></span>
 <span><span class="va">ev2</span> <span class="op">&lt;-</span> <span class="va">r2</span><span class="op">$</span><span class="va">drought_assessment</span></span>
 <span><span class="va">ev2</span><span class="op">[</span><span class="va">ev2</span><span class="op">$</span><span class="va">n_pooled</span> <span class="op">&gt;</span> <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date_start"</span>, <span class="st">"date_end"</span>, <span class="st">"d_duration"</span>,</span>
@@ -325,11 +326,11 @@ default, <code>max_gap = 0</code>, does not pool.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 7</span></span></span>
 <span><span class="co">#&gt;   date_start date_end   d_duration d_duration_dry n_pooled d_severity</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1949-02-01 1949-08-01          7              6        2        9.7</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1950-09-01 1951-01-01          5              4        2        7  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1981-02-01 1981-06-01          5              3        2        6.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2005-05-01 2006-02-01         10              9        2       15.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2020-11-01 2024-10-01         48             44        4       76.5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 1949-02-01 1949-08-01          7              6        2       9.73</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 1950-09-01 1951-01-01          5              4        2       7.09</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2005-05-01 2006-02-01         10              9        2      15.8 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2017-05-01 2018-04-01         12             11        2      18.9 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2020-12-01 2024-09-01         46             40        5      74.0 </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: d_severity_dry &lt;dbl&gt;</span></span></span></code></pre></div>
 <p>For a pooled event, <code>d_duration</code>, <code>d_severity</code>,
 <code>d_intensity</code> and <code>peak</code> are computed over the
@@ -425,7 +426,8 @@ proportion of alternative configurations that also detect it:</p>
 <p><img src="droughtevents_files/figure-html/robustness-1.png" class="r-plt" alt="" width="672"></p>
 <p>Events with high robustness do not depend on the parameter choice.
 Events with low robustness should be interpreted with care. The article
-<code>vignette("sensitivity-robustness")</code> gives more detail.</p>
+<a href="https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html">Sensitivity
+and robustness</a> gives more detail.</p>
 </div>
 <div class="section level3">
 <h3 id="what-to-report">What to report<a class="anchor" aria-label="anchor" href="#what-to-report"></a>
@@ -442,10 +444,10 @@ package version.</p>
 <p>The articles on the package website cover more specific uses:</p>
 <ul>
 <li>
-<em>Sensitivity and robustness</em>: how to choose and justify the
-parameters, with <code><a href="../reference/drought_sensitivity.html">drought_sensitivity()</a></code>,
-<code><a href="../reference/drought_robustness.html">drought_robustness()</a></code>, <code><a href="../reference/plot_sensitivity.html">plot_sensitivity()</a></code> and
-<code><a href="../reference/plot_robustness.html">plot_robustness()</a></code>.</li>
+<a href="https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html"><em>Sensitivity
+and robustness</em></a> how to choose and justify the parameters, with
+<code><a href="../reference/drought_sensitivity.html">drought_sensitivity()</a></code>, <code><a href="../reference/drought_robustness.html">drought_robustness()</a></code>,
+<code><a href="../reference/plot_sensitivity.html">plot_sensitivity()</a></code> and <code><a href="../reference/plot_robustness.html">plot_robustness()</a></code>.</li>
 <li>
 <em>Multi-scale timing</em>: how to relate events at a long time
 scale to the onset and peak of drought at a short time scale, with

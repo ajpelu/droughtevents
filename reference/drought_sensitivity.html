@@ -23,7 +23,8 @@ events for each combination."><meta property="og:image" content="https://ajpelu.
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/sensitivity-robustness.html">Sensitivity and robustness</a></li>
+    <li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -119,24 +120,24 @@ parameter columns added).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 18 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    vname  threshold min_duration max_gap n_events total_months total_months_dry</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> spei6      -<span style="color: #BB0000;">1</span>               2       0       47          210              210</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> spei6      -<span style="color: #BB0000;">1</span>               2       2       41          250              223</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> spei6      -<span style="color: #BB0000;">1.28</span>            2       0       32          140              140</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> spei6      -<span style="color: #BB0000;">1.28</span>            2       2       30          168              151</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> spei6      -<span style="color: #BB0000;">1.5</span>             2       0       16           70               70</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> spei6      -<span style="color: #BB0000;">1.5</span>             2       2       18           83               77</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> spei12     -<span style="color: #BB0000;">1</span>               2       0       29          233              233</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> spei12     -<span style="color: #BB0000;">1</span>               2       2       24          250              237</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> spei12     -<span style="color: #BB0000;">1.28</span>            2       0       23          162              162</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> spei12     -<span style="color: #BB0000;">1.28</span>            2       2       20          175              166</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> spei12     -<span style="color: #BB0000;">1.5</span>             2       0       11           82               82</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> spei12     -<span style="color: #BB0000;">1.5</span>             2       2       10           87               83</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> spei24     -<span style="color: #BB0000;">1</span>               2       0       17          239              239</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> spei24     -<span style="color: #BB0000;">1</span>               2       2       14          249              241</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> spei24     -<span style="color: #BB0000;">1.28</span>            2       0       16          178              178</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span> spei24     -<span style="color: #BB0000;">1.28</span>            2       2       14          190              182</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span> spei24     -<span style="color: #BB0000;">1.5</span>             2       0       11           87               87</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">18</span> spei24     -<span style="color: #BB0000;">1.5</span>             2       2       10          102               93</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> spei6      -<span style="color: #BB0000;">1</span>               2       0       52          228              228</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> spei6      -<span style="color: #BB0000;">1</span>               2       2       45          272              243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> spei6      -<span style="color: #BB0000;">1.28</span>            2       0       30          133              133</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> spei6      -<span style="color: #BB0000;">1.28</span>            2       2       30          165              147</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> spei6      -<span style="color: #BB0000;">1.5</span>             2       0       19           78               78</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> spei6      -<span style="color: #BB0000;">1.5</span>             2       2       19           91               84</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> spei12     -<span style="color: #BB0000;">1</span>               2       0       29          248              248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> spei12     -<span style="color: #BB0000;">1</span>               2       2       24          271              255</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> spei12     -<span style="color: #BB0000;">1.28</span>            2       0       24          153              153</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> spei12     -<span style="color: #BB0000;">1.28</span>            2       2       19          166              156</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> spei12     -<span style="color: #BB0000;">1.5</span>             2       0       12           88               88</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> spei12     -<span style="color: #BB0000;">1.5</span>             2       2       12           99               92</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> spei24     -<span style="color: #BB0000;">1</span>               2       0       20          261              261</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> spei24     -<span style="color: #BB0000;">1</span>               2       2       14          271              261</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> spei24     -<span style="color: #BB0000;">1.28</span>            2       0       15          166              166</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span> spei24     -<span style="color: #BB0000;">1.28</span>            2       2       14          179              172</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span> spei24     -<span style="color: #BB0000;">1.5</span>             2       0       13          111              111</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">18</span> spei24     -<span style="color: #BB0000;">1.5</span>             2       2       10          122              114</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: mean_duration &lt;dbl&gt;, max_duration &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   max_severity &lt;dbl&gt;, date_max_severity &lt;date&gt;</span></span>
 <span class="r-in"><span></span></span>

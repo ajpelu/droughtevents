@@ -48,14 +48,14 @@ months):
 data(spei_granada)
 head(spei_granada)
 #> # A tibble: 6 × 7
-#>   date       spei1 spei3 spei6 spei12 spei24 spei48
-#>   <date>     <dbl> <dbl> <dbl>  <dbl>  <dbl>  <dbl>
-#> 1 1901-06-16  -0.8   0.2   1.5     NA     NA     NA
-#> 2 1901-07-16  -0.1  -0.1   1.4     NA     NA     NA
-#> 3 1901-08-16   0.9  -0.4   1.2     NA     NA     NA
-#> 4 1901-09-16   1.4   1.2   0.7     NA     NA     NA
-#> 5 1901-10-16   0.6   1.2   0.8     NA     NA     NA
-#> 6 1901-11-16   1.4   1.6   1.3     NA     NA     NA
+#>   date         spei1  spei3 spei6 spei12 spei24 spei48
+#>   <date>       <dbl>  <dbl> <dbl>  <dbl>  <dbl>  <dbl>
+#> 1 1901-06-16 -0.807   0.239 1.51      NA     NA     NA
+#> 2 1901-07-16 -0.0685 -0.112 1.37      NA     NA     NA
+#> 3 1901-08-16  0.937  -0.378 1.21      NA     NA     NA
+#> 4 1901-09-16  1.35    1.19  0.731     NA     NA     NA
+#> 5 1901-10-16  0.607   1.22  0.832     NA     NA     NA
+#> 6 1901-11-16  1.41    1.64  1.25      NA     NA     NA
 ```
 
 The time scale is the number of months over which the climatic water
@@ -79,14 +79,14 @@ sites.
 data(spei_pinus)
 head(spei_pinus)
 #> # A tibble: 6 × 8
-#>   site    lat   lon date       spei1 spei3 spei6 spei12
-#>   <fct> <dbl> <dbl> <date>     <dbl> <dbl> <dbl>  <dbl>
-#> 1 baza   37.2 -2.75 1950-01-16   0.2   0     0.5    0.5
-#> 2 baza   37.2 -2.75 1950-02-15  -1.1  -0.3  -0.2    0.2
-#> 3 baza   37.2 -2.75 1950-03-16  -1.3  -1.3  -1.6   -0.1
-#> 4 baza   37.2 -2.75 1950-04-16  -1.2  -1.8  -1.3   -0.8
-#> 5 baza   37.2 -2.75 1950-05-16   0.1  -1.2  -1.1   -0.8
-#> 6 baza   37.2 -2.75 1950-06-16  -1.5  -1.3  -1.6   -1.1
+#>   site    lat   lon date         spei1    spei3  spei6 spei12
+#>   <fct> <dbl> <dbl> <date>       <dbl>    <dbl>  <dbl>  <dbl>
+#> 1 baza   37.2 -2.75 1950-01-16  0.244  -0.00196  0.457  0.524
+#> 2 baza   37.2 -2.75 1950-02-15 -1.13   -0.255   -0.182  0.179
+#> 3 baza   37.2 -2.75 1950-03-16 -1.30   -1.30    -1.59  -0.100
+#> 4 baza   37.2 -2.75 1950-04-16 -1.16   -1.76    -1.34  -0.774
+#> 5 baza   37.2 -2.75 1950-05-16  0.0945 -1.24    -1.12  -0.837
+#> 6 baza   37.2 -2.75 1950-06-16 -1.48   -1.25    -1.61  -1.06
 ```
 
 ``` r
@@ -110,20 +110,20 @@ r <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
               min_duration = 2)
 r
 #> Drought Assessment Summary:
-#> # A tibble: 23 × 11
+#> # A tibble: 24 × 11
 #>    event_id date_start date_end   date_peak  d_duration d_severity d_intensity
 #>       <int> <date>     <date>     <date>          <int>      <dbl>       <dbl>
-#>  1        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -1.88
-#>  2        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -1.42
-#>  3       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -1.43
-#>  4       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -1.35
-#>  5       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -1.37
-#>  6       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -1.45
-#>  7       26 1981-10-01 1981-11-01 1981-11-01          2        3.1       -1.55
-#>  8       28 1983-09-01 1983-10-01 1983-10-01          2        2.7       -1.35
-#>  9       30 1992-03-01 1992-04-01 1992-03-01          2        2.8       -1.4 
-#> 10       32 1994-10-01 1995-12-01 1995-10-01         15       26.9       -1.79
-#> # ℹ 13 more rows
+#>  1        4 1945-04-01 1946-03-01 1945-10-01         12      22.3        -1.86
+#>  2        8 1949-04-01 1949-08-01 1949-05-01          5       7.14       -1.43
+#>  3       12 1950-11-01 1951-01-01 1950-12-01          3       4.35       -1.45
+#>  4       18 1965-06-01 1965-08-01 1965-06-01          3       4.09       -1.36
+#>  5       20 1981-02-01 1981-03-01 1981-03-01          2       2.88       -1.44
+#>  6       22 1981-10-01 1981-11-01 1981-11-01          2       3.09       -1.54
+#>  7       24 1983-09-01 1983-10-01 1983-10-01          2       2.75       -1.38
+#>  8       26 1992-03-01 1992-04-01 1992-04-01          2       2.79       -1.40
+#>  9       28 1994-10-01 1995-12-01 1995-10-01         15      26.7        -1.78
+#> 10       30 1998-12-01 1999-09-01 1999-09-01         10      16.5        -1.65
+#> # ℹ 14 more rows
 #> # ℹ 4 more variables: peak <dbl>, d_duration_dry <dbl>, d_severity_dry <dbl>,
 #> #   n_pooled <int>
 ```
@@ -140,20 +140,20 @@ The result is a list with three elements:
 ev <- r$drought_assessment
 ev[, c("date_start", "date_end", "d_duration", "d_severity",
        "d_intensity", "peak", "date_peak")]
-#> # A tibble: 23 × 7
+#> # A tibble: 24 × 7
 #>    date_start date_end   d_duration d_severity d_intensity  peak date_peak 
 #>    <date>     <date>          <int>      <dbl>       <dbl> <dbl> <date>    
-#>  1 1945-04-01 1946-03-01         12       22.5       -1.88  -2.3 1945-10-01
-#>  2 1949-04-01 1949-08-01          5        7.1       -1.42  -1.6 1949-05-01
-#>  3 1950-11-01 1951-01-01          3        4.3       -1.43  -1.5 1950-12-01
-#>  4 1953-08-01 1953-09-01          2        2.7       -1.35  -1.4 1953-09-01
-#>  5 1965-06-01 1965-08-01          3        4.1       -1.37  -1.4 1965-06-01
-#>  6 1981-02-01 1981-03-01          2        2.9       -1.45  -1.6 1981-03-01
-#>  7 1981-10-01 1981-11-01          2        3.1       -1.55  -1.8 1981-11-01
-#>  8 1983-09-01 1983-10-01          2        2.7       -1.35  -1.4 1983-10-01
-#>  9 1992-03-01 1992-04-01          2        2.8       -1.4   -1.4 1992-03-01
-#> 10 1994-10-01 1995-12-01         15       26.9       -1.79  -2.2 1995-10-01
-#> # ℹ 13 more rows
+#>  1 1945-04-01 1946-03-01         12      22.3        -1.86 -2.27 1945-10-01
+#>  2 1949-04-01 1949-08-01          5       7.14       -1.43 -1.61 1949-05-01
+#>  3 1950-11-01 1951-01-01          3       4.35       -1.45 -1.53 1950-12-01
+#>  4 1965-06-01 1965-08-01          3       4.09       -1.36 -1.38 1965-06-01
+#>  5 1981-02-01 1981-03-01          2       2.88       -1.44 -1.56 1981-03-01
+#>  6 1981-10-01 1981-11-01          2       3.09       -1.54 -1.79 1981-11-01
+#>  7 1983-09-01 1983-10-01          2       2.75       -1.38 -1.45 1983-10-01
+#>  8 1992-03-01 1992-04-01          2       2.79       -1.40 -1.41 1992-04-01
+#>  9 1994-10-01 1995-12-01         15      26.7        -1.78 -2.16 1995-10-01
+#> 10 1998-12-01 1999-09-01         10      16.5        -1.65 -1.89 1999-09-01
+#> # ℹ 14 more rows
 ```
 
 | Column | Meaning |
@@ -184,8 +184,8 @@ head(ev[order(-ev$d_duration), c("date_start", "date_end", "d_duration",
 #> # A tibble: 3 × 4
 #>   date_start date_end   d_duration d_severity
 #>   <date>     <date>          <int>      <dbl>
-#> 1 2021-03-01 2022-12-01         22       34.5
-#> 2 1994-10-01 1995-12-01         15       26.9
+#> 1 2021-08-01 2022-12-01         17       27.8
+#> 2 1994-10-01 1995-12-01         15       26.7
 #> 3 2023-03-01 2024-03-01         13       24.3
 ```
 
@@ -238,9 +238,9 @@ not pool.
 r2 <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
                max_gap = 2)
 nrow(r$drought_assessment)
-#> [1] 23
+#> [1] 24
 nrow(r2$drought_assessment)
-#> [1] 20
+#> [1] 19
 
 ev2 <- r2$drought_assessment
 ev2[ev2$n_pooled > 1, c("date_start", "date_end", "d_duration",
@@ -249,11 +249,11 @@ ev2[ev2$n_pooled > 1, c("date_start", "date_end", "d_duration",
 #> # A tibble: 5 × 7
 #>   date_start date_end   d_duration d_duration_dry n_pooled d_severity
 #>   <date>     <date>          <int>          <dbl>    <int>      <dbl>
-#> 1 1949-02-01 1949-08-01          7              6        2        9.7
-#> 2 1950-09-01 1951-01-01          5              4        2        7  
-#> 3 1981-02-01 1981-06-01          5              3        2        6.4
-#> 4 2005-05-01 2006-02-01         10              9        2       15.9
-#> 5 2020-11-01 2024-10-01         48             44        4       76.5
+#> 1 1949-02-01 1949-08-01          7              6        2       9.73
+#> 2 1950-09-01 1951-01-01          5              4        2       7.09
+#> 3 2005-05-01 2006-02-01         10              9        2      15.8 
+#> 4 2017-05-01 2018-04-01         12             11        2      18.9 
+#> 5 2020-12-01 2024-09-01         46             40        5      74.0 
 #> # ℹ 1 more variable: d_severity_dry <dbl>
 ```
 
@@ -355,7 +355,9 @@ plot_robustness(rob)
 
 Events with high robustness do not depend on the parameter choice.
 Events with low robustness should be interpreted with care. The article
-`vignette("sensitivity-robustness")` gives more detail.
+[Sensitivity and
+robustness](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html)
+gives more detail.
 
 ### What to report
 
@@ -367,8 +369,9 @@ threshold, `min_duration`, `max_gap`, and the package version.
 
 The articles on the package website cover more specific uses:
 
-- *Sensitivity and robustness*: how to choose and justify the
-  parameters, with
+- [*Sensitivity and
+  robustness*](https://ajpelu.github.io/droughtevents/articles/sensitivity-robustness.html)
+  how to choose and justify the parameters, with
   [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md),
   [`drought_robustness()`](https://ajpelu.github.io/droughtevents/reference/drought_robustness.md),
   [`plot_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/plot_sensitivity.md)

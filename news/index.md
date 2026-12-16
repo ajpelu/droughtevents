@@ -2,6 +2,19 @@
 
 ## droughtevents (development version)
 
+### Breaking changes
+
+- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md):
+  the event identifier is now `event_id` (was `index_events`). The
+  legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
+  removed from `drought_assessment`; use `date_start`, `date_end` and
+  `date_peak` instead. Columns are now ordered: identifier, dates,
+  metrics, pooling
+  ([\#23](https://github.com/ajpelu/droughtevents/issues/23)).
+- `add_drought_events(metric = "lowest_index")` is now defunct; use
+  `metric = "peak"`
+  ([\#24](https://github.com/ajpelu/droughtevents/issues/24)).
+
 ### New features
 
 - [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
@@ -12,9 +25,6 @@
   ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
 - `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
   `n_pooled`
-  ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
-- Pooled events validated against
-  [`lfstat::pool_it()`](https://rdrr.io/pkg/lfstat/man/pool_ic.html)
   ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
 - New
   [`drought_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/drought_sensitivity.md)
@@ -48,6 +58,18 @@
   finds the onset and peak of each event at a shorter time scale
   (e.g. SPEI-3 for events detected with SPEI-12) and returns the lags in
   months ([\#19](https://github.com/ajpelu/droughtevents/issues/19)).
+- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
+  now also accepts the `droughts` object returned by
+  [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
+  ([\#26](https://github.com/ajpelu/droughtevents/issues/26)).
+
+### Datasets
+
+- `spei_granada` and `spei_pinus` are now built from the SPEIbase v2.11
+  NetCDF files with full precision. The previous versions came from CSV
+  files rounded to one decimal, which created many values equal to
+  thresholds such as -1 and -1.5. Results of the examples change
+  slightly ([\#28](https://github.com/ajpelu/droughtevents/issues/28)).
 - `spei_granada` gains `spei1` and `spei3`; missing values are now `NA`
   instead of `NaN`
   ([\#20](https://github.com/ajpelu/droughtevents/issues/20)).
@@ -56,10 +78,21 @@
   ([\#22](https://github.com/ajpelu/droughtevents/issues/22)).
 - Datasets now document their license (ODbL v1.0, inherited from
   SPEIbase).
-- [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
-  now also accepts the `droughts` object returned by
+
+### Documentation
+
+- New “Get started” vignette,
+  [`vignette("droughtevents")`](https://ajpelu.github.io/droughtevents/articles/droughtevents.md).
+- New articles on the package website: validation against lfstat, and
+  sensitivity and robustness of detected events
+  ([\#27](https://github.com/ajpelu/droughtevents/issues/27)).
+- The documentation of
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
-  ([\#26](https://github.com/ajpelu/droughtevents/issues/26)).
+  explains the definition of severity (`-sum(x)`) and its relation to
+  the deficit below the threshold
+  ([\#25](https://github.com/ajpelu/droughtevents/issues/25)), and the
+  effect of rounded input data on values equal to the threshold.
+- Added `CITATION.cff` and updated the package description.
 
 ### Minor improvements
 
@@ -70,20 +103,15 @@
 - `data.table` is no longer a dependency
   ([\#21](https://github.com/ajpelu/droughtevents/issues/21)).
 
-### Breaking changes
+### Testing and infrastructure
 
-- [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md):
-  the event identifier is now `event_id` (was `index_events`). The
-  legacy columns `month_peak`, `minyear`, `maxyear` and `rangeDate` were
-  removed from `drought_assessment`; use `date_start`, `date_end` and
-  `date_peak` instead. Columns are now ordered: identifier, dates,
-  metrics, pooling
-  ([\#23](https://github.com/ajpelu/droughtevents/issues/23)).
-- `add_drought_events(metric = "lowest_index")` is now defunct; use
-  `metric = "peak"`
-  ([\#24](https://github.com/ajpelu/droughtevents/issues/24)).
+- Pooled events are validated against
+  [`lfstat::pool_it()`](https://rdrr.io/pkg/lfstat/man/pool_ic.html)
+  ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
 
 ## droughtevents 0.2.0
+
+CRAN release: 2026-12-15
 
 ### Breaking changes
 

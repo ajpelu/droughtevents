@@ -92,6 +92,10 @@ A named list of class `"droughts"` with three elements:
   `threshold` (`x < threshold`); values equal to the threshold are not
   drought.
 
+- Some sources round the index (for example, to one decimal). With
+  rounded data, values equal to `threshold` are common, and they are not
+  drought months. Use data with full precision when possible.
+
 - Missing values (`NA`) terminate a drought event. Gaps are not
   interpolated.
 
@@ -158,12 +162,12 @@ head(r$drought_assessment)
 #> # A tibble: 6 × 11
 #>   event_id date_start date_end   date_peak  d_duration d_severity d_intensity
 #>      <int> <date>     <date>     <date>          <int>      <dbl>       <dbl>
-#> 1        4 1945-04-01 1946-03-01 1945-10-01         12       22.5       -1.88
-#> 2        8 1949-04-01 1949-08-01 1949-05-01          5        7.1       -1.42
-#> 3       12 1950-11-01 1951-01-01 1950-12-01          3        4.3       -1.43
-#> 4       14 1953-08-01 1953-09-01 1953-09-01          2        2.7       -1.35
-#> 5       20 1965-06-01 1965-08-01 1965-06-01          3        4.1       -1.37
-#> 6       22 1981-02-01 1981-03-01 1981-03-01          2        2.9       -1.45
+#> 1        4 1945-04-01 1946-03-01 1945-10-01         12      22.3        -1.86
+#> 2        8 1949-04-01 1949-08-01 1949-05-01          5       7.14       -1.43
+#> 3       12 1950-11-01 1951-01-01 1950-12-01          3       4.35       -1.45
+#> 4       18 1965-06-01 1965-08-01 1965-06-01          3       4.09       -1.36
+#> 5       20 1981-02-01 1981-03-01 1981-03-01          2       2.88       -1.44
+#> 6       22 1981-10-01 1981-11-01 1981-11-01          2       3.09       -1.54
 #> # ℹ 4 more variables: peak <dbl>, d_duration_dry <dbl>, d_severity_dry <dbl>,
 #> #   n_pooled <int>
 
@@ -171,9 +175,9 @@ head(r$drought_assessment)
 r_pooled <- droughts(spei_granada, vname = "spei12", threshold = -1.28,
                      max_gap = 2)
 nrow(r$drought_assessment)
-#> [1] 23
+#> [1] 24
 nrow(r_pooled$drought_assessment)
-#> [1] 20
+#> [1] 19
 
 # Pooled events and their dry-month metrics
 subset(r_pooled$drought_assessment, n_pooled > 1,
@@ -182,10 +186,10 @@ subset(r_pooled$drought_assessment, n_pooled > 1,
 #> # A tibble: 5 × 7
 #>   date_start date_end   d_duration d_duration_dry n_pooled d_severity
 #>   <date>     <date>          <int>          <dbl>    <int>      <dbl>
-#> 1 1949-02-01 1949-08-01          7              6        2        9.7
-#> 2 1950-09-01 1951-01-01          5              4        2        7  
-#> 3 1981-02-01 1981-06-01          5              3        2        6.4
-#> 4 2005-05-01 2006-02-01         10              9        2       15.9
-#> 5 2020-11-01 2024-10-01         48             44        4       76.5
+#> 1 1949-02-01 1949-08-01          7              6        2       9.73
+#> 2 1950-09-01 1951-01-01          5              4        2       7.09
+#> 3 2005-05-01 2006-02-01         10              9        2      15.8 
+#> 4 2017-05-01 2018-04-01         12             11        2      18.9 
+#> 5 2020-12-01 2024-09-01         46             40        5      74.0 
 #> # ℹ 1 more variable: d_severity_dry <dbl>
 ```

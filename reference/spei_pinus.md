@@ -3,8 +3,10 @@
 Monthly SPEI at 1, 3, 6 and 12 months (1950-2024) for three *Pinus
 sylvestris* sites along a latitudinal gradient, extracted from SPEIbase
 v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern range
-limit), Pfynwald (dry inner-alpine valley, Switzerland) and Hyytiala
-(boreal forest, Finland).
+limit), Pfynwald (dry inner-alpine valley, Switzerland) and Hyytiälä
+(boreal forest, Finland). Values are stored with full precision. The CSV
+files of the SPEIbase web viewer round the index to one decimal, which
+creates many values equal to common thresholds such as -1 or -1.5.
 
 ## Usage
 
@@ -35,8 +37,11 @@ A tibble with 2,700 rows and 8 columns:
 
 ## Source
 
-SPEIbase, <https://spei.csic.es/spei_database/>. Downloaded on
-2026-12-15. See `data-raw/spei_pinus.R` in the package source.
+SPEIbase v2.11, NetCDF files (one per time scale) from
+<https://spei.csic.es/spei_database_2_11>, downloaded on 2026-12-16.
+Values were extracted with full precision; see
+`data-raw/speibase_cells.R` and `data-raw/spei_granada.R` in the package
+source.
 
 ## License
 
@@ -83,7 +88,7 @@ spei_pinus |>
 #> # A tibble: 3 × 3
 #>   site     n_events max_duration
 #>   <fct>       <int>        <int>
-#> 1 baza           19           22
-#> 2 pfynwald       16           11
-#> 3 hyytiala       13           13
+#> 1 baza           20           22
+#> 2 pfynwald       15           11
+#> 3 hyytiala       12           13
 ```

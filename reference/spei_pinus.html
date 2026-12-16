@@ -3,11 +3,17 @@
 Pinus sylvestris sites along a latitudinal gradient, extracted from
 SPEIbase v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern
 range limit), Pfynwald (dry inner-alpine valley, Switzerland) and
-Hyytiala (boreal forest, Finland)."><meta property="og:description" content="Monthly SPEI at 1, 3, 6 and 12 months (1950-2024) for three
+Hyytiälä (boreal forest, Finland).
+Values are stored with full precision. The CSV files of the SPEIbase web
+viewer round the index to one decimal, which creates many values equal
+to common thresholds such as -1 or -1.5."><meta property="og:description" content="Monthly SPEI at 1, 3, 6 and 12 months (1950-2024) for three
 Pinus sylvestris sites along a latitudinal gradient, extracted from
 SPEIbase v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern
 range limit), Pfynwald (dry inner-alpine valley, Switzerland) and
-Hyytiala (boreal forest, Finland)."><meta property="og:image" content="https://ajpelu.github.io/droughtevents/logo.png"></head><body>
+Hyytiälä (boreal forest, Finland).
+Values are stored with full precision. The CSV files of the SPEIbase web
+viewer round the index to one decimal, which creates many values equal
+to common thresholds such as -1 or -1.5."><meta property="og:image" content="https://ajpelu.github.io/droughtevents/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -27,7 +33,8 @@ Hyytiala (boreal forest, Finland)."><meta property="og:image" content="https://a
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/sensitivity-robustness.html">Sensitivity and robustness</a></li>
+    <li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -50,7 +57,10 @@ Hyytiala (boreal forest, Finland)."><meta property="og:image" content="https://a
 <em>Pinus sylvestris</em> sites along a latitudinal gradient, extracted from
 SPEIbase v2.11 (0.5° grid cells): Sierra de Baza (SE Spain, southern
 range limit), Pfynwald (dry inner-alpine valley, Switzerland) and
-Hyytiala (boreal forest, Finland).</p>
+Hyytiälä (boreal forest, Finland).
+Values are stored with full precision. The CSV files of the SPEIbase web
+viewer round the index to one decimal, which creates many values equal
+to common thresholds such as -1 or -1.5.</p>
     </div>
 
     <div class="section level2">
@@ -76,8 +86,11 @@ Hyytiala (boreal forest, Finland).</p>
 </dl></div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>SPEIbase, <a href="https://spei.csic.es/spei_database/" class="external-link">https://spei.csic.es/spei_database/</a>. Downloaded on
-2026-12-15. See <code>data-raw/spei_pinus.R</code> in the package source.</p>
+    <p>SPEIbase v2.11, NetCDF files (one per time scale) from
+<a href="https://spei.csic.es/spei_database_2_11" class="external-link">https://spei.csic.es/spei_database_2_11</a>, downloaded on
+2026-12-16. Values were extracted with full precision; see
+<code>data-raw/speibase_cells.R</code> and <code>data-raw/spei_granada.R</code> in the
+package source.</p>
     </div>
     <div class="section level2">
     <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a></h2>
@@ -123,9 +136,9 @@ monitoring. <em>International Journal of Climatology</em>, 34(10), 3001-3023.
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   site     n_events max_duration</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> baza           19           22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> pfynwald       16           11</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> hyytiala       13           13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> baza           20           22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> pfynwald       15           11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> hyytiala       12           13</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

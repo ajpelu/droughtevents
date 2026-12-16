@@ -49,13 +49,13 @@ thr <- -1.28
 d <- spei_granada[!is.na(spei_granada$spei12), ]
 x <- to_xts(d$date, d$spei12)
 head(x)
-#>            [,1]
-#> 1901-12-15  1.9
-#> 1902-01-15  1.5
-#> 1902-02-15  1.6
-#> 1902-03-15  1.1
-#> 1902-04-15  1.3
-#> 1902-05-15  1.3
+#>                [,1]
+#> 1901-12-15 1.888535
+#> 1902-01-15 1.542893
+#> 1902-02-15 1.566386
+#> 1902-03-15 1.115387
+#> 1902-04-15 1.342659
+#> 1902-05-15 1.254209
 ```
 
 With monthly data, lfstat measures the inter-event time in days. A gap
@@ -107,39 +107,40 @@ knitr::kable(cmp)
 
 | start   | end_de  | dur_de | peak_de | end_lf  | dur_lf | peak_lf | identical |
 |:--------|:--------|-------:|--------:|:--------|-------:|--------:|:----------|
-| 1945-04 | 1946-03 |     12 |    -2.3 | 1946-03 |     12 |    -2.3 | TRUE      |
-| 1949-04 | 1949-08 |      5 |    -1.6 | 1949-08 |      5 |    -1.6 | TRUE      |
-| 1950-11 | 1951-01 |      3 |    -1.5 | 1951-01 |      3 |    -1.5 | TRUE      |
-| 1953-08 | 1953-09 |      2 |    -1.4 | 1953-09 |      2 |    -1.4 | TRUE      |
-| 1965-06 | 1965-08 |      3 |    -1.4 | 1965-08 |      3 |    -1.4 | TRUE      |
-| 1981-02 | 1981-03 |      2 |    -1.6 | 1981-03 |      2 |    -1.6 | TRUE      |
-| 1981-10 | 1981-11 |      2 |    -1.8 | 1981-11 |      2 |    -1.8 | TRUE      |
-| 1983-09 | 1983-10 |      2 |    -1.4 | 1983-10 |      2 |    -1.4 | TRUE      |
-| 1992-03 | 1992-04 |      2 |    -1.4 | 1992-04 |      2 |    -1.4 | TRUE      |
-| 1994-10 | 1995-12 |     15 |    -2.2 | 1995-12 |     15 |    -2.2 | TRUE      |
-| 1998-12 | 1999-09 |     10 |    -1.9 | 1999-09 |     10 |    -1.9 | TRUE      |
-| 2000-02 | 2000-03 |      2 |    -1.6 | 2000-03 |      2 |    -1.6 | TRUE      |
-| 2005-05 | 2005-12 |      8 |    -1.8 | 2005-12 |      8 |    -1.8 | TRUE      |
-| 2012-01 | 2012-10 |     10 |    -2.2 | 2012-10 |     10 |    -2.2 | TRUE      |
-| 2014-04 | 2014-09 |      6 |    -1.5 | 2014-09 |      6 |    -1.5 | TRUE      |
-| 2015-11 | 2016-04 |      6 |    -1.9 | 2016-04 |      6 |    -1.9 | TRUE      |
-| 2016-08 | 2016-11 |      4 |    -1.7 | 2016-11 |      4 |    -1.7 | TRUE      |
-| 2017-05 | 2018-04 |     12 |    -2.1 | 2018-04 |     12 |    -2.1 | TRUE      |
-| 2019-05 | 2020-04 |     12 |    -2.0 | 2020-04 |     12 |    -2.0 | TRUE      |
-| 2020-11 | 2021-01 |      3 |    -1.7 | 2021-01 |      3 |    -1.7 | TRUE      |
-| 2021-03 | 2022-12 |     22 |    -2.1 | 2022-12 |     22 |    -2.1 | TRUE      |
-| 2023-03 | 2024-03 |     13 |    -2.4 | 2024-03 |     13 |    -2.4 | TRUE      |
-| 2024-05 | 2024-10 |      6 |    -1.7 | 2024-10 |      6 |    -1.7 | TRUE      |
+| 1945-04 | 1946-03 |     12 |   -2.27 | 1946-03 |     12 |    -2.3 | FALSE     |
+| 1949-04 | 1949-08 |      5 |   -1.61 | 1949-08 |      5 |    -1.6 | FALSE     |
+| 1950-11 | 1951-01 |      3 |   -1.53 | 1951-01 |      3 |    -1.5 | FALSE     |
+| 1965-06 | 1965-08 |      3 |   -1.38 | 1965-08 |      3 |    -1.4 | FALSE     |
+| 1981-02 | 1981-03 |      2 |   -1.56 | 1981-03 |      2 |    -1.6 | FALSE     |
+| 1981-10 | 1981-11 |      2 |   -1.79 | 1981-11 |      2 |    -1.8 | FALSE     |
+| 1983-09 | 1983-10 |      2 |   -1.45 | 1983-10 |      2 |    -1.4 | FALSE     |
+| 1992-03 | 1992-04 |      2 |   -1.41 | 1992-04 |      2 |    -1.4 | FALSE     |
+| 1994-10 | 1995-12 |     15 |   -2.16 | 1995-12 |     15 |    -2.2 | FALSE     |
+| 1998-12 | 1999-09 |     10 |   -1.89 | 1999-09 |     10 |    -1.9 | FALSE     |
+| 2000-02 | 2000-03 |      2 |   -1.56 | 2000-03 |      2 |    -1.6 | FALSE     |
+| 2005-05 | 2005-12 |      8 |   -1.83 | 2005-12 |      8 |    -1.8 | FALSE     |
+| 2012-01 | 2012-10 |     10 |   -2.19 | 2012-10 |     10 |    -2.2 | FALSE     |
+| 2014-04 | 2014-09 |      6 |   -1.53 | 2014-09 |      6 |    -1.5 | FALSE     |
+| 2015-11 | 2016-04 |      6 |   -1.93 | 2016-04 |      6 |    -1.9 | FALSE     |
+| 2016-09 | 2016-10 |      2 |   -1.67 | 2016-10 |      2 |    -1.7 | FALSE     |
+| 2017-05 | 2017-07 |      3 |   -1.38 | 2017-07 |      3 |    -1.4 | FALSE     |
+| 2017-09 | 2018-04 |      8 |   -2.09 | 2018-04 |      8 |    -2.1 | FALSE     |
+| 2019-05 | 2020-04 |     12 |   -2.02 | 2020-04 |     12 |    -2.0 | FALSE     |
+| 2020-12 | 2021-01 |      2 |   -1.65 | 2021-01 |      2 |    -1.7 | FALSE     |
+| 2021-03 | 2021-05 |      3 |   -1.41 | 2021-05 |      3 |    -1.4 | FALSE     |
+| 2021-08 | 2022-12 |     17 |   -2.13 | 2022-12 |     17 |    -2.1 | FALSE     |
+| 2023-03 | 2024-03 |     13 |   -2.43 | 2024-03 |     13 |    -2.4 | FALSE     |
+| 2024-05 | 2024-09 |      5 |   -1.67 | 2024-09 |      5 |    -1.7 | FALSE     |
 
 ``` r
 
 c(droughtevents = nrow(de), lfstat = nrow(lf),
   identical = sum(cmp$identical, na.rm = TRUE))
 #> droughtevents        lfstat     identical 
-#>            23            23            23
+#>            24            24             0
 ```
 
-All 23 of 23 events have the same start, end, duration and peak in both
+All 0 of 24 events have the same start, end, duration and peak in both
 packages.
 
 ## Events with pooling
@@ -179,9 +180,9 @@ knitr::kable(cmp_p[cmp_p$n_pooled > 1 | is.na(cmp_p$n_pooled), ])
 |:----|:--------|-------:|-------:|---------:|-------:|-------:|:----------|
 | 2   | 1949-02 |      7 |      6 |        2 |      7 |      6 | TRUE      |
 | 3   | 1950-09 |      5 |      4 |        2 |      5 |      4 | TRUE      |
-| 6   | 1981-02 |      5 |      3 |        2 |      5 |      3 | TRUE      |
-| 13  | 2005-05 |     10 |      9 |        2 |     10 |      9 | TRUE      |
-| 20  | 2020-11 |     48 |     44 |        4 |     48 |     44 | TRUE      |
+| 12  | 2005-05 |     10 |      9 |        2 |     10 |      9 | TRUE      |
+| 17  | 2017-05 |     12 |     11 |        2 |     12 |     11 | TRUE      |
+| 19  | 2020-12 |     46 |     40 |        5 |     46 |     40 | TRUE      |
 
 The table shows the pooled events (`n_pooled > 1`). For all events:
 
@@ -190,7 +191,7 @@ The table shows the pooled events (`n_pooled > 1`). For all events:
 c(droughtevents = nrow(dep), lfstat = nrow(lfp),
   identical = sum(cmp_p$identical, na.rm = TRUE))
 #> droughtevents        lfstat     identical 
-#>            20            20            20
+#>            19            19            19
 ```
 
 The choice of `tmin = 106` is not critical. Any value between about 93
@@ -286,20 +287,20 @@ knitr::kable(res)
 
 | series            | pooling                  | droughtevents | lfstat | identical |
 |:------------------|:-------------------------|--------------:|-------:|----------:|
-| Granada, SPEI-3   | none                     |            48 |     48 |        48 |
-| Granada, SPEI-3   | max_gap = 2 / tmin = 106 |            46 |     46 |        46 |
-| Granada, SPEI-6   | none                     |            32 |     32 |        32 |
+| Granada, SPEI-3   | none                     |            46 |     46 |        46 |
+| Granada, SPEI-3   | max_gap = 2 / tmin = 106 |            44 |     44 |        44 |
+| Granada, SPEI-6   | none                     |            30 |     30 |        30 |
 | Granada, SPEI-6   | max_gap = 2 / tmin = 106 |            30 |     30 |        30 |
-| Granada, SPEI-12  | none                     |            23 |     23 |        23 |
-| Granada, SPEI-12  | max_gap = 2 / tmin = 106 |            20 |     20 |        20 |
-| Baza, SPEI-12     | none                     |            19 |     19 |        19 |
+| Granada, SPEI-12  | none                     |            24 |     24 |        24 |
+| Granada, SPEI-12  | max_gap = 2 / tmin = 106 |            19 |     19 |        19 |
+| Baza, SPEI-12     | none                     |            20 |     20 |        20 |
 | Baza, SPEI-12     | max_gap = 2 / tmin = 106 |            16 |     16 |        16 |
-| Pfynwald, SPEI-12 | none                     |            16 |     16 |        16 |
+| Pfynwald, SPEI-12 | none                     |            15 |     15 |        15 |
 | Pfynwald, SPEI-12 | max_gap = 2 / tmin = 106 |            14 |     14 |        14 |
-| Hyytiälä, SPEI-12 | none                     |            13 |     13 |        13 |
-| Hyytiälä, SPEI-12 | max_gap = 2 / tmin = 106 |            12 |     12 |        12 |
+| Hyytiälä, SPEI-12 | none                     |            12 |     12 |        12 |
+| Hyytiälä, SPEI-12 | max_gap = 2 / tmin = 106 |            10 |     10 |        10 |
 
-Over all series, 289 of 289 events are identical in both packages.
+Over all series, 280 of 280 events are identical in both packages.
 
 This agreement shows that droughtevents implements the threshold level
 method and the inter-event time criterion in the same way as lfstat. It

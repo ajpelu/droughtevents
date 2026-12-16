@@ -38,7 +38,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
+<li><a class="dropdown-item" href="../articles/sensitivity-robustness.html">Sensitivity and robustness</a></li>
+    <li><a class="dropdown-item" href="../articles/validation-lfstat.html">Validation against lfstat</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -177,13 +178,13 @@ remove the missing values at the start of the series.</p>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">spei_granada</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">spei_granada</span><span class="op">$</span><span class="va">spei12</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">to_xts</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">date</span>, <span class="va">d</span><span class="op">$</span><span class="va">spei12</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt;            [,1]</span></span>
-<span><span class="co">#&gt; 1901-12-15  1.9</span></span>
-<span><span class="co">#&gt; 1902-01-15  1.5</span></span>
-<span><span class="co">#&gt; 1902-02-15  1.6</span></span>
-<span><span class="co">#&gt; 1902-03-15  1.1</span></span>
-<span><span class="co">#&gt; 1902-04-15  1.3</span></span>
-<span><span class="co">#&gt; 1902-05-15  1.3</span></span></code></pre></div>
+<span><span class="co">#&gt;                [,1]</span></span>
+<span><span class="co">#&gt; 1901-12-15 1.888535</span></span>
+<span><span class="co">#&gt; 1902-01-15 1.542893</span></span>
+<span><span class="co">#&gt; 1902-02-15 1.566386</span></span>
+<span><span class="co">#&gt; 1902-03-15 1.115387</span></span>
+<span><span class="co">#&gt; 1902-04-15 1.342659</span></span>
+<span><span class="co">#&gt; 1902-05-15 1.254209</span></span></code></pre></div>
 <p>With monthly data, lfstat measures the inter-event time in days. A
 gap of <code>g</code> months lasts about <code>30.4 * (g + 1) - 1</code>
 days, so <code>tmin = 106</code> pools gaps of up to two months but not
@@ -251,231 +252,241 @@ columns.</p>
 <td align="left">1945-04</td>
 <td align="left">1946-03</td>
 <td align="right">12</td>
-<td align="right">-2.3</td>
+<td align="right">-2.27</td>
 <td align="left">1946-03</td>
 <td align="right">12</td>
 <td align="right">-2.3</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">1949-04</td>
 <td align="left">1949-08</td>
 <td align="right">5</td>
-<td align="right">-1.6</td>
+<td align="right">-1.61</td>
 <td align="left">1949-08</td>
 <td align="right">5</td>
 <td align="right">-1.6</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">1950-11</td>
 <td align="left">1951-01</td>
 <td align="right">3</td>
-<td align="right">-1.5</td>
+<td align="right">-1.53</td>
 <td align="left">1951-01</td>
 <td align="right">3</td>
 <td align="right">-1.5</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
-<td align="left">1953-08</td>
-<td align="left">1953-09</td>
-<td align="right">2</td>
-<td align="right">-1.4</td>
-<td align="left">1953-09</td>
-<td align="right">2</td>
-<td align="right">-1.4</td>
-<td align="left">TRUE</td>
-</tr>
-<tr class="odd">
 <td align="left">1965-06</td>
 <td align="left">1965-08</td>
 <td align="right">3</td>
-<td align="right">-1.4</td>
+<td align="right">-1.38</td>
 <td align="left">1965-08</td>
 <td align="right">3</td>
 <td align="right">-1.4</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">1981-02</td>
 <td align="left">1981-03</td>
 <td align="right">2</td>
-<td align="right">-1.6</td>
+<td align="right">-1.56</td>
 <td align="left">1981-03</td>
 <td align="right">2</td>
 <td align="right">-1.6</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">1981-10</td>
 <td align="left">1981-11</td>
 <td align="right">2</td>
-<td align="right">-1.8</td>
+<td align="right">-1.79</td>
 <td align="left">1981-11</td>
 <td align="right">2</td>
 <td align="right">-1.8</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">1983-09</td>
 <td align="left">1983-10</td>
 <td align="right">2</td>
-<td align="right">-1.4</td>
+<td align="right">-1.45</td>
 <td align="left">1983-10</td>
 <td align="right">2</td>
 <td align="right">-1.4</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">1992-03</td>
 <td align="left">1992-04</td>
 <td align="right">2</td>
-<td align="right">-1.4</td>
+<td align="right">-1.41</td>
 <td align="left">1992-04</td>
 <td align="right">2</td>
 <td align="right">-1.4</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">1994-10</td>
 <td align="left">1995-12</td>
 <td align="right">15</td>
-<td align="right">-2.2</td>
+<td align="right">-2.16</td>
 <td align="left">1995-12</td>
 <td align="right">15</td>
 <td align="right">-2.2</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">1998-12</td>
 <td align="left">1999-09</td>
 <td align="right">10</td>
-<td align="right">-1.9</td>
+<td align="right">-1.89</td>
 <td align="left">1999-09</td>
 <td align="right">10</td>
 <td align="right">-1.9</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">2000-02</td>
 <td align="left">2000-03</td>
 <td align="right">2</td>
-<td align="right">-1.6</td>
+<td align="right">-1.56</td>
 <td align="left">2000-03</td>
 <td align="right">2</td>
 <td align="right">-1.6</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">2005-05</td>
 <td align="left">2005-12</td>
 <td align="right">8</td>
-<td align="right">-1.8</td>
+<td align="right">-1.83</td>
 <td align="left">2005-12</td>
 <td align="right">8</td>
 <td align="right">-1.8</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">2012-01</td>
 <td align="left">2012-10</td>
 <td align="right">10</td>
-<td align="right">-2.2</td>
+<td align="right">-2.19</td>
 <td align="left">2012-10</td>
 <td align="right">10</td>
 <td align="right">-2.2</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">2014-04</td>
 <td align="left">2014-09</td>
 <td align="right">6</td>
-<td align="right">-1.5</td>
+<td align="right">-1.53</td>
 <td align="left">2014-09</td>
 <td align="right">6</td>
 <td align="right">-1.5</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">2015-11</td>
 <td align="left">2016-04</td>
 <td align="right">6</td>
-<td align="right">-1.9</td>
+<td align="right">-1.93</td>
 <td align="left">2016-04</td>
 <td align="right">6</td>
 <td align="right">-1.9</td>
-<td align="left">TRUE</td>
-</tr>
-<tr class="odd">
-<td align="left">2016-08</td>
-<td align="left">2016-11</td>
-<td align="right">4</td>
-<td align="right">-1.7</td>
-<td align="left">2016-11</td>
-<td align="right">4</td>
-<td align="right">-1.7</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
+<td align="left">2016-09</td>
+<td align="left">2016-10</td>
+<td align="right">2</td>
+<td align="right">-1.67</td>
+<td align="left">2016-10</td>
+<td align="right">2</td>
+<td align="right">-1.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
 <td align="left">2017-05</td>
+<td align="left">2017-07</td>
+<td align="right">3</td>
+<td align="right">-1.38</td>
+<td align="left">2017-07</td>
+<td align="right">3</td>
+<td align="right">-1.4</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">2017-09</td>
 <td align="left">2018-04</td>
-<td align="right">12</td>
-<td align="right">-2.1</td>
+<td align="right">8</td>
+<td align="right">-2.09</td>
 <td align="left">2018-04</td>
-<td align="right">12</td>
+<td align="right">8</td>
 <td align="right">-2.1</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">2019-05</td>
 <td align="left">2020-04</td>
 <td align="right">12</td>
-<td align="right">-2.0</td>
+<td align="right">-2.02</td>
 <td align="left">2020-04</td>
 <td align="right">12</td>
 <td align="right">-2.0</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
-<td align="left">2020-11</td>
+<td align="left">2020-12</td>
 <td align="left">2021-01</td>
-<td align="right">3</td>
-<td align="right">-1.7</td>
+<td align="right">2</td>
+<td align="right">-1.65</td>
 <td align="left">2021-01</td>
-<td align="right">3</td>
+<td align="right">2</td>
 <td align="right">-1.7</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">2021-03</td>
-<td align="left">2022-12</td>
-<td align="right">22</td>
-<td align="right">-2.1</td>
-<td align="left">2022-12</td>
-<td align="right">22</td>
-<td align="right">-2.1</td>
-<td align="left">TRUE</td>
+<td align="left">2021-05</td>
+<td align="right">3</td>
+<td align="right">-1.41</td>
+<td align="left">2021-05</td>
+<td align="right">3</td>
+<td align="right">-1.4</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
+<td align="left">2021-08</td>
+<td align="left">2022-12</td>
+<td align="right">17</td>
+<td align="right">-2.13</td>
+<td align="left">2022-12</td>
+<td align="right">17</td>
+<td align="right">-2.1</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
 <td align="left">2023-03</td>
 <td align="left">2024-03</td>
 <td align="right">13</td>
-<td align="right">-2.4</td>
+<td align="right">-2.43</td>
 <td align="left">2024-03</td>
 <td align="right">13</td>
 <td align="right">-2.4</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">2024-05</td>
-<td align="left">2024-10</td>
-<td align="right">6</td>
+<td align="left">2024-09</td>
+<td align="right">5</td>
+<td align="right">-1.67</td>
+<td align="left">2024-09</td>
+<td align="right">5</td>
 <td align="right">-1.7</td>
-<td align="left">2024-10</td>
-<td align="right">6</td>
-<td align="right">-1.7</td>
-<td align="left">TRUE</td>
+<td align="left">FALSE</td>
 </tr>
 </tbody>
 </table>
@@ -483,8 +494,8 @@ columns.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>droughtevents <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">de</span><span class="op">)</span>, lfstat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">lf</span><span class="op">)</span>,</span>
 <span>  identical <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">$</span><span class="va">identical</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; droughtevents        lfstat     identical </span></span>
-<span><span class="co">#&gt;            23            23            23</span></span></code></pre></div>
-<p>All 23 of 23 events have the same start, end, duration and peak in
+<span><span class="co">#&gt;            24            24             0</span></span></code></pre></div>
+<p>All 0 of 24 events have the same start, end, duration and peak in
 both packages.</p>
 </div>
 <div class="section level2">
@@ -551,17 +562,7 @@ in both packages.</p>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">6</td>
-<td align="left">1981-02</td>
-<td align="right">5</td>
-<td align="right">3</td>
-<td align="right">2</td>
-<td align="right">5</td>
-<td align="right">3</td>
-<td align="left">TRUE</td>
-</tr>
-<tr class="even">
-<td align="left">13</td>
+<td align="left">12</td>
 <td align="left">2005-05</td>
 <td align="right">10</td>
 <td align="right">9</td>
@@ -570,14 +571,24 @@ in both packages.</p>
 <td align="right">9</td>
 <td align="left">TRUE</td>
 </tr>
+<tr class="even">
+<td align="left">17</td>
+<td align="left">2017-05</td>
+<td align="right">12</td>
+<td align="right">11</td>
+<td align="right">2</td>
+<td align="right">12</td>
+<td align="right">11</td>
+<td align="left">TRUE</td>
+</tr>
 <tr class="odd">
-<td align="left">20</td>
-<td align="left">2020-11</td>
-<td align="right">48</td>
-<td align="right">44</td>
-<td align="right">4</td>
-<td align="right">48</td>
-<td align="right">44</td>
+<td align="left">19</td>
+<td align="left">2020-12</td>
+<td align="right">46</td>
+<td align="right">40</td>
+<td align="right">5</td>
+<td align="right">46</td>
+<td align="right">40</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -588,7 +599,7 @@ all events:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>droughtevents <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">dep</span><span class="op">)</span>, lfstat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">lfp</span><span class="op">)</span>,</span>
 <span>  identical <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">cmp_p</span><span class="op">$</span><span class="va">identical</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; droughtevents        lfstat     identical </span></span>
-<span><span class="co">#&gt;            20            20            20</span></span></code></pre></div>
+<span><span class="co">#&gt;            19            19            19</span></span></code></pre></div>
 <p>The choice of <code>tmin = 106</code> is not critical. Any value
 between about 93 days (the longest two-month gap) and about 120 days
 (the shortest three-month gap) gives the same events:</p>
@@ -691,23 +702,23 @@ two months, which test the edges of the event definition.</p>
 <tr class="odd">
 <td align="left">Granada, SPEI-3</td>
 <td align="left">none</td>
-<td align="right">48</td>
-<td align="right">48</td>
-<td align="right">48</td>
+<td align="right">46</td>
+<td align="right">46</td>
+<td align="right">46</td>
 </tr>
 <tr class="even">
 <td align="left">Granada, SPEI-3</td>
 <td align="left">max_gap = 2 / tmin = 106</td>
-<td align="right">46</td>
-<td align="right">46</td>
-<td align="right">46</td>
+<td align="right">44</td>
+<td align="right">44</td>
+<td align="right">44</td>
 </tr>
 <tr class="odd">
 <td align="left">Granada, SPEI-6</td>
 <td align="left">none</td>
-<td align="right">32</td>
-<td align="right">32</td>
-<td align="right">32</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">30</td>
 </tr>
 <tr class="even">
 <td align="left">Granada, SPEI-6</td>
@@ -719,23 +730,23 @@ two months, which test the edges of the event definition.</p>
 <tr class="odd">
 <td align="left">Granada, SPEI-12</td>
 <td align="left">none</td>
-<td align="right">23</td>
-<td align="right">23</td>
-<td align="right">23</td>
+<td align="right">24</td>
+<td align="right">24</td>
+<td align="right">24</td>
 </tr>
 <tr class="even">
 <td align="left">Granada, SPEI-12</td>
 <td align="left">max_gap = 2 / tmin = 106</td>
-<td align="right">20</td>
-<td align="right">20</td>
-<td align="right">20</td>
+<td align="right">19</td>
+<td align="right">19</td>
+<td align="right">19</td>
 </tr>
 <tr class="odd">
 <td align="left">Baza, SPEI-12</td>
 <td align="left">none</td>
-<td align="right">19</td>
-<td align="right">19</td>
-<td align="right">19</td>
+<td align="right">20</td>
+<td align="right">20</td>
+<td align="right">20</td>
 </tr>
 <tr class="even">
 <td align="left">Baza, SPEI-12</td>
@@ -747,9 +758,9 @@ two months, which test the edges of the event definition.</p>
 <tr class="odd">
 <td align="left">Pfynwald, SPEI-12</td>
 <td align="left">none</td>
-<td align="right">16</td>
-<td align="right">16</td>
-<td align="right">16</td>
+<td align="right">15</td>
+<td align="right">15</td>
+<td align="right">15</td>
 </tr>
 <tr class="even">
 <td align="left">Pfynwald, SPEI-12</td>
@@ -761,20 +772,20 @@ two months, which test the edges of the event definition.</p>
 <tr class="odd">
 <td align="left">Hyytiälä, SPEI-12</td>
 <td align="left">none</td>
-<td align="right">13</td>
-<td align="right">13</td>
-<td align="right">13</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">12</td>
 </tr>
 <tr class="even">
 <td align="left">Hyytiälä, SPEI-12</td>
 <td align="left">max_gap = 2 / tmin = 106</td>
-<td align="right">12</td>
-<td align="right">12</td>
-<td align="right">12</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">10</td>
 </tr>
 </tbody>
 </table>
-<p>Over all series, 289 of 289 events are identical in both
+<p>Over all series, 280 of 280 events are identical in both
 packages.</p>
 <p>This agreement shows that droughtevents implements the threshold
 level method and the inter-event time criterion in the same way as

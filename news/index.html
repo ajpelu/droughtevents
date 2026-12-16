@@ -52,7 +52,7 @@
 <div class="section level3">
 <h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
 <ul><li>
-<code><a href="../reference/droughts.html">droughts()</a></code> gains <code>max_gap</code> to pool dependent drought runs separated by short non-drought periods (inter-event time criterion; Tallaksen et al. 1997). Pooling is applied before <code>min_duration</code>. Default <code>0</code> keeps the previous behaviour (<a href="https://github.com/ajpelu/droughtevents/issues/13" class="external-link">#13</a>).</li>
+<code><a href="../reference/droughts.html">droughts()</a></code> gains <code>max_gap</code> to pool dependent drought runs separated by short non-drought periods (inter-event time criterion; Tallaksen et al. 1997). Pooling is applied before <code>min_duration</code>. Default <code>0</code> keeps the previous behaviour (<a href="https://github.com/ajpelu/droughtevents/issues/13" class="external-link">#13</a>).</li>
 <li>
 <code>drought_assessment</code> gains <code>d_duration_dry</code>, <code>d_severity_dry</code> and <code>n_pooled</code> (<a href="https://github.com/ajpelu/droughtevents/issues/13" class="external-link">#13</a>).</li>
 <li>New <code><a href="../reference/drought_sensitivity.html">drought_sensitivity()</a></code> runs <code><a href="../reference/droughts.html">droughts()</a></code> over all combinations of index time scale (<code>vname</code>), <code>threshold</code>, <code>min_duration</code> and <code>max_gap</code>, and summarises the events of each combination. Use <code>return_events = TRUE</code> to also get all events (<a href="https://github.com/ajpelu/droughtevents/issues/15" class="external-link">#15</a>).</li>
@@ -75,7 +75,7 @@
 <div class="section level3">
 <h3 id="documentation-1-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-0-0"></a></h3>
 <ul><li>New “Get started” vignette, <code><a href="../articles/droughtevents.html">vignette("droughtevents")</a></code>.</li>
-<li>New articles on the package website: validation against lfstat, and sensitivity and robustness of detected events (<a href="https://github.com/ajpelu/droughtevents/issues/27" class="external-link">#27</a>).</li>
+<li>New articles on the package website: sensitivity and robustness of detected events (<a href="https://github.com/ajpelu/droughtevents/issues/27" class="external-link">#27</a>), multi-scale timing (<a href="https://github.com/ajpelu/droughtevents/issues/29" class="external-link">#29</a>), several sites, and validation against lfstat.</li>
 <li>The documentation of <code><a href="../reference/droughts.html">droughts()</a></code> explains the definition of severity (<code>-sum(x)</code>) and its relation to the deficit below the threshold (<a href="https://github.com/ajpelu/droughtevents/issues/25" class="external-link">#25</a>), and the effect of rounded input data on values equal to the threshold.</li>
 <li>Added <code>CITATION.cff</code> and updated the package description.</li>
 </ul></div>

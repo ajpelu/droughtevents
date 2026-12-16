@@ -29,9 +29,9 @@ are marked as experimental and may still change.
 
 - [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
   gains `max_gap` to pool dependent drought runs separated by short
-  non-drought periods (inter-event time criterion; Tallaksen et al.
-  1997). Pooling is applied before `min_duration`. Default `0` keeps the
-  previous behaviour
+  non-drought periods (inter-event time criterion; Tallaksen et
+  al. 1997). Pooling is applied before `min_duration`. Default `0` keeps
+  the previous behaviour
   ([\#13](https://github.com/ajpelu/droughtevents/issues/13)).
 - `drought_assessment` gains `d_duration_dry`, `d_severity_dry` and
   `n_pooled`
@@ -97,9 +97,12 @@ are marked as experimental and may still change.
 
 - New “Get started” vignette,
   [`vignette("droughtevents")`](https://ajpelu.github.io/droughtevents/articles/droughtevents.md).
-- New articles on the package website: validation against lfstat, and
-  sensitivity and robustness of detected events
-  ([\#27](https://github.com/ajpelu/droughtevents/issues/27)).
+- New articles on the package website: sensitivity and robustness of
+  detected events
+  ([\#27](https://github.com/ajpelu/droughtevents/issues/27)),
+  multi-scale timing
+  ([\#29](https://github.com/ajpelu/droughtevents/issues/29)), several
+  sites, and validation against lfstat.
 - The documentation of
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)
   explains the definition of severity (`-sum(x)`) and its relation to

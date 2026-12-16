@@ -1,3 +1,5 @@
+# droughtevents 1.0.0
+
 First stable release. `droughts()`, its output and the plotting functions are now stable; future changes will follow a deprecation cycle. `drought_sensitivity()`, `drought_robustness()` and `drought_timing()` are marked as experimental and may still change.
 
 ## Breaking changes

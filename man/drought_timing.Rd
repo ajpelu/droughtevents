@@ -29,7 +29,9 @@ as in \code{\link[=droughts]{droughts()}}.}
 \code{threshold}.}
 
 \item{lookback}{Number of months before \code{date_start} in which the onset
-at the short scale is searched. Default \code{12}.}
+at the short scale is searched. Default \code{12}. It should not be longer
+than the time scale of \code{vname}: a short-scale deficit older than the
+accumulation window cannot contribute to the long-scale event.}
 }
 \value{
 The \code{drought_assessment} of \code{vname} as a tibble, with extra

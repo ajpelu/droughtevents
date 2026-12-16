@@ -14,7 +14,9 @@
 #' @param threshold_short Threshold for `vname_short`. Defaults to
 #'   `threshold`.
 #' @param lookback Number of months before `date_start` in which the onset
-#'   at the short scale is searched. Default `12`.
+#'   at the short scale is searched. Default `12`. It should not be longer
+#'   than the time scale of `vname`: a short-scale deficit older than the
+#'   accumulation window cannot contribute to the long-scale event.
 #'
 #' @details
 #' All drought runs at the short scale are used (no minimum duration, no

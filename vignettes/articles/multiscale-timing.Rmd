@@ -1,0 +1,180 @@
+---
+title: "Multi-scale timing"
+bibliography: ../references.bib
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4)
+```
+
+```{r setup, message = FALSE}
+library(droughtevents)
+library(ggplot2)
+```
+
+## Why it matters
+
+Standardised indices at long time scales, such as SPEI-12, accumulate
+the climatic water balance over many months. Events detected with them
+therefore start and peak later than the deficit that causes them. Short
+time scales respond faster [@vicente-serrano2013]. The lag between the
+two scales shows how long a deficit takes to reach the long time scale,
+and whether an event starts from normal conditions or re-intensifies an
+earlier drought.
+
+## How `drought_timing()` works
+
+For each event detected at the long time scale (`vname`),
+`drought_timing()` looks for drought runs at the short time scale
+(`vname_short`):
+
+- **Onset.** `onset_short` is the start of the first short-scale run in
+  a window of `lookback` months before `date_start`. Runs that started
+  during the previous event are not used.
+- **Onset type.** `"new"` if a short-scale run starts in the window,
+  `"continued"` if a run from the previous event is still active, and
+  `"none"` if there is no short-scale run.
+- **Peak.** `peak_short` is the lowest short-scale value between
+  `onset_short` and the peak of the event (`date_peak`).
+- **Lags.** `lag_onset` and `lag_peak` are in months. They are positive
+  when the short time scale leads.
+- **Gap.** `gap_previous` is the number of months since the end of the
+  previous event. If it is shorter than `lookback`, the search window is
+  cut by the previous event.
+
+## Granada: SPEI-12 events and the SPEI-3 signal
+
+```{r timing}
+tm <- drought_timing(spei_granada, vname = "spei12", vname_short = "spei3")
+knitr::kable(tm[, c("date_start", "date_peak", "gap_previous", "onset_type",
+                    "onset_short", "lag_onset", "peak_short", "lag_peak")])
+```
+
+```{r timing-summary, include = FALSE}
+n_type   <- table(tm$onset_type)
+isolated <- tm$onset_type == "new" &
+  (is.na(tm$gap_previous) | tm$gap_previous >= 12)
+follow   <- tm$onset_type == "new" & !isolated
+```
+
+Of `r nrow(tm)` events, `r n_type[["new"]]` have a new onset at SPEI-3.
+In `r n_type[["continued"]]` the short-scale run continues from the
+previous event, and in `r n_type[["none"]]` there is no short-scale
+signal.
+
+```{r timing-plot, fig.height = 5, fig.cap = "SPEI-3 and SPEI-12 in Granada since 1990. Grey bands are SPEI-12 events; triangles mark the onset of each event at SPEI-3. Events with a continued onset or without a short-scale signal have no triangle."}
+d  <- spei_granada[spei_granada$date >= as.Date("1990-01-01"), ]
+ev <- tm[tm$date_start >= as.Date("1990-01-01"), ]
+ggplot(d, aes(x = date)) +
+  geom_rect(data = ev, aes(xmin = date_start, xmax = date_end + 30,
+                           ymin = -Inf, ymax = Inf),
+            inherit.aes = FALSE, fill = "grey85") +
+  geom_hline(yintercept = -1.28, linetype = 2) +
+  geom_line(aes(y = spei3, colour = "SPEI-3")) +
+  geom_line(aes(y = spei12, colour = "SPEI-12")) +
+  geom_point(data = ev[ev$onset_type == "new", ],
+             aes(x = onset_short, y = -1.28),
+             inherit.aes = FALSE, shape = 25, fill = "black", size = 2) +
+  scale_colour_manual(values = c("SPEI-3" = "#E69F00",
+                                 "SPEI-12" = "#0072B2"), name = NULL) +
+  labs(x = NULL, y = "SPEI") +
+  theme_minimal() +
+  theme(legend.position = "top")
+```
+
+## Interpreting the lags
+
+```{r lags, include = FALSE}
+iso_lag <- tm$lag_onset[isolated]
+fol_lag <- tm$lag_onset[follow]
+fmt <- function(d) format(d, "%B %Y")
+```
+
+The lags depend on whether the previous event is close. We call an
+event *isolated* when `gap_previous` is at least `lookback`, so that the
+search window is not cut by the previous event.
+
+- **Isolated events** (`r sum(isolated)`) are preceded by a short-scale
+  deficit: `lag_onset` ranges from `r min(iso_lag)` to `r max(iso_lag)`
+  months (median `r median(iso_lag)`).
+- **Follow-up events** (`r sum(follow)`) start shortly after a previous
+  event. `r sum(abs(fol_lag) <= 1)` of them have a lag between -1 and 1
+  month. The long time scale still carries the earlier deficit and
+  crosses the threshold again with the first new short-term deficit.
+- **Continued onset.** The event of
+  `r fmt(tm$date_start[tm$onset_type == "continued"])` has no new
+  short-scale run: SPEI-3 stayed below the threshold from the previous
+  event. The long time scale splits into two events a dry period that
+  the short time scale sees as one.
+- **No short-scale signal.** The event of
+  `r fmt(tm$date_start[tm$onset_type == "none"])` has no SPEI-3 run
+  between the end of the previous event and its own end. It is carried
+  by the 12-month accumulation window, which still includes the dry
+  months of the previous event.
+
+`lag_peak` should be read with care. The short-scale peak is searched
+only up to the long-scale peak, so `lag_peak = 0` includes cases where
+the short time scale keeps falling after the long-scale peak.
+
+## How sensitive are the lags?
+
+The onset is the first short-scale run in the search window, so the
+lags depend on `lookback` and on the short-scale threshold:
+
+```{r lag-sensitivity}
+grid <- expand.grid(lookback = c(6, 12, 18),
+                    threshold_short = c(-1, -1.28, -1.5))
+res <- do.call(rbind, lapply(seq_len(nrow(grid)), function(i) {
+  t <- drought_timing(spei_granada, vname = "spei12", vname_short = "spei3",
+                      lookback = grid$lookback[i],
+                      threshold_short = grid$threshold_short[i])
+  iso <- t$onset_type == "new" &
+    (is.na(t$gap_previous) | t$gap_previous >= grid$lookback[i])
+  fol <- t$onset_type == "new" & !iso
+  data.frame(grid[i, ],
+             new = sum(t$onset_type == "new"),
+             continued = sum(t$onset_type == "continued"),
+             none = sum(t$onset_type == "none"),
+             isolated = sum(iso),
+             median_isolated = median(t$lag_onset[iso]),
+             median_follow = median(t$lag_onset[fol]))
+}))
+knitr::kable(res, row.names = FALSE)
+
+ok <- res$lookback <= 12 & res$threshold_short == -1.28
+```
+
+The classification of onsets hardly changes, and follow-up events have
+a median lag between `r min(res$median_follow)` and
+`r max(res$median_follow)` months in all configurations. The lag of isolated events 
+is less stable. With the same threshold at both scales and `lookback` up to 12 months, 
+its median ranges from `r min(res$median_isolated[ok])` to `r max(res$median_isolated[ok])`
+months; over the whole grid, from `r min(res$median_isolated)` to
+`r max(res$median_isolated)` months. 
+
+A `lookback` longer than the long time scale has no physical meaning:
+SPEI-12 accumulates the previous 12 months, so an older short-scale
+deficit cannot contribute to the event. The rows with `lookback = 18`
+are shown only to illustrate the effect of the window.
+
+## Practical recommendations
+
+- **Keep `lookback` within the long time scale.** For SPEI-12, use at
+  most 12 months.
+- **Use similar thresholds at both scales.** A stricter short-scale
+  threshold can give negative lags that only reflect the different
+  thresholds.
+- **Separate isolated and follow-up events.** Use `gap_previous` and
+  `onset_type`; a single summary of all lags mixes two different
+  processes.
+- **Report lags as a range.** Give the lags for several values of
+  `lookback` and of the short-scale threshold, not a single value.
+- **Prefer `lag_onset` to `lag_peak`.** `lag_peak = 0` can hide a
+  short-scale peak after the long-scale peak.
+- **Read `onset_type = "none"` as memory.** It marks events carried by
+  the accumulation window, not events without a deficit.
+
+## References

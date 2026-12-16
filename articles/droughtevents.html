@@ -337,8 +337,10 @@ default, <code>max_gap = 0</code>, does not pool.</p>
 whole event, including the months of the gap.
 <code>d_duration_dry</code> and <code>d_severity_dry</code> use only the
 months below the threshold, and <code>n_pooled</code> is the number of
-runs that were pooled. In Granada, pooling with <code>max_gap = 2</code>
-merges four runs between 2020 and 2024 into a single 48-month event.</p>
+runs that were pooled.</p>
+<p>In Granada, pooling with <code>max_gap = 2</code> merges 5 runs
+between 2020 and 2024 into a single 46-month event (40 months below the
+threshold).</p>
 <p>Three consequences of pooling:</p>
 <ul>
 <li>Positive values in the gap reduce <code>d_severity</code>, and

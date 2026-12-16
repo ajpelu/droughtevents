@@ -260,9 +260,10 @@ ev2[ev2$n_pooled > 1, c("date_start", "date_end", "d_duration",
 For a pooled event, `d_duration`, `d_severity`, `d_intensity` and `peak`
 are computed over the whole event, including the months of the gap.
 `d_duration_dry` and `d_severity_dry` use only the months below the
-threshold, and `n_pooled` is the number of runs that were pooled. In
-Granada, pooling with `max_gap = 2` merges four runs between 2020 and
-2024 into a single 48-month event.
+threshold, and `n_pooled` is the number of runs that were pooled.
+
+In Granada, pooling with `max_gap = 2` merges 5 runs between 2020 and
+2024 into a single 46-month event (40 months below the threshold).
 
 Three consequences of pooling:
 

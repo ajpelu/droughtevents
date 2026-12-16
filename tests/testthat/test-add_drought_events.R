@@ -438,11 +438,13 @@ test_that("drought bands are drawn underneath the bars", {
   expect_equal(geoms[length(geoms)], "GeomCol")
 })
 
-test_that("metric = 'lowest_index' is deprecated but still works", {
+test_that("metric = 'lowest_index' is defunct", {
   p  <- make_base_plot()
   da <- make_drought_assessment()
-  lifecycle::expect_deprecated(
-    add_drought_events(p, da, which_events = "top", metric = "lowest_index", top_n = 2, type = "line")
+  expect_error(
+    add_drought_events(p, da, which_events = "top", metric = "lowest_index",
+                       top_n = 2, type = "line"),
+    class = "defunctError"
   )
 })
 

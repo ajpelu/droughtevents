@@ -10,7 +10,7 @@
 #' `metric` when `which_events = "top"` and `d_severity` when `show_severity = TRUE`.
 #' @param which_events Display `"all"` droughts or only the `"top"` events.
 #' @param metric If `which_events = "top"`, use this column to rank events. Options:
-#' `"duration"`, `"severity"`, `"intensity"`, `"peak"` (minimum index value; `"lowest_index"` is deprecated)"`.
+#' `"duration"`, `"severity"`, `"intensity"` or `"peak"` (minimum index value).
 #' @param top_n Number of top events to display when `which_events = "top"`. Default to 5.
 #' @param type Type of marker to display: `"polygon"` (shaded bands), `"line"` (vertical lines at peak), or `"both"`.
 #' @param line_col Colour of vertical line (if used).
@@ -48,7 +48,7 @@
 add_drought_events <- function(p,
                                drought_assessment,
                                which_events = c("all", "top"),
-                               metric = c("duration", "severity", "intensity", "peak", "lowest_index"),
+                               metric = c("duration", "severity", "intensity", "peak"),
                                top_n = 5,
                                type = c("line", "polygon", "both"),
                                line_col = "black",
@@ -60,16 +60,16 @@ add_drought_events <- function(p,
                                ) {
 
   which_events <- match.arg(which_events)
-  metric <- match.arg(metric)
 
-  if (metric == "lowest_index") {
-    lifecycle::deprecate_warn(
+  if (identical(metric, "lowest_index")) {
+    lifecycle::deprecate_stop(
       "0.2.0",
       I('`add_drought_events(metric = "lowest_index")`'),
       I('`add_drought_events(metric = "peak")`')
     )
-    metric <- "peak"
   }
+
+  metric <- match.arg(metric)
 
   type <- match.arg(type)
 

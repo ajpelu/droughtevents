@@ -1,0 +1,131 @@
+---
+title: "Several sites"
+bibliography: ../references.bib
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 4)
+```
+
+```{r setup, message = FALSE}
+library(droughtevents)
+library(patchwork)
+```
+
+## Why it matters
+
+`spei_pinus` contains SPEI series for three sites along a latitudinal
+gradient in Europe: Baza (south-east Spain), Pfynwald (Swiss Alps) and
+Hyytiälä (southern Finland). The SPEI is standardised at each grid cell
+[@vicente-serrano2010; @begueria2014], so a value of -1.28 has the same
+probability at every site, relative to its own climate. This article
+shows how to detect events at several sites with the same parameters,
+and what can and cannot be compared between them.
+
+## Detecting events at several sites
+
+Split the data by site and apply `droughts()` with the same parameters
+to each series:
+
+```{r detect}
+sites <- split(spei_pinus, spei_pinus$site)
+ev <- lapply(sites, droughts, vname = "spei12", threshold = -1.28)
+
+summ <- do.call(rbind, lapply(names(ev), function(s) {
+  da <- ev[[s]]$drought_assessment
+  data.frame(site = s,
+             n_events = nrow(da),
+             drought_months = sum(da$d_duration),
+             max_duration = max(da$d_duration),
+             max_severity = max(da$d_severity))
+}))
+knitr::kable(summ, digits = 1, row.names = FALSE)
+```
+
+## Visualising the events
+
+```{r plot, fig.height = 8, message = FALSE}
+labels <- c(baza = "Baza (Spain)", pfynwald = "Pfynwald (Switzerland)",
+            hyytiala = "Hyytiälä (Finland)")
+plots <- lapply(names(ev), function(s) {
+  add_drought_events(plot_drought_ts(sites[[s]], vname = "spei12"),
+                     ev[[s]], type = "polygon") +
+    ggplot2::ggtitle(labels[[s]])
+})
+wrap_plots(plots, ncol = 1, guides = "collect") &
+  ggplot2::scale_x_date(date_breaks = "10 years", date_labels = "%Y") &
+  ggplot2::coord_cartesian(xlim = range(spei_pinus$date))
+```
+
+## What can be compared
+
+Because the index is standardised at each site, the number of events or
+of drought months does not show which site is drier. A site with more
+events is not drier in absolute terms; it has more months that are dry
+*for that site*.
+
+What can be compared is how the frequency of drought changes over time
+within each site. The table gives the proportion of months below three
+thresholds in two periods. Under standardisation, the expected
+proportion over the calibration period of the index is `pnorm(threshold)`;
+it does not apply to any sub-period, but helps to read the values.
+
+```{r periods}
+pinus <- spei_pinus[!is.na(spei_pinus$spei12), ]
+late <- pinus$date >= as.Date("1990-01-01")
+thr <- c(-1, -1.28, -1.5)
+
+prop <- do.call(rbind, lapply(thr, function(t) {
+  do.call(rbind, lapply(levels(pinus$site), function(s) {
+    x <- pinus$spei12[pinus$site == s]
+    l <- late[pinus$site == s]
+    data.frame(site = s, threshold = t, expected = pnorm(t),
+               p_1950_1989 = mean(x[!l] < t),
+               p_1990_2024 = mean(x[l] < t))
+  }))
+}))
+prop$ratio <- prop$p_1990_2024 / prop$p_1950_1989
+knitr::kable(prop, digits = 3, row.names = FALSE)
+```
+
+```{r periods-text, include = FALSE}
+r <- function(s) round(range(prop$ratio[prop$site == s]), 1)
+p <- function(s, col) round(prop[[col]][prop$site == s & prop$threshold == -1.28], 2)
+```
+
+At Baza, the proportion of months below -1.28 rose from
+`r p("baza", "p_1950_1989")` in 1950–1989 to `r p("baza", "p_1990_2024")`
+in 1990–2024. The increase is larger for stricter thresholds (ratio
+`r r("baza")[1]` to `r r("baza")[2]`): the most intense droughts became
+more frequent. At Pfynwald the proportion also increased (ratio
+`r r("pfynwald")[1]` to `r r("pfynwald")[2]`), while at Hyytiälä it did
+not change (ratio `r r("hyytiala")[1]` to `r r("hyytiala")[2]`). The
+pattern is the same for the three thresholds.
+
+These numbers describe a contrast between two periods, not a tested
+trend. Two limitations apply:
+
+- SPEI-12 is strongly autocorrelated, so a period of several hundred
+  months contains few independent values.
+- The SPEI combines precipitation and potential evapotranspiration. An
+  increase in drought frequency can be due to lower precipitation, to
+  higher evaporative demand, or to both; the index alone cannot
+  separate them.
+
+## Practical recommendations
+
+- **Use the same parameters at all sites.** Time scale, threshold,
+  minimum duration and pooling must be the same for a comparison.
+- **Do not rank sites by the number of events.** The index is
+  standardised at each site.
+- **Compare periods within each site.** This does not depend on the
+  reference period of the index.
+- **Check several thresholds.** A change that holds for -1, -1.28 and
+  -1.5 is more convincing than a single value.
+- **Remember the spatial scale.** A 0.5° grid cell describes the
+  regional climate, not the conditions of a particular stand.
+
+## References

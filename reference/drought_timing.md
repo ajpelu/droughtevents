@@ -47,7 +47,9 @@ drought_timing(
 - lookback:
 
   Number of months before `date_start` in which the onset at the short
-  scale is searched. Default `12`.
+  scale is searched. Default `12`. It should not be longer than the time
+  scale of `vname`: a short-scale deficit older than the accumulation
+  window cannot contribute to the long-scale event.
 
 ## Value
 

@@ -378,8 +378,10 @@ The articles on the package website cover more specific uses:
   [`plot_sensitivity()`](https://ajpelu.github.io/droughtevents/reference/plot_sensitivity.md)
   and
   [`plot_robustness()`](https://ajpelu.github.io/droughtevents/reference/plot_robustness.md).
-- *Multi-scale timing*: how to relate events at a long time scale to the
-  onset and peak of drought at a short time scale, with
+- [*Multi-scale
+  timing*](https://ajpelu.github.io/droughtevents/articles/multiscale-timing.html):
+  how to relate events at a long time scale to the onset and peak of
+  drought at a short time scale, with
   [`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md).
 - *Several sites*: how to run the analysis for many sites with
   `spei_pinus`.

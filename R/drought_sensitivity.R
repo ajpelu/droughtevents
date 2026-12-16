@@ -1,6 +1,8 @@
 #' Sensitivity of drought events to detection parameters
 #'
 #' @description
+#' `r lifecycle::badge("experimental")`
+#'
 #' Runs [droughts()] over all combinations of index time scale (`vname`),
 #' `threshold`, `min_duration` and `max_gap`, and summarises the detected
 #' events for each combination.

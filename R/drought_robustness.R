@@ -1,6 +1,8 @@
 #' Robustness of drought events to detection parameters
 #'
 #' @description
+#' `r lifecycle::badge("experimental")`
+#'
 #' For each drought event detected with a reference configuration, computes
 #' how often an overlapping event is detected across alternative
 #' combinations of `threshold`, `min_duration` and `max_gap`, for a single

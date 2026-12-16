@@ -33,6 +33,8 @@ index over the configurations where the event is detected; \code{NA} if
 never detected).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 For each drought event detected with a reference configuration, computes
 how often an overlapping event is detected across alternative
 combinations of \code{threshold}, \code{min_duration} and \code{max_gap}, for a single

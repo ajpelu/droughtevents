@@ -40,6 +40,8 @@ If \code{return_events = TRUE}, a list with \code{summary} (the tibble above) an
 parameter columns added).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 Runs \code{\link[=droughts]{droughts()}} over all combinations of index time scale (\code{vname}),
 \code{threshold}, \code{min_duration} and \code{max_gap}, and summarises the detected
 events for each combination.

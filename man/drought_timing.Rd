@@ -41,6 +41,8 @@ between the end of the previous event and the start of the event; \code{NA}
 for the first event), \code{lag_onset} and \code{lag_peak} (in months).
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 Drought events detected at long time scales (e.g. SPEI-12) start and peak
 late because of the accumulation window. For each event detected at
 \code{vname}, this function finds its onset and peak at a shorter time scale

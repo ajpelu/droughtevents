@@ -57,7 +57,11 @@
   [`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md)
   finds the onset and peak of each event at a shorter time scale
   (e.g. SPEI-3 for events detected with SPEI-12) and returns the lags in
-  months ([\#19](https://github.com/ajpelu/droughtevents/issues/19)).
+  months. Each event is classified by `onset_type` (`"new"`,
+  `"continued"` or `"none"`) and `gap_previous` gives the months since
+  the previous event
+  ([\#19](https://github.com/ajpelu/droughtevents/issues/19),
+  [\#31](https://github.com/ajpelu/droughtevents/issues/31)).
 - [`add_drought_events()`](https://ajpelu.github.io/droughtevents/reference/add_drought_events.md)
   now also accepts the `droughts` object returned by
   [`droughts()`](https://ajpelu.github.io/droughtevents/reference/droughts.md)

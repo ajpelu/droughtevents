@@ -53,8 +53,9 @@ drought_timing(
 
 The `drought_assessment` of `vname` as a tibble, with extra columns
 `onset_short`, `peak_short`, `peak_short_value`, `n_runs_short` (number
-of short-scale runs in the window), `lag_onset` and `lag_peak` (in
-months).
+of short-scale runs in the window), `onset_type`, `gap_previous` (months
+between the end of the previous event and the start of the event; `NA`
+for the first event), `lag_onset` and `lag_peak` (in months).
 
 ## Details
 
@@ -62,16 +63,27 @@ All drought runs at the short scale are used (no minimum duration, no
 pooling). The onset (`onset_short`) is the start of the first
 short-scale run that overlaps the window from `date_start - lookback`
 months to `date_end`. If that run started before the window, its real
-start is used. The peak (`peak_short`) is the month with the lowest
-short-scale value between `onset_short` and `date_end`. Lags are
-positive when the short scale leads the long scale. Events without any
-short-scale drought run in the window get `NA` and `n_runs_short = 0`.
-The window never starts before the month after the end of the previous
-event, so a short-scale run is not assigned to two events. Negative lags
-mean that the long scale crosses the threshold first. This typically
-happens when an event starts shortly after a previous one: the long
-scale still carries the earlier deficit, so the new event is a
-re-intensification rather than a new drought.
+start is used. Runs that start before the end of the previous event are
+not used, so a short-scale run is never assigned to two events.
+
+`onset_type` is `"new"` when a short-scale run starts in the window,
+`"continued"` when no run starts in the window but a run that started
+during the previous event is still active when the event starts, and
+`"none"` when there is no short-scale run. Onset, peak and lags are `NA`
+unless `onset_type` is `"new"`. An event with `onset_type = "none"` is
+usually carried by the accumulation window of the long time scale,
+without a new short-term deficit.
+
+The peak (`peak_short`) is the month with the lowest short-scale value
+between `onset_short` and `date_peak`, so `lag_peak` is never negative.
+It is `NA` when the onset comes after `date_peak`.
+
+Lags are positive when the short scale leads the long scale. A negative
+`lag_onset` means that the long scale crosses the threshold first. This
+typically happens when an event starts shortly after a previous one
+(small `gap_previous`): the long scale still carries the earlier
+deficit, so the new event is a re-intensification rather than a new
+drought.
 
 ## See also
 

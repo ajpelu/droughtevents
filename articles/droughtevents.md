@@ -27,12 +27,12 @@ The package adds three tools to this classical approach:
   ([`drought_timing()`](https://ajpelu.github.io/droughtevents/reference/drought_timing.md)).
 
 ![Run theory. Months below the threshold (red) form drought runs. With
-\`max_gap = 1\`, the two runs in 2000 are pooled into one event; its
+max_gap = 1, the two runs in 2000 are pooled into one event; its
 duration includes the one-month gap. Event 2 is a separate two-month
 event.](droughtevents_files/figure-html/concept-1.png)
 
 Run theory. Months below the threshold (red) form drought runs. With
-`max_gap = 1`, the two runs in 2000 are pooled into one event; its
+max_gap = 1, the two runs in 2000 are pooled into one event; its
 duration includes the one-month gap. Event 2 is a separate two-month
 event.
 
